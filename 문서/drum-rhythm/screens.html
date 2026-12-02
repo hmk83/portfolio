@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>드럼 리듬 연주 학습 화면설계서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>드럼 리듬 연주 학습 화면설계서</h1><p class="meta project-scope">주은에듀테크 · 주은쌤 웹학습 겨울방학특강 · 2027년 시즌 1~8주차</p><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·운영</p></header>
+<nav class="document-tabs" aria-label="드럼 리듬 연주 학습 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html" aria-current="page">화면설계서</a></nav>
+<p class="intro">7주차 Pretty Girl의 연주 중 화면을 기준으로 악보 영역, 판정과 점수, 가상 드럼의 배치 및 화면 이동을 정의한다.</p>
+<nav class="screen-index" aria-label="화면 목차"><a href="#flow">화면 흐름</a><a href="#color">컬러악보</a><a href="#color-staff">컬러오선악보</a><a href="#plain-staff">일반 오선 검증</a></nav>
+<section class="doc-chapter" id="flow"><h2>화면 목록과 이동</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">화면 ID</th><th scope="col">화면과 주요 입력</th><th scope="col">다음 상태</th>
+</tr></thead><tbody>
+<tr id="S01">
+<td data-label="화면 ID">S01</td>
+<td data-label="화면과 주요 입력">주차 상세 · 연주곡 버튼</td>
+<td data-label="다음 상태">악보 형식 선택으로 이동</td>
+</tr>
+<tr id="S02">
+<td data-label="화면 ID">S02</td>
+<td data-label="화면과 주요 입력">악보 선택 · 곡명, 컬러악보, 컬러오선악보, 돌아가기</td>
+<td data-label="다음 상태">선택한 형식의 연주 방식 선택으로 이동</td>
+</tr>
+<tr id="S03">
+<td data-label="화면 ID">S03</td>
+<td data-label="화면과 주요 입력">연주 방식 · 연주하기, 연습모드, 구간연습, 닫기</td>
+<td data-label="다음 상태">카운트다운, 속도 선택, 마디 선택 또는 악보 선택으로 이동</td>
+</tr>
+<tr id="S04">
+<td data-label="화면 ID">S04</td>
+<td data-label="화면과 주요 입력">연주 중 · 제목, 음량, 점수, 일시정지, 악보, 가상악기</td>
+<td data-label="다음 상태">재생 중 판정을 표시하고 일시정지 또는 결과로 이동</td>
+</tr>
+<tr id="S05">
+<td data-label="화면 ID">S05</td>
+<td data-label="화면과 주요 입력">구간 선택 · 악보, 안내, 시작·끝 마디, 반복 횟수</td>
+<td data-label="다음 상태">선택 구간을 시작하거나 선택 화면을 닫음</td>
+</tr>
+<tr id="S06">
+<td data-label="화면 ID">S06</td>
+<td data-label="화면과 주요 입력">일시정지 · 계속 연주, 처음부터, 종료</td>
+<td data-label="다음 상태">카운트다운 후 재개, 초기화 후 재생, 또는 결과로 이동</td>
+</tr>
+<tr id="S07">
+<td data-label="화면 ID">S07</td>
+<td data-label="화면과 주요 입력">연주·연습 결과 · 다시 연주, 연습선택, 주차선택</td>
+<td data-label="다음 상태">같은 모드 재시작, 연주 방식 선택, 또는 주차 목록으로 이동</td>
+</tr>
+</tbody></table></div><p>제목과 점수는 악보 밖 상단에 배치한다. 악보만 세로로 스크롤되며, 진행 중인 행을 따라간다. 전체 GNB는 연주 시 숨기고 종료 후 주차 탐색 화면으로 복귀한다.</p><p>진행 판정은 중앙 하단에 표시한다. 가상악기를 펼치면 판정이 가상 패드 위로 이동한다. 화면 확대와 가로형 태블릿에서는 상단 조작과 하단 안내가 동시에 보이는지 확인한다.</p>
+</section>
+<section class="doc-chapter" id="color"><h2>컬러악보 연주 화면</h2>
+<figure class="screen-frame"><div class="capture-image"><img src="captures/color-score.png" alt="컬러악보 연주" width="1440" height="900" loading="lazy"></div><figcaption>S04 · 7주차 Pretty Girl · 컬러악보 연주</figcaption></figure><div class="table-wrap"><table><thead><tr>
+<th scope="col">구역</th><th scope="col">구성</th><th scope="col">동작</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="구역">상단</td>
+<td data-label="구성">곡 제목, 드럼 음량, 점수, 일시정지</td>
+<td data-label="동작">연주 중 점수를 갱신한다. 반주가 연결된 세션은 반주 음량을 함께 표시한다.</td>
+</tr>
+<tr>
+<td data-label="구역">중앙</td>
+<td data-label="구성">원형 타격 기호, 쉼표, 마디 경계, 진행 도트</td>
+<td data-label="동작">4분·8분·16분 기호 크기와 실제 시작 시각을 반영한다. 동시 타격은 세로로 쌓는다.</td>
+</tr>
+<tr>
+<td data-label="구역">하단</td>
+<td data-label="구성">판정 문구와 콤보, 가상악기 패드</td>
+<td data-label="동작">타격하면 판정과 콤보를 갱신한다. 가상악기는 우측 버튼에서 켜고 끈다.</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="color-staff"><h2>컬러오선악보 연주 화면</h2>
+<figure class="screen-frame"><div class="capture-image"><img src="captures/color-staff.png" alt="컬러오선악보 연주" width="1440" height="900" loading="lazy"></div><figcaption>S04 · 7주차 Pretty Girl · 컬러오선악보 연주</figcaption></figure><div class="table-wrap"><table><thead><tr>
+<th scope="col">구역</th><th scope="col">구성</th><th scope="col">동작</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="구역">악보</td>
+<td data-label="구성">오선, 마디, 음표·쉼표, 색상 기둥과 연결선</td>
+<td data-label="동작">악기와 음가를 악보 기호에 반영한다. 서로 다른 색이 섞인 가로 연결선은 검정이다.</td>
+</tr>
+<tr>
+<td data-label="구역">진행 도트</td>
+<td data-label="구성">음표 및 기둥 위의 진행·결과 위치</td>
+<td data-label="동작">진행 도트와 판정이 남는 위치를 맞춘다. 겹음에는 타격 부위별 판정 도트를 배치한다.</td>
+</tr>
+<tr>
+<td data-label="구역">상태 유지</td>
+<td data-label="구성">곡명, 점수, 일시정지, 판정 및 가상 패드</td>
+<td data-label="동작">컬러악보와 같은 조작을 지원한다. 구간연습은 상단 반복 횟수와 구간 강조를 추가한다.</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="plain-staff"><h2>일반 오선악보 검증 화면</h2>
+<figure class="screen-frame"><div class="capture-image"><img src="captures/plain-staff.png" alt="일반 오선악보 검증 화면" width="1440" height="900" loading="lazy"></div><figcaption>S04 · 7주차 Pretty Girl · 일반 오선악보 검증 화면 · 표시 방식 비교용</figcaption></figure><p>컬러악보와 컬러오선악보를 특강에서 제공한다. 일반 오선악보는 같은 7주차 악보의 색상 표현을 비교한 검증 화면이다.</p>
+</section>
+<section class="doc-chapter" id="states"><h2>연주 전후 상태 설계</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">화면 ID</th><th scope="col">배치와 표시 조건</th><th scope="col">조작과 전환</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="화면 ID">S03</td>
+<td data-label="배치와 표시 조건">중앙에 곡명과 연주하기·연습모드·구간연습 버튼을 배치한다. 오른쪽 위에 닫기 버튼을 둔다.</td>
+<td data-label="조작과 전환">연주하기는 중앙에 3·2·1·START를 표시한다. 순위 집계 조건을 만족하면 카운트다운과 함께 집계 안내를 표시한다.</td>
+</tr>
+<tr>
+<td data-label="화면 ID">S03 속도</td>
+<td data-label="배치와 표시 조건">속도 선택창 중앙에 50%·75%·100% 버튼을 배치하고 오른쪽 위에 닫기를 둔다.</td>
+<td data-label="조작과 전환">창을 열면 100%가 선택된다. 연습 시작으로 전체 곡 연습을 시작한다.</td>
+</tr>
+<tr>
+<td data-label="화면 ID">S05</td>
+<td data-label="배치와 표시 조건">상단에 곡명과 구간 선택 닫기 버튼을 둔다. 첫 마디 선택 전에는 손가락과 안내를 표시한다.</td>
+<td data-label="조작과 전환">마디를 클릭하거나 구간을 드래그한다. 첫 마디가 정해지면 하단에서 시작 마디·끝 마디·반복 횟수와 구간 연습 시작을 조작한다.</td>
+</tr>
+<tr>
+<td data-label="화면 ID">S04 반복</td>
+<td data-label="배치와 표시 조건">상단에 1/3회 형식으로 반복 회차를 표시한다. 첫 마디로 이동한 위치에 카운트다운을 표시한다.</td>
+<td data-label="조작과 전환">다음 회차는 남은 횟수, 다시 한번 해볼까?, 카운트 숫자를 위에서 아래로 표시한다.</td>
+</tr>
+<tr>
+<td data-label="화면 ID">S06</td>
+<td data-label="배치와 표시 조건">악보 위에 일시정지 모달을 띄운다. 제목은 연주 방식에 맞춘다.</td>
+<td data-label="조작과 전환">계속, 처음부터, 종료 동작을 제공한다.</td>
+</tr>
+<tr>
+<td data-label="화면 ID">S07</td>
+<td data-label="배치와 표시 조건">제목과 세로 점수 카드를 배치한다. 저장 가능한 완료 연주는 이번 점수·내 최고 점수·최대 콤보를 표시한다.</td>
+<td data-label="조작과 전환">다시 연주·연습선택·주차선택을 한 줄에 배치한다. 연습 결과에는 연습 점수와 최대 콤보를 표시한다.</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="qa"><h2>캡처 조건</h2>
+<p>첨부 캡처는 Chrome 1440×900 검증 세션에서 7주차 등록 악보를 가상 패드 입력으로 재생한 결과다. 실제 MIDI 드럼, 반주 청취 및 서버 기록 저장은 별도 검증 항목이다.</p>
+</section>
+<footer>출처 · 주은쌤 웹학습 겨울방학특강 드럼 연주 화면설계서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 작업관리 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 작업관리 요구사항 정의서</h1><p class="meta project-scope">악보 제작·콘텐츠 운영 파이프라인 관리 시스템 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 작업관리 설계 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">콘텐츠 제작 담당자가 곡 단위 제작 작업을 월별로 관리하고, 제작 완료일과 콘텐츠 오픈일을 캘린더에서 확인하는 화면이다.</p>
+<section class="doc-chapter" id="workflow"><h2>업무 범위</h2>
+<p>월·프로젝트 확인 → 작업 등록 → 보드에서 제작 관리 → 완료 확정 → 캘린더 확인</p>
+</section>
+<section class="doc-chapter" id="criteria"><h2>요구사항과 수용 기준</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구 ID</th><th scope="col">요구사항</th><th scope="col">수용 기준</th><th scope="col">기능명세</th></tr></thead><tbody>
+<tr id="CW-REQ-01">
+<td data-label="요구 ID">CW-REQ-01</td>
+<td data-label="요구사항">기준월 전후의 작업과 제작 현황을 조회할 수 있어야 한다.</td>
+<td data-label="수용 기준">이전 달·기준월·다음 달 작업이 표시되고 월을 이동하면 캘린더도 같은 기준월로 이동한다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-01">CW-FN-01</a></td>
+</tr>
+<tr id="CW-REQ-02">
+<td data-label="요구 ID">CW-REQ-02</td>
+<td data-label="요구사항">프로젝트, 요청자/작업자, 곡명 검색어로 보드 작업을 좁힐 수 있어야 한다.</td>
+<td data-label="수용 기준">조건에 맞는 카드만 보드에 남고, 초기화하면 조건이 해제된다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-02">CW-FN-02</a></td>
+</tr>
+<tr id="CW-REQ-03">
+<td data-label="요구 ID">CW-REQ-03</td>
+<td data-label="요구사항">곡별 작업과 악보 제작 조건을 등록하고 수정할 수 있어야 한다.</td>
+<td data-label="수용 기준">곡명과 프로젝트가 있어야 저장되며, 프로젝트 복수 선택 시 프로젝트별 카드가 생성된다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-03">CW-FN-03</a></td>
+</tr>
+<tr id="CW-REQ-04">
+<td data-label="요구 ID">CW-REQ-04</td>
+<td data-label="요구사항">카드 순서를 조정하고 대상 월을 변경하거나 작업을 삭제할 수 있어야 한다.</td>
+<td data-label="수용 기준">드래그 후 카드 순서나 대상 월이 반영된다. 이전 달 열로의 이동은 완료된 작업에 허용된다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-04">CW-FN-04</a></td>
+</tr>
+<tr id="CW-REQ-05">
+<td data-label="요구 ID">CW-REQ-05</td>
+<td data-label="요구사항">제작 완료와 콘텐츠 오픈 일정을 캘린더에서 확인할 수 있어야 한다.</td>
+<td data-label="수용 기준">최종 저장 후 완료 표시와 캘린더 항목을 확인할 수 있다. 오픈을 체크하고 날짜를 지정하면 오픈 항목도 표시된다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-05">CW-FN-05</a></td>
+</tr>
+<tr id="CW-REQ-06">
+<td data-label="요구 ID">CW-REQ-06</td>
+<td data-label="요구사항">작업 목록을 다시 불러오고 월별 작업 내용을 텍스트로 추출할 수 있어야 한다.</td>
+<td data-label="수용 기준">불러오기로 작업과 일정을 조회하고, 월별 복사로 필터가 적용된 결과를 가져온다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-06">CW-FN-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>필터는 보드와 월별 복사에 적용된다. 상단 집계와 캘린더는 전체 작업 기준을 사용한다. 완료 팝업의 링크는 최종 저장한 캘린더 이벤트에 포함되지 않는다.</p>
+</section>
+<footer>출처 · HUB 작업관리 요구사항 정의서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

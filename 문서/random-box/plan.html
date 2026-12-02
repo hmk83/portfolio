@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모두의박스 서비스 기획 및 개발 인수</title><link rel="stylesheet" href="../documents.css"><link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#projects">← 프로젝트 목록</a></nav>
+<header><h1>모두의박스 서비스 기획 및 개발 인수</h1><span class="project-engagement">프리랜서</span><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발</p></header>
+<p class="intro">박스 구매 전에 가격과 확률을 확인하고, 개봉 후에는 당첨 상품을 수령하거나 포인트로 전환한다. 운영자는 박스 판매 조건과 변경 이력, 배송 및 환전 신청을 관리한다.</p>
+
+
+<h2>기획안을 미팅에서 사용한 이유</h2>
+<p>기획서만으로 전달하기 어려웠던 구매·개봉·당첨 상품 처리와 관리자 운영 흐름을 설계했습니다. AI를 활용해 사용자·관리자 프로토타입을 개발했고, 실제 클라이언트 미팅에서 기획안과 함께 보여주며 각 흐름을 설명했습니다.</p>
+<h2>1. 사용자와 운영자의 주요 흐름</h2>
+<ul><li>사용자는 박스 상세에서 가격·재고·확률을 확인하고 수량을 선택한다. 결제 후 확정된 결과를 개봉 화면에서 보고 보관함에서 처리한다.</li><li>운영자는 판매 상태, 박스 구성, 상품과 확률을 관리하고, 배송·취소·환전 신청을 확인한다. 목록에서는 주요 상태를 보고 상세에서 근거와 이력을 확인한다.</li></ul>
+<h2>2. 결제와 잔액</h2>
+<p>포인트를 먼저 사용하고 부족액은 충전한 페이에서 차감한다. 당첨 상품 전환은 포인트만 지급하며, 기본 반환율은 60%다. 상품별 반환율을 지원하고 당첨 시점의 기준가와 적용률을 보존한다. 지급 포인트는 금액과 반환율을 곱해 정수로 내림한다. 일반 당첨 상품은 당첨 후 240시간 안에 수령을 신청하지 않으면 보너스 포인트로 자동 전환된다. 프로토타입은 화면을 열 때 기한을 확인한다.</p>
+<p>페이 환전 신청 시 금액을 예약 차감한다. 승인 시 같은 금액을 다시 차감하지 않는다. 거절이나 취소 시 예약액을 한 번만 복원한다. 운영 연동에서는 실제 지급 결과와 원장 반영을 대사한다.</p>
+<h2>3. 개봉과 확률 정책</h2>
+<p>기본 확률과 개봉 기준 등급별 게이지를 함께 관리한다. 게이지가 가득 차면 다음 개봉부터 적용되며 둘 이상 준비된 경우 A~E 우선순위에서 한 등급만 사용한다. 해당 등급의 가산 확률을 반영하고 다른 등급 확률은 비례 조정한다. 설정한 적용 횟수를 소진한 게이지만 초기화한다. 화면에는 확률과 적용 조건을 표시한다.</p>
+<p>개봉 연출은 구매 트랜잭션에서 확정한 결과를 보여준다. 연출 건너뛰기·새로고침으로 추첨이나 결제를 반복하지 않도록 주문 식별자로 동일 결과를 조회한다.</p>
+<h2>4. 운영 전환 시 개발할 데이터와 거래 경계</h2>
+<ul><li><strong>거래 단위</strong> 회원과 사용 가능 잔액, 박스·확률 버전, 재고를 확인한다. 재고 예약, 서버 추첨, 잔액 차감, 주문·결과 저장을 하나의 거래로 처리한다. 재시도 키로 같은 요청의 결과를 재사용한다.</li><li><strong>추적 정보</strong> 주문에는 회원, 박스 버전, 수량, 결제 수단별 차감액을 남긴다. 개봉 결과에는 적용 확률, 상품, 반환율 스냅샷을 연결한다. 충전·결제·전환·환전은 원장 항목을 분리한다.</li><li><strong>외부 연동</strong> PG 승인·취소, 회원 인증, 실제 지급과 배송 상태를 서버에서 확인한다. 연결이 끊기면 거래 결과를 먼저 조회하고 재시도한다.</li></ul>
+<h2>5. 개발 착수 전 검수 기준</h2>
+<ol><li>재고와 잔액이 충분할 때 주문과 당첨품이 생성되고 사용자와 관리자에서 같은 주문을 조회한다.</li><li>재시도, 저장 실패, 새로고침 후 중복 차감·당첨이 발생하지 않는다.</li><li>반환율 설정을 바꿔도 기존 당첨품의 전환액이 유지된다.</li><li>환전 승인·거절을 반복해도 잔액은 한 번만 확정 또는 복원된다.</li><li>목업 검사와 별개로 운영 환경에서 동시 구매, PG 대사, 역할별 접근, 장애 복구를 확인한다.</li></ol>
+<p class="meta">확인 기준 · 로컬 React 목업과 프로젝트 소스의 거래 모델. PG·인증·실제 환전·배송은 운영 환경 개발 및 통합 검수 범위다.</p>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

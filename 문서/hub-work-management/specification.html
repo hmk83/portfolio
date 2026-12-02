@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 작업관리 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 작업관리 기능명세서</h1><p class="meta project-scope">악보 제작·콘텐츠 운영 파이프라인 관리 시스템 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 작업관리 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">콘텐츠 제작 담당자가 곡 단위 제작 작업을 월별로 관리하고, 제작 완료일과 콘텐츠 오픈일을 캘린더에서 확인하는 화면이다.</p>
+<section class="doc-chapter" id="functions"><h2>기능별 처리 명세</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능 ID</th><th scope="col">기능</th><th scope="col">입력·처리·결과</th><th scope="col">요구사항</th><th scope="col">화면설계</th></tr></thead><tbody>
+<tr id="CW-FN-01">
+<td data-label="기능 ID">CW-FN-01</td>
+<td data-label="기능">작업 현황 조회</td>
+<td data-label="입력·처리·결과">작업의 targetDate로 보드 열을 결정한다. 전체·연간·월간 작업 수와 기준월 완료율을 계산한다. 완료율은 월 작업이 없으면 0%다.</td>
+<td data-label="요구사항"><a href="requirements.html#CW-REQ-01">CW-REQ-01</a></td>
+<td data-label="화면설계"><a href="screens.html#CW-UI-01">CW-UI-01</a></td>
+</tr>
+<tr id="CW-FN-02">
+<td data-label="기능 ID">CW-FN-02</td>
+<td data-label="기능">작업 필터</td>
+<td data-label="입력·처리·결과">프로젝트 포함 여부와 요청자 문자열, 곡명 부분 문자열을 함께 적용한다. 곡명 비교 시 대소문자를 구분하지 않는다. 상단 통계는 전체 작업을 기준으로 계산한다.</td>
+<td data-label="요구사항"><a href="requirements.html#CW-REQ-02">CW-REQ-02</a></td>
+<td data-label="화면설계"><a href="screens.html#CW-UI-02">CW-UI-02</a></td>
+</tr>
+<tr id="CW-FN-03">
+<td data-label="기능 ID">CW-FN-03</td>
+<td data-label="기능">작업 등록과 편집</td>
+<td data-label="입력·처리·결과">곡명과 프로젝트를 검증한다. 작업·악보 유형 및 난이도, CMS 체크, 링크, 메모, 저작권, 자작곡, 요청자를 저장한다. 컬러오선 선택은 CMS 관련 자동 체크를 실행한다.</td>
+<td data-label="요구사항"><a href="requirements.html#CW-REQ-03">CW-REQ-03</a></td>
+<td data-label="화면설계"><a href="screens.html#CW-UI-03">CW-UI-03</a></td>
+</tr>
+<tr id="CW-FN-04">
+<td data-label="기능 ID">CW-FN-04</td>
+<td data-label="기능">보드 이동과 삭제</td>
+<td data-label="입력·처리·결과">드롭한 열의 월과 기존 일자로 targetDate를 재계산하고 카드 순서를 반영한다. 삭제는 확인 팝업 후 대상 작업을 제거하고 저장한다.</td>
+<td data-label="요구사항"><a href="requirements.html#CW-REQ-04">CW-REQ-04</a></td>
+<td data-label="화면설계"><a href="screens.html#CW-UI-04">CW-UI-04</a></td>
+</tr>
+<tr id="CW-FN-05">
+<td data-label="기능 ID">CW-FN-05</td>
+<td data-label="기능">완료 및 오픈 일정</td>
+<td data-label="입력·처리·결과">완료 확정은 작업에 완료 시각을 기록하고 원본 작업 ID를 연결한 이벤트를 만든다. 오픈 체크 시 날짜가 필요하며, 오픈 항목은 작업의 openDate로 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#CW-REQ-05">CW-REQ-05</a></td>
+<td data-label="화면설계"><a href="screens.html#CW-UI-05">CW-UI-05</a></td>
+</tr>
+<tr id="CW-FN-06">
+<td data-label="기능 ID">CW-FN-06</td>
+<td data-label="기능">저장과 월별 복사</td>
+<td data-label="입력·처리·결과">월별 복사에 제목·프로젝트·상태·작업·악보를 포함한다. 결과가 비면 안내한다. 수정·이동·완료 등은 저장을 호출하며 수동 서버 저장도 제공한다.</td>
+<td data-label="요구사항"><a href="requirements.html#CW-REQ-06">CW-REQ-06</a></td>
+<td data-label="화면설계"><a href="screens.html#CW-UI-06">CW-UI-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="storage"><h2>저장과 불러오기</h2>
+<p>작업과 일정 이벤트를 함께 저장한다. 브라우저 저장소에 먼저 기록하고, 불러올 때 서버·기존 JSON·브라우저 저장소 순으로 시도한다.</p>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>필터는 보드와 월별 복사에 적용된다. 상단 집계와 캘린더는 전체 작업 기준을 사용한다. 완료 팝업의 링크는 최종 저장한 캘린더 이벤트에 포함되지 않는다.</p>
+</section>
+<footer>출처 · HUB 작업관리 기능명세서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

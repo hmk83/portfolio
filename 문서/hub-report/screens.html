@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 보고 화면설계서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 보고 화면설계서</h1><p class="meta project-scope">콘텐츠개발팀 업무 리포트 자동화 시스템 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 보고 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html" aria-current="page">화면설계서</a></nav>
+<p class="intro">콘텐츠개발팀 실무자가 수행 업무와 다음 예정 업무를 날짜별로 정리하고, 보고용 텍스트를 작성하는 화면이다.</p>
+<section class="doc-chapter" id="layout"><h2>화면 배치</h2>
+<ol>
+<li>콘텐츠개발팀 업무 리포트   일간   날짜 탐색   복사   업무 등록</li>
+<li>카테고리별 요약 · 업무 목록과 다음 예정 업무</li>
+<li>월간 보고 링크   링크 설정</li>
+</ol>
+</section>
+<section class="doc-chapter" id="interactions"><h2>화면 영역과 조작</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">화면 ID</th><th scope="col">영역</th><th scope="col">표시 요소와 동작</th><th scope="col">기능명세</th></tr></thead><tbody>
+<tr id="RP-UI-01">
+<td data-label="화면 ID">RP-UI-01</td>
+<td data-label="영역">상단 날짜 탐색</td>
+<td data-label="표시 요소와 동작">일간, 이전·다음, 날짜 입력. 선택일 변경 시 본문을 갱신한다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-01">RP-FN-01</a></td>
+</tr>
+<tr id="RP-UI-02">
+<td data-label="화면 ID">RP-UI-02</td>
+<td data-label="영역">새 업무 등록 팝업</td>
+<td data-label="표시 요소와 동작">일반/예정 업무 선택, 카테고리 선택, 업무 상세 내용. 예정 업무 선택 시 계획 기간을 표시한다. 하단에 취소와 등록 완료를 둔다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-02">RP-FN-02</a></td>
+</tr>
+<tr id="RP-UI-03">
+<td data-label="화면 ID">RP-UI-03</td>
+<td data-label="영역">업무 목록과 수정 팝업</td>
+<td data-label="표시 요소와 동작">카테고리별 업무 목록에서 항목을 선택한다. 수정 팝업에 기존 내용과 저장·삭제·닫기 동작을 제공한다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-03">RP-FN-03</a></td>
+</tr>
+<tr id="RP-UI-04">
+<td data-label="화면 ID">RP-UI-04</td>
+<td data-label="영역">리포트 본문</td>
+<td data-label="표시 요소와 동작">업무 요약과 카테고리별 목록, 다음 예정 업무를 섹션으로 배치한다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-04">RP-FN-04</a></td>
+</tr>
+<tr id="RP-UI-05">
+<td data-label="화면 ID">RP-UI-05</td>
+<td data-label="영역">상단 복사 버튼과 주간 복사 팝업</td>
+<td data-label="표시 요소와 동작">일간 복사는 바로 실행한다. 주간 복사는 이전·다음 기간, 미리보기, 복사 버튼을 표시한다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-05">RP-FN-05</a></td>
+</tr>
+<tr id="RP-UI-06">
+<td data-label="화면 ID">RP-UI-06</td>
+<td data-label="영역">월간 보고 링크 영역과 설정 팝업</td>
+<td data-label="표시 요소와 동작">해당 연도의 월별 링크를 배치한다. 링크 설정에서 1~12월 URL을 편집한다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-06">RP-FN-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="workflow"><h2>주요 사용 흐름</h2>
+<p>날짜 선택 → 업무 등록 또는 조회 → 일간·주간 텍스트 복사 → 보고 양식에 붙여넣기</p>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>상단 탐색은 일간 화면을 제공한다. 주간 보고용 텍스트는 복사 팝업에서 확인하고, 월간 보고서는 해당 월의 저장된 링크로 연다.</p><p>기존 갤러리에는 월간 리포트와 통계 작업 화면도 포함되어 있다. 이 문서의 기능 범위는 일간 보고 화면을 기준으로 한다.</p>
+</section>
+<footer>출처 · HUB 보고 화면설계서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

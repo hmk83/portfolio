@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRUM Hi 요구사항 정의서</title><link rel="stylesheet" href="../documents.css"><link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document drumhi-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>DRUM Hi 요구사항 정의서</h1><p class="meta project-scope">주은에듀테크 프로젝트에서 PM으로 서비스 기획 전체를 담당했습니다. 화면 자료는 개발 요구사항을 전달하는 데 사용한 태블릿 목업입니다.</p></header><nav class="document-tabs" aria-label="설계 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">로그인부터 드럼·인지 활동, 기록과 회원 탈퇴까지 18개 요구사항과 수용 기준을 기능명세에 연결했다.</p><section class="doc-chapter" id="service-scope"><h2>서비스 범위와 PM 역할</h2>
+<p>주은에듀테크에서 PM으로 사용자 앱과 관리자 연동에 필요한 서비스 기획을 전담했다. 가로형 태블릿에서 유아부터 고령 사용자까지 곡을 고르고 연주하거나 인지 활동을 수행한 뒤, 피드백과 이력을 확인하는 흐름을 정의했다.</p>
+<p>관리자는 곡과 카테고리, 난이도별 이용 범위, 회원 등급, 공지와 기록을 관리한다. 디자인 전달의 기준은 1024×600 가로 화면이며, 웹 목업은 화면·상태 검토에 사용했다.</p>
+</section><nav class="screen-index" aria-label="문서 목차"><a href="#entry">계정 · 곡 탐색 · 이용권</a><a href="#drum">연주 · 판정 · 결과</a><a href="#mind">인지 활동 · 리포트</a><a href="#operation">기록 · 마이 · 운영</a></nav>
+<section class="doc-chapter" id="entry"><h2>계정 · 곡 탐색 · 이용권</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="dh-r01"><td data-label="요구사항"><strong>DH-R01 · Google 계정과 서비스 진입</strong></td><td data-label="사용자·운영자 요구">Google 계정으로 인증을 시작한다. 성공 시 곡 미선택 상태의 목록에서 시작한다.</td><td data-label="수용 기준">인증 중 중복 선택을 막고, 취소나 실패 시 로그인 화면에서 재시도할 수 있다. 이메일이 변경되어도 내부 회원 연계가 유지된다.</td><td data-label="관련 기능"><a href="specification.html#dh-f01">DH-F01</a></td></tr>
+<tr id="dh-r02"><td data-label="요구사항"><strong>DH-R02 · 관리자 카탈로그와 다국어</strong></td><td data-label="사용자·운영자 요구">관리자에서 카테고리 순서와 한·영 표시명, 난이도·등급 표시명을 관리한다.</td><td data-label="수용 기준">언어 변경 시 즉시 반영된다. 안정 식별자와 과거 기록의 당시 표시명은 유지한다. 곡명·가수·Google 이메일은 원문을 유지한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f02">DH-F02</a></td></tr>
+<tr id="dh-r03"><td data-label="요구사항"><strong>DH-R03 · 공개곡 탐색과 미리듣기</strong></td><td data-label="사용자·운영자 요구">공개곡을 카테고리·검색·즐겨찾기로 탐색하고 선택한 곡을 미리 듣는다.</td><td data-label="수용 기준">앱 진입 시 자동 재생하지 않는다. 선택 곡만 최대 20초 재생하며, 곡 교체·이탈 시 이전 음원을 중지한다. 결과 없음과 불러오기 실패를 구분한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f03">DH-F03</a></td></tr>
+<tr id="dh-r04"><td data-label="요구사항"><strong>DH-R04 · 연주 준비와 악보 형식</strong></td><td data-label="사용자·운영자 요구">선택곡의 음원·ABC 악보와 세 난이도를 준비하고 악보 형식별 미리보기를 제공한다.</td><td data-label="수용 기준">음원 또는 악보 검증이 실패하면 시작을 차단하고 재시도·목록 복귀를 제공한다. 렌더러는 난이도 이름과 별도로 악보 형식으로 결정한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f04">DH-F04</a></td></tr>
+<tr id="dh-r05"><td data-label="요구사항"><strong>DH-R05 · 곡 공개와 난이도 이용 권한</strong></td><td data-label="사용자·운영자 요구">곡의 공개 상태, 무료 난이도, 현재 등급의 접근 권한을 각각 확인한다.</td><td data-label="수용 기준">비공개곡은 등급에 관계없이 숨긴다. 공개곡 안에서도 잠긴 난이도만 안내로 보내고, 미구독 회원의 수동 등급은 구독 상태와 별도로 기록한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f05">DH-F05</a></td></tr>
+<tr id="dh-r06"><td data-label="요구사항"><strong>DH-R06 · 패스 구매와 복원</strong></td><td data-label="사용자·운영자 요구">잠긴 난이도에서 패스 구매, 복원, 다른 난이도 선택을 제공한다.</td><td data-label="수용 기준">서버 영수증 검증 후 권한을 다시 읽고 기존 난이도로 복귀한다. 취소·실패 시 권한은 유지되고 중복 결제를 방지한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f06">DH-F06</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="drum"><h2>연주 · 판정 · 결과</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="dh-r07"><td data-label="요구사항"><strong>DH-R07 · 연주 입력과 MIDI 상태</strong></td><td data-label="사용자·운영자 요구">연주에서는 악보와 곡 진행, 점수·콤보를 표시한다. 연결·미연결·권한 거부·미지원 상태를 구분한다.</td><td data-label="수용 기준">인지 활동은 MIDI 재검색이나 화면 입력으로 이어갈 수 있다. 킥과 심벌을 함께 입력한 경우를 별도 검증한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f07">DH-F07</a></td></tr>
+<tr id="dh-r08"><td data-label="요구사항"><strong>DH-R08 · Unity 판정과 코칭</strong></td><td data-label="사용자·운영자 요구">지연 보정 후 악기와 입력 시각을 대조해 난이도별 판정과 코칭 근거를 기록한다.</td><td data-label="수용 기준">판정 경계와 ±1ms, 악기 불일치, 무입력, 동시 타격을 확인한다. 목업의 연출 점수와 Unity 실판정을 구분한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f08">DH-F08</a></td></tr>
+<tr id="dh-r09"><td data-label="요구사항"><strong>DH-R09 · 일시정지·재개·종료</strong></td><td data-label="사용자·운영자 요구">일시정지에서 계속하기, 난이도 선택, 연주 종료를 제공한다.</td><td data-label="수용 기준">계속하기는 3초 뒤 같은 지점에서 재개한다. 난이도 선택은 같은 곡과 기존 선택값을 유지한다. 종료는 목록으로 돌아간다.</td><td data-label="관련 기능"><a href="specification.html#dh-f09">DH-F09</a></td></tr>
+<tr id="dh-r10"><td data-label="요구사항"><strong>DH-R10 · 연주 결과와 저장</strong></td><td data-label="사용자·운영자 요구">정상 완주 후 점수·판정·콤보·정확도와 코칭으로 피드백한다.</td><td data-label="수용 기준">저장 중·완료·실패를 구분한다. 같은 세션을 재전송해도 1건만 저장한다. 중도 종료는 운영 로그에 남기며 완료 점수를 생성하지 않는다.</td><td data-label="관련 기능"><a href="specification.html#dh-f10">DH-F10</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="mind"><h2>인지 활동 · 리포트</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="dh-r11"><td data-label="요구사항"><strong>DH-R11 · 인지 활동 목록과 연령 기준</strong></td><td data-label="사용자·운영자 요구">색상 순서 기억·스트룹 훈련·색깔 규칙 찾기를 선택하고 5단계 연령 프로필을 적용한다.</td><td data-label="수용 기준">3개 활동이 각각 연령 선택부터 결과까지 연결된다. 연령 선택은 자극과 응답 제한의 기준으로 사용한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f11">DH-F11</a></td></tr>
+<tr id="dh-r12"><td data-label="요구사항"><strong>DH-R12 · 인지 활동 입력과 진행</strong></td><td data-label="사용자·운영자 요구">활동별 정답 규칙에 따라 5문제를 진행한다. 터치와 MIDI를 공통 입력으로 처리한다.</td><td data-label="수용 기준">응답 단계에서만 채점한다. 중앙 O/X가 표시된 뒤 자동으로 다음 문제로 이동하고 피드백 중에는 중복 입력을 받지 않는다.</td><td data-label="관련 기능"><a href="specification.html#dh-f12">DH-F12</a></td></tr>
+<tr id="dh-r13"><td data-label="요구사항"><strong>DH-R13 · 인지 결과와 통합 리포트</strong></td><td data-label="사용자·운영자 요구">완료 후 공통 5지표와 쉬운 안내·전문가 소견을 표시하고 통합 기록에 누적한다.</td><td data-label="수용 기준">수치와 그래프가 일치한다. 검증된 규준이 연결된 경우에만 연령 상위 비율을 표시한다. 원본 수행, 정규화 점수와 정책 버전을 보존한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f13">DH-F13</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="operation"><h2>기록 · 마이 · 운영</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="dh-r14"><td data-label="요구사항"><strong>DH-R14 · 기록 조회와 관리자 로그</strong></td><td data-label="사용자·운영자 요구">사용자는 본인 완주 기록을 열고 관리자는 완주·중도 종료를 구분해 조회한다.</td><td data-label="수용 기준">현재 결과 화면과 과거 상세는 동일한 완료 결과를 읽는다. 이후 곡 이름을 변경해도 과거 표시명이 바뀌지 않는다.</td><td data-label="관련 기능"><a href="specification.html#dh-f14">DH-F14</a></td></tr>
+<tr id="dh-r15"><td data-label="요구사항"><strong>DH-R15 · 프로필과 언어·알림 설정</strong></td><td data-label="사용자·운영자 요구">표시 이름을 편집하고 앱 언어·알림을 설정할 수 있다.</td><td data-label="수용 기준">이메일과 가입일은 읽기 전용이다. 앱 기본 언어는 영어이며 설정에서 한국어로 즉시 전환한다. 설정의 기기 간 반영은 통합 검수 대상이다.</td><td data-label="관련 기능"><a href="specification.html#dh-f15">DH-F15</a></td></tr>
+<tr id="dh-r16"><td data-label="요구사항"><strong>DH-R16 · 공지·도움말·서비스 상태</strong></td><td data-label="사용자·운영자 요구">활성 공지와 도움말을 조회하고 점검·최소 버전 정책에 맞춰 진입을 안내한다.</td><td data-label="수용 기준">서버 시간 기준 노출 기간을 적용한다. 만료 공지 링크는 목록으로 돌아가고 점검·버전 제한은 이유와 다음 행동을 안내한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f16">DH-F16</a></td></tr>
+<tr id="dh-r17"><td data-label="요구사항"><strong>DH-R17 · 로그아웃과 세션 정리</strong></td><td data-label="사용자·운영자 요구">로그아웃 확인 후 세션을 종료하고 로그인 화면으로 돌아간다.</td><td data-label="수용 기준">취소 시 유지한다. 계정 전환 시 이전 사용자의 로컬 화면·세션 정보가 노출되지 않아야 한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f17">DH-F17</a></td></tr>
+<tr id="dh-r18"><td data-label="요구사항"><strong>DH-R18 · 회원 탈퇴와 재인증</strong></td><td data-label="사용자·운영자 요구">마이페이지에서 삭제 범위를 확인한 뒤 Google 재인증과 복구 불가 확인을 거쳐 탈퇴한다.</td><td data-label="수용 기준">취소는 탈퇴 안내로, 뒤로가기는 마이페이지로 복귀한다. 확인 전 탈퇴 버튼은 비활성이다. Google 계정과 Google Play 구독은 별도로 관리한다.</td><td data-label="관련 기능"><a href="specification.html#dh-f18">DH-F18</a></td></tr>
+</tbody></table></div>
+</section><section class="doc-chapter" id="validation"><h2>인수 검수와 결정 항목</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">구분</th><th scope="col">검수 내용</th></tr></thead><tbody>
+<tr><td data-label="구분">태블릿과 접근성</td><td data-label="검수 내용">1024×600에서 준비·연주·결과의 핵심 조작이 가려지지 않는지 확인한다. 주요 조작 48×48px, 인접 간격 8px, 색상 외 선택 신호와 언어별 텍스트 잘림을 검수한다.</td></tr>
+<tr><td data-label="구분">연주·MIDI·음원</td><td data-label="검수 내용">판정 경계, 음원 동기화, 3가지 악보 형식과 일시정지 복귀를 Unity와 실제 입력 장치에서 확인한다. 킥 매핑과 지연 보정 방식을 확정한다.</td></tr>
+<tr><td data-label="구분">데이터와 운영</td><td data-label="검수 내용">중복 저장, 타 사용자 기록 격리, 만료 권한, 구매 복원, 탈퇴·보존을 테스트 계정과 서버에서 확인한다. 운영 카테고리와 실제 상품 매핑을 확정한다.</td></tr>
+<tr><td data-label="구분">인지 결과</td><td data-label="검수 내용">선택한 언어가 모든 화면에 일관되게 표시되는지 확인한다. 결과 화면의 5개 지표를 그래프와 대조하고, 터치와 MIDI 입력 경로를 각각 점검한다. 연령별 비교는 규준의 모집단·표본·버전·검증 근거 확보 후 적용한다.</td></tr>
+</tbody></table></div>
+</section>
+<footer>출처 · 사용자 앱 디자이너 전달본 R1 및 화면 사양서(2026.08.26), 사용자 앱 개발 전달본 R6(2026.09.07)<br>웹 목업과 개발 목표 사양을 함께 정리했다. 실제 Unity·MIDI 장치·인증·결제·서버 저장·규준 연동은 별도 통합 검수 범위다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

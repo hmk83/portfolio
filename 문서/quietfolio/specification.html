@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>콰이어트폴리오 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document quietfolio-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>콰이어트폴리오 기능명세서</h1><p class="meta project-scope">현재 개발 중인 프로젝트입니다. iPhone 17 시뮬레이터에서 확인한 화면과 차수별 개발 목표를 구분해 기록했습니다.</p></header><nav class="document-tabs" aria-label="콰이어트폴리오 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">기능 20개의 처리와 예외를 정리했다. 각 기능에서 요구사항과 해당 iPhone 화면으로 이동할 수 있다.</p><nav class="screen-index" aria-label="문서 목차"><a href="#writing">시작 · 원고 저장</a><a href="#references">집필 자료 · 인물</a><a href="#reading">읽기 · 파일 · 백업</a><a href="#settings">설정 · 계정 · 검토</a></nav><section class="doc-chapter" id="service-scope"><h2>기능 상태와 데이터 보존</h2>
+
+<p>원고는 회차와 저장 판본을 기준으로 관리한다. 표시한 구절, 자료, 첨부와 관계도는 원고 본문과 별도로 보존한다. 백업 복원은 별도 사본으로 추가한다.</p>
+<p>Pencil과 기기 잠금은 지원 기기에서 확인할 항목이다. PC의 계정 보관과 검토는 구현 및 모의 검증 범위이며 자동 기기 동기화는 후속 검증 범위다.</p>
+</section>
+<section class="doc-chapter" id="writing"><h2>시작 · 원고 저장</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="f-01"><td data-label="기능과 요구사항"><strong>F-01 · 인트로 표시</strong><br><a href="requirements.html#r-15">R-15</a></td><td data-label="정상 처리">Apple 앱 프로세스 시작 시 현지 날짜와 언어를 읽어 노트 표지를 표시한다. 상단 안전 영역 아래에 심볼과 로고를 두고 인트로가 표시된 시점부터 약 3.5초 후에 넘긴다.</td><td data-label="예외와 검수 기준">일반 세로에는 문구를 로고 아래에 둔다. 넓은 가로는 로고와 문구를 좌우 배치한다. 동작 줄이기·VoiceOver에서는 문구를 즉시 완성해 표시한다.</td></tr>
+<tr id="f-02"><td data-label="기능과 요구사항"><strong>F-02 · 작품 만들기</strong><br><a href="requirements.html#r-01">R-01</a><br><a href="screens.html#screen-1">화면 QU-S01 참고</a></td><td data-label="정상 처리">서재에서 새 작품을 누르고 제목을 입력해 만든다. 저장한 작품을 작품 화면에서 연다.</td><td data-label="예외와 검수 기준">공백만 입력하면 생성하지 않는다. 제목 필드는 최대 160자다. 실패하면 기존 서재를 유지하고 오류를 표시한다.</td></tr>
+<tr id="f-03"><td data-label="기능과 요구사항"><strong>F-03 · 작품 이름 수정 및 삭제</strong><br><a href="requirements.html#r-01">R-01</a><br><a href="screens.html#screen-1">화면 QU-S01 참고</a></td><td data-label="정상 처리">길게 누르면 수정·삭제 메뉴가 열린다. 한 번에 한 메뉴만 열며, 왼쪽 밀기로 삭제 버튼에 접근할 수 있다.</td><td data-label="예외와 검수 기준">삭제 확인을 승인하면 작품과 회차·자료·판본·하이라이트·관계도를 제거한다. 취소는 아무것도 삭제하지 않는다. 다른 창에서 변경된 제목과 충돌하면 작업을 중단한다.</td></tr>
+<tr id="f-04"><td data-label="기능과 요구사항"><strong>F-04 · 회차 선택 및 목록 표시</strong><br><a href="requirements.html#r-02">R-02</a><br><a href="screens.html#screen-1">화면 QU-S01 참고</a></td><td data-label="정상 처리">작품 화면에서 새 회차를 생성하거나 기존 회차를 연다. 회차 목록과 자료함을 각각 접고 펼친다.</td><td data-label="예외와 검수 기준">10개 초과 시 기본 10개와 펼치기를 표시한다. 역순 정렬을 전환한다. 선택 회차가 기본 범위 밖이면 해당 항목을 볼 수 있도록 펼친다.</td></tr>
+<tr id="f-05"><td data-label="기능과 요구사항"><strong>F-05 · 원고 입력과 저장</strong><br><a href="requirements.html#r-03">R-03</a><br><a href="screens.html#screen-2">화면 QU-S02 참고</a></td><td data-label="정상 처리">회차 편집기는 현재 판본 번호를 기준으로 본문을 저장하고, 완료 후에만 저장 상태를 표시한다. 화면 이동 전 대기 저장을 시도한다.</td><td data-label="예외와 검수 기준">저장된 판본 번호와 다를 경우 덮어쓰지 않고 충돌 안내와 원고 확보 경로를 제공한다. 재열기에서는 저장된 원고를 읽는다.</td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="references"><h2>집필 자료 · 인물</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="f-06"><td data-label="기능과 요구사항"><strong>F-06 · 집필과 자료 참조</strong><br><a href="requirements.html#r-04">R-04</a>, <a href="requirements.html#r-06">R-06</a><br><a href="screens.html#screen-2">화면 QU-S02 참고</a></td><td data-label="정상 처리">집필 화면은 몰입 모드로 연다. 읽기로 전환하거나 더보기에서 몰입 모드를 변경한다. 자료 열기에서 같은 작품의 자료나 다른 회차를 고른다.</td><td data-label="예외와 검수 기준">가용 폭이 충분하면 자료 패널과 원고를 나란히 배치하고 경계를 조절한다. 좁은 화면에서는 자료를 별도 보기로 연다.</td></tr>
+<tr id="f-07"><td data-label="기능과 요구사항"><strong>F-07 · 대사와 생각 자동 줄바꿈</strong><br><a href="requirements.html#r-05">R-05</a></td><td data-label="정상 처리">설정 → 실험실에서 자동 줄바꿈을 켠 뒤 빈 줄에서 큰따옴표 또는 작은따옴표를 입력한다. 같은 따옴표로 닫으면 빈 줄을 두고 이동한다.</td><td data-label="예외와 검수 기준">기본 꺼짐. 본문 중간 인용, 붙여넣기 및 기존 문장에는 이 규칙을 소급 적용하지 않는다.</td></tr>
+<tr id="f-08"><td data-label="기능과 요구사항"><strong>F-08 · 작가 도구와 복구</strong><br><a href="requirements.html#r-08">R-08</a></td><td data-label="정상 처리">작가 도구에서 분량 목표·진행 상태·줄거리·용어집, 기본 규칙 퇴고, 판본 비교를 연다.</td><td data-label="예외와 검수 기준">판본이나 선택 문단을 새 회차 사본으로 복원할 수 있다. 전문 교정이나 자동 대필 기능으로 간주하지 않는다.</td></tr>
+<tr id="f-09"><td data-label="기능과 요구사항"><strong>F-09 · 자료 문서 관리</strong><br><a href="requirements.html#r-06">R-06</a><br><a href="screens.html#screen-3">화면 QU-S03 참고</a></td><td data-label="정상 처리">자료함 기본 문서 4종을 편집하거나 새 자료를 만든다. 자료별로 최대 8 MiB 파일 1개를 첨부한다.</td><td data-label="예외와 검수 기준">크기 초과 또는 실패 시 원본 자료를 유지한다. 첨부와 자료는 서재 백업에 포함하고 작품 합본에서는 제외한다.</td></tr>
+<tr id="f-10"><td data-label="기능과 요구사항"><strong>F-10 · 인물과 관계도</strong><br><a href="requirements.html#r-07">R-07</a></td><td data-label="정상 처리">인물과 사용자 항목을 추가하고 기본 관계 유형 10종 중 선택하거나 관계 이름·색을 관리한다. 연결선에 메모를 남긴다.</td><td data-label="예외와 검수 기준">인물·자료 ID를 연계한다. 사망 인물은 회색과 상태 문구로 표시한다. 유형 색 변경은 해당 관계선에 공통 반영한다.</td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="reading"><h2>읽기 · 파일 · 백업</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="f-11"><td data-label="기능과 요구사항"><strong>F-11 · 읽기 보기 방식</strong><br><a href="requirements.html#r-09">R-09</a></td><td data-label="정상 처리">읽기 도구에서 글자 크기, 줄·문단 간격, 여백을 조정한다. 보기 방식에서 스크롤 또는 페이지 넘김을 고른다. 페이지 넘김 효과는 자연스럽게, 책 넘김, 밀기다.</td><td data-label="예외와 검수 기준">설정이 보기 방식에 적용된다. 좁은 화면은 하단 도구, 넓은 가로 화면은 오른쪽 제어 영역에 맞춰 표시한다.</td></tr>
+<tr id="f-12"><td data-label="기능과 요구사항"><strong>F-12 · 하이라이트와 원문</strong><br><a href="requirements.html#r-10">R-10</a>, <a href="requirements.html#r-11">R-11</a></td><td data-label="정상 처리">읽기 본문에서 범위를 선택해 형광펜 표시를 만들고 색 5종으로 바꾸거나 지울 수 있다. Apple 앱은 Pencil 입력으로 구절을 표시하는 경로가 있다.</td><td data-label="예외와 검수 기준">작품·전체 모음에서 표시를 찾고 본문에서 보기를 누르면 표시 당시 판본과 위치를 확인한다. 표시 데이터는 원고 본문과 별도로 저장된다.</td></tr>
+<tr id="f-13"><td data-label="기능과 요구사항"><strong>F-13 · 원고 가져오기</strong><br><a href="requirements.html#r-12">R-12</a></td><td data-label="정상 처리">텍스트형 비보호 EPUB을 작품과 회차로 가져온다. TXT·Markdown·DOCX는 진입 위치에 따라 새 작품 또는 대상 작품의 회차로 가져온다.</td><td data-label="예외와 검수 기준">UTF-8 텍스트와 기본 Word 서식을 지원한다. DRM·손상 파일을 거절하며 이미지 및 복잡한 조판의 보존을 보장하지 않는다.</td></tr>
+<tr id="f-14"><td data-label="기능과 요구사항"><strong>F-14 · 파일 내보내기</strong><br><a href="requirements.html#r-13">R-13</a><br><a href="screens.html#screen-4">화면 QU-S04 참고</a></td><td data-label="정상 처리">회차 또는 작품 합본에서 출력 스타일을 선택하고 미리 본다. TXT·MD·DOCX·HTML·EPUB을 생성한다. PC에서 인쇄 또는 PDF 저장을 연다.</td><td data-label="예외와 검수 기준">Apple 기기의 앱에서 내보낸 파일은 시스템 공유 메뉴로 전달한다. 인쇄·PDF는 PC 경로다. 합본에는 회차 순서를 반영하고 자료는 넣지 않는다.</td></tr>
+<tr id="f-15"><td data-label="기능과 요구사항"><strong>F-15 · 서재 백업 복원</strong><br><a href="requirements.html#r-14">R-14</a></td><td data-label="정상 처리">설정의 백업 및 복원에서 JSON을 저장하고 불러온다. schemaVersion 1~3을 읽고 새 ID로 내부 참조를 재연결한다.</td><td data-label="예외와 검수 기준">복원은 별도 사본으로 추가하며 기존 작품을 덮지 않는다. 파일 형식·버전·참조가 유효하지 않으면 중단한다.</td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="settings"><h2>설정 · 계정 · 검토</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="f-16"><td data-label="기능과 요구사항"><strong>F-16 · 설정과 공통 화면</strong><br><a href="requirements.html#r-16">R-16</a>, <a href="requirements.html#r-17">R-17</a></td><td data-label="정상 처리">화면 및 글꼴에서 테마·앱 언어·글꼴을 고른다. 디바이스에 견고딕이 없으면 기본 고딕으로 대체한다. 설정이 끝나면 이전 화면으로 돌아간다.</td><td data-label="예외와 검수 기준">Duo 커버의 가로 상단 제어행, 펼침의 오른쪽 제어 영역과 안전 여백을 고려한다. 제목 자동 초점의 외곽선과 조작 요소의 키보드 초점은 다르게 처리한다.</td></tr>
+<tr id="f-17"><td data-label="기능과 요구사항"><strong>F-17 · 기기 인증 잠금</strong><br><a href="requirements.html#r-18">R-18</a></td><td data-label="정상 처리">Apple 앱 설정에서 잠금을 선택한다. 보호가 켜진 상태에서 돌아오면 기기 인증을 요청하고 앱 전환 시 원고 화면을 가린다.</td><td data-label="예외와 검수 기준">취소 또는 실패 후 잠금이 유지돼야 한다. Face ID·Touch ID·암호 등의 실제 동작은 대응 기기에서 별도 검수한다.</td></tr>
+<tr id="f-18"><td data-label="기능과 요구사항"><strong>F-18 · PC 계정과 명시적 보관</strong><br><a href="requirements.html#r-19">R-19</a>, <a href="requirements.html#r-21">R-21</a></td><td data-label="정상 처리">설정된 PC 웹에서 Apple·Google OAuth로 로그인한다. 사용자가 보관을 요청하면 계정에 판본을 추가하고 동의를 거쳐 로컬 사본으로 복원한다.</td><td data-label="예외와 검수 기준">오래된 판본 기댓값 또는 중복 요청을 구분한다. 자동 기기 동기화, 장치용 로그인, 영속 오프라인 큐는 보관 흐름과 별개다.</td></tr>
+<tr id="f-19"><td data-label="기능과 요구사항"><strong>F-19 · 고정 검토본과 댓글</strong><br><a href="requirements.html#r-20">R-20</a></td><td data-label="정상 처리">선택 회차의 제목·본문만 고정본으로 생성한다. 지정 계정 검토자가 구절 댓글과 답글을 쓰고, 작성자가 해결·재열기·회수한다.</td><td data-label="예외와 검수 기준">기본 만료는 7일이다. 비초대·만료·회수 시 이후 요청을 거부한다. 댓글 인용 범위는 고정본과 대조한다.</td></tr>
+<tr id="f-20"><td data-label="기능과 요구사항"><strong>F-20 · 플랫폼 진입과 공개 조건</strong><br><a href="requirements.html#r-17">R-17</a>, <a href="requirements.html#r-22">R-22</a></td><td data-label="정상 처리">PC는 브라우저로 진입한다. Apple 앱 빌드 대상은 iOS·iPadOS 18 이상, Duo의 네이티브 제어 영역 API는 iOS 27.1 이상이다. 모바일 웹은 앱 설치 또는 PC 이용을 안내한다.</td><td data-label="예외와 검수 기준">실운영 인증, 권한과 공개 QA를 별도로 통과해야 한다. 전문 교정·직접 발행·결제는 현재 제공 동작으로 취급하지 않는다.</td></tr>
+</tbody></table></div>
+</section>
+<footer>근거 · Quietfolio 요구사항 정의서 및 기능명세서 v1.0 · 2026.12.02<br>확인한 화면은 iPhone 17 시뮬레이터 기준이다. 배포 전에는 운영 계정 인증, 기기별 동작과 App Store 배포 절차를 확인해야 한다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

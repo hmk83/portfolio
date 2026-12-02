@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 보고 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 보고 요구사항 정의서</h1><p class="meta project-scope">콘텐츠개발팀 업무 리포트 자동화 시스템 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 보고 설계 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">콘텐츠개발팀 실무자가 수행 업무와 다음 예정 업무를 날짜별로 정리하고, 보고용 텍스트를 작성하는 화면이다.</p>
+<section class="doc-chapter" id="workflow"><h2>업무 범위</h2>
+<p>날짜 선택 → 업무 등록 또는 조회 → 일간·주간 텍스트 복사 → 보고 양식에 붙여넣기</p>
+</section>
+<section class="doc-chapter" id="criteria"><h2>요구사항과 수용 기준</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구 ID</th><th scope="col">요구사항</th><th scope="col">수용 기준</th><th scope="col">기능명세</th></tr></thead><tbody>
+<tr id="RP-REQ-01">
+<td data-label="요구 ID">RP-REQ-01</td>
+<td data-label="요구사항">선택 날짜의 수행 업무와 예정 업무를 조회할 수 있어야 한다.</td>
+<td data-label="수용 기준">날짜를 바꾸면 해당 날짜를 기준으로 업무 목록과 요약이 갱신된다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-01">RP-FN-01</a></td>
+</tr>
+<tr id="RP-REQ-02">
+<td data-label="요구 ID">RP-REQ-02</td>
+<td data-label="요구사항">수행한 업무와 향후 계획을 구분해 등록할 수 있어야 한다.</td>
+<td data-label="수용 기준">수행 업무는 일반 목록에 표시되고 예정 업무는 다음 예정 업무 영역에서 확인된다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-02">RP-FN-02</a></td>
+</tr>
+<tr id="RP-REQ-03">
+<td data-label="요구 ID">RP-REQ-03</td>
+<td data-label="요구사항">등록된 업무 내용을 수정하고 필요한 경우 삭제할 수 있어야 한다.</td>
+<td data-label="수용 기준">수정을 저장하면 변경한 내용이 표시되고, 삭제를 완료하면 목록에서 사라진다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-03">RP-FN-03</a></td>
+</tr>
+<tr id="RP-REQ-04">
+<td data-label="요구 ID">RP-REQ-04</td>
+<td data-label="요구사항">선택한 날짜의 업무를 분류별로 확인하고, 다음에 할 일도 함께 볼 수 있어야 한다.</td>
+<td data-label="수용 기준">업무가 있는 날에는 카테고리별 요약과 업무 목록이 대응한다. 빈 날짜에는 등록된 업무가 없다는 문구가 표시된다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-04">RP-FN-04</a></td>
+</tr>
+<tr id="RP-REQ-05">
+<td data-label="요구 ID">RP-REQ-05</td>
+<td data-label="요구사항">업무 내용을 일간·주간 보고용 텍스트로 복사할 수 있어야 한다.</td>
+<td data-label="수용 기준">일간 복사는 선택일 기준으로 동작하고, 주간 복사에서는 기간과 복사할 내용을 확인할 수 있다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-05">RP-FN-05</a></td>
+</tr>
+<tr id="RP-REQ-06">
+<td data-label="요구 ID">RP-REQ-06</td>
+<td data-label="요구사항">연도별로 월간 보고서 링크를 관리하고 열 수 있어야 한다.</td>
+<td data-label="수용 기준">1~12월 링크 슬롯을 확인할 수 있고, 저장된 월의 링크를 열 수 있다.</td>
+<td data-label="기능명세"><a href="specification.html#RP-FN-06">RP-FN-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>상단 탐색은 일간 화면을 제공한다. 주간 보고용 텍스트는 복사 팝업에서 확인하고, 월간 보고서는 해당 월의 저장된 링크로 연다.</p><p>기존 갤러리에는 월간 리포트와 통계 작업 화면도 포함되어 있다. 이 문서의 기능 범위는 일간 보고 화면을 기준으로 한다.</p>
+</section>
+<footer>출처 · HUB 보고 요구사항 정의서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

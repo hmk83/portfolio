@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주은쌤 2.0 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>주은쌤 2.0 요구사항 정의서</h1><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p><p class="meta project-scope">공개 안내와 체험, 소속 학원·기관에서 사용하는 회원 학습, 관리자 운영을 포함합니다. 학부모는 학원에서 공유한 학생 리포트를 열람할 수 있습니다.</p></header><nav class="document-tabs" aria-label="주은쌤 2.0 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">공개 사이트와 회원 서비스, 관리자 운영의 요구사항 47개와 공통 품질 기준 5개를 정리했다.</p><nav class="screen-index" aria-label="문서 목차"><a href="#public">공개 사이트와 고객 접점</a><a href="#account">계정과 마이페이지</a><a href="#practice">웹학습과 학생 리포트</a><a href="#resources">확장 학습과 학습 자료</a><a href="#members">관리자 접속 통계와 회원</a><a href="#content">관리자 강의와 콘텐츠</a><a href="#operations">관리자 문의와 운영 정책</a><a href="#quality">품질·검수 기준</a></nav><section class="doc-chapter" id="service-scope"><h2>이용 역할과 서비스 흐름</h2>
+
+<p>방문자는 프로그램과 공지·FAQ를 살펴보고 공개 체험을 이용한다. 회원은 선택한 학원·기관에 연결된 학생과 권한을 기준으로 웹학습과 강의를 이용한다. 관리자는 배정받은 메뉴에서 회원·콘텐츠·문의·통계를 관리한다.</p>
+<p>홈·안내 → 로그인과 소속 선택 → 학생 또는 강좌 선택 → 실행 → 기록·랭킹·리포트 확인. 관리자는 운영 설정과 접근 권한을 적용하고 이용 결과를 확인한다.</p>
+</section><section class="doc-chapter" id="public"><h2>공개 사이트와 고객 접점</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="u01"><td data-label="ID와 항목"><strong>U01 · 홈과 주은소개</strong></td><td data-label="사용자·운영자 요구">공개 정보를 상단 메뉴와 홈에서 탐색할 수 있다.</td><td data-label="수용 기준">메뉴를 클릭하면 대응 상세가 열린다.</td><td data-label="연결 문서"><a href="specification.html#u01">기능명세</a> · <a href="screens.html#u01">화면설계</a></td></tr>
+<tr id="u02"><td data-label="ID와 항목"><strong>U02 · 프로그램 상세</strong></td><td data-label="사용자·운영자 요구">도입 프로그램 소개와 문의 진입점을 제공한다.</td><td data-label="수용 기준">프로그램별 상세와 해당 문의가 연결된다.</td><td data-label="연결 문서"><a href="specification.html#u02">기능명세</a> · <a href="screens.html#u02">화면설계</a></td></tr>
+<tr id="u03"><td data-label="ID와 항목"><strong>U03 · 도입 문의와 체험수업</strong></td><td data-label="사용자·운영자 요구">도입 문의와 체험수업 신청을 구분해 접수한다.</td><td data-label="수용 기준">유형에 맞는 관리자 목록에 표시된다.</td><td data-label="연결 문서"><a href="specification.html#u03">기능명세</a> · <a href="screens.html#u03">화면설계</a></td></tr>
+<tr id="u04"><td data-label="ID와 항목"><strong>U04 · 자격증 소개 및 문의</strong></td><td data-label="사용자·운영자 요구">자격증 과정 안내와 문의를 제공한다.</td><td data-label="수용 기준">도입·체험 문의와 유형이 구분된다.</td><td data-label="연결 문서"><a href="specification.html#u04">기능명세</a> · <a href="screens.html#u04">화면설계</a></td></tr>
+<tr id="u05"><td data-label="ID와 항목"><strong>U05 · 공지사항과 자주묻는질문</strong></td><td data-label="사용자·운영자 요구">공개 게시물의 목록과 상세를 조회할 수 있다.</td><td data-label="수용 기준">게시 상태인 콘텐츠가 목록에서 열리고 직접 링크가 맞는다.</td><td data-label="연결 문서"><a href="specification.html#u05">기능명세</a> · <a href="screens.html#u05">화면설계</a></td></tr>
+<tr id="u06"><td data-label="ID와 항목"><strong>U06 · 언어와 정책</strong></td><td data-label="사용자·운영자 요구">서비스 언어와 약관·개인정보 문서를 확인할 수 있다.</td><td data-label="수용 기준">지원 경로에서 언어값을 유지하며 정책 상세가 열려야 한다.</td><td data-label="연결 문서"><a href="specification.html#u06">기능명세</a> · <a href="screens.html#u06">화면설계</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="account"><h2>계정과 마이페이지</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="u07"><td data-label="ID와 항목"><strong>U07 · 로그인과 비밀번호</strong></td><td data-label="사용자·운영자 요구">일반 계정 또는 제공되는 소셜 로그인으로 접속한다.</td><td data-label="수용 기준">로그인 성공 후 인증된 홈을 열고 모달이 닫힌다.</td><td data-label="연결 문서"><a href="specification.html#u07">기능명세</a> · <a href="screens.html#u07">화면설계</a></td></tr>
+<tr id="u08"><td data-label="ID와 항목"><strong>U08 · 가입과 기존 회원 확인</strong></td><td data-label="사용자·운영자 요구">학원·기관·일반 구분으로 가입하고 기존 계정을 확인한다.</td><td data-label="수용 기준">가입 유형별 필수 정보 누락과 기존 계정 후보를 각각 처리한다.</td><td data-label="연결 문서"><a href="specification.html#u08">기능명세</a> · <a href="screens.html#u08">화면설계</a></td></tr>
+<tr id="u09"><td data-label="ID와 항목"><strong>U09 · 연결 학원 선택과 추가 신청</strong></td><td data-label="사용자·운영자 요구">한 계정에 연결된 학원별 영역을 선택할 수 있다.</td><td data-label="수용 기준">활성 학원 전환 뒤 목록과 권한이 해당 소속에 맞는다.</td><td data-label="연결 문서"><a href="specification.html#u09">기능명세</a> · <a href="screens.html#u09">화면설계</a></td></tr>
+<tr id="u10"><td data-label="ID와 항목"><strong>U10 · 회원 정보와 이용 권한</strong></td><td data-label="사용자·운영자 요구">내 정보와 도입 프로그램 상태를 확인한다.</td><td data-label="수용 기준">권한 과목과 상태가 활성 계정에 맞게 표시된다.</td><td data-label="연결 문서"><a href="specification.html#u10">기능명세</a> · <a href="screens.html#u10">화면설계</a></td></tr>
+<tr id="u11"><td data-label="ID와 항목"><strong>U11 · 학생 등록과 관리</strong></td><td data-label="사용자·운영자 요구">소속 회원이 자기 학원 학생을 관리할 수 있다.</td><td data-label="수용 기준">학생 등록 후 해당 계정의 선택 화면에서 표시된다.</td><td data-label="연결 문서"><a href="specification.html#u11">기능명세</a> · <a href="screens.html#u11">화면설계</a></td></tr>
+<tr id="u12"><td data-label="ID와 항목"><strong>U12 · 웹학습 통계와 랭킹판 설정</strong></td><td data-label="사용자·운영자 요구">내 학원의 기록과 TV 랭킹판 설정에 접근할 수 있다.</td><td data-label="수용 기준">활성 학원의 통계와 저장한 랭킹판 설정을 표시한다.</td><td data-label="연결 문서"><a href="specification.html#u12">기능명세</a> · <a href="screens.html#u12">화면설계</a></td></tr>
+<tr id="u13"><td data-label="ID와 항목"><strong>U13 · 알림센터</strong></td><td data-label="사용자·운영자 요구">로그인한 회원이 수신한 알림을 조회한다.</td><td data-label="수용 기준">내 계정의 수신 내역만 표시된다.</td><td data-label="연결 문서"><a href="specification.html#u13">기능명세</a> · <a href="screens.html#u13">화면설계</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="practice"><h2>웹학습과 학생 리포트</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="u14"><td data-label="ID와 항목"><strong>U14 · 학생 선택과 체험</strong></td><td data-label="사용자·운영자 요구">등록 학생 또는 이름 없는 체험 모드로 진입할 수 있다.</td><td data-label="수용 기준">학생 실행은 학생 ID를, 체험 실행은 체험 모드를 사용한다.</td><td data-label="연결 문서"><a href="specification.html#u14">기능명세</a> · <a href="screens.html#u14">화면설계</a></td></tr>
+<tr id="u15"><td data-label="ID와 항목"><strong>U15 · 콘텐츠 목록과 탐색</strong></td><td data-label="사용자·운영자 요구">피아노·드럼·미술 및 체험 콘텐츠를 조건으로 찾는다.</td><td data-label="수용 기준">선택한 분류와 필터가 일치하며 빈 결과가 안내된다.</td><td data-label="연결 문서"><a href="specification.html#u15">기능명세</a> · <a href="screens.html#u15">화면설계</a></td></tr>
+<tr id="u16"><td data-label="ID와 항목"><strong>U16 · 학습 실행과 이용 기록</strong></td><td data-label="사용자·운영자 요구">권한이 확인된 콘텐츠를 실행하고 기록을 남긴다.</td><td data-label="수용 기준">승인된 콘텐츠만 열리고 해당 학생 기록에 연결된다.</td><td data-label="연결 문서"><a href="specification.html#u16">기능명세</a> · <a href="screens.html#u16">화면설계</a></td></tr>
+<tr id="u17"><td data-label="ID와 항목"><strong>U17 · 콘텐츠별 랭킹</strong></td><td data-label="사용자·운영자 요구">참여 가능한 학생이 종료 점수와 범위별 랭킹을 확인한다.</td><td data-label="수용 기준">동일 시도는 한 번 저장되고 반영 지연·학원 확인 상태를 구분한다.</td><td data-label="연결 문서"><a href="specification.html#u17">기능명세</a> · <a href="screens.html#u17">화면설계</a></td></tr>
+<tr id="u18"><td data-label="ID와 항목"><strong>U18 · 학생 통합 학습 리포트</strong></td><td data-label="사용자·운영자 요구">기간별 활동과 학습 추이를 학생 기준으로 확인한다.</td><td data-label="수용 기준">기간 변경으로 집계가 갱신되고 기록이 없을 때 빈 상태가 표시된다.</td><td data-label="연결 문서"><a href="specification.html#u18">기능명세</a> · <a href="screens.html#u18">화면설계</a></td></tr>
+<tr id="u19"><td data-label="ID와 항목"><strong>U19 · 웹학습 랭킹판</strong></td><td data-label="사용자·운영자 요구">허용 범위에 해당하는 순위판을 제공한다.</td><td data-label="수용 기준">범위 및 공개 정책에 맞는 순위를 렌더링한다.</td><td data-label="연결 문서"><a href="specification.html#u19">기능명세</a> · <a href="screens.html#u19">화면설계</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="resources"><h2>확장 학습과 학습 자료</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="u20"><td data-label="ID와 항목"><strong>U20 · AI 이러닝</strong></td><td data-label="사용자·운영자 요구">권한이 있는 학생이 교재·챕터를 선택해 학습한다.</td><td data-label="수용 기준">미공개 단원은 실행 대상에서 제외되고 선택한 챕터가 열린다.</td><td data-label="연결 문서"><a href="specification.html#u20">기능명세</a> · <a href="screens.html#u20">화면설계</a></td></tr>
+<tr id="u21"><td data-label="ID와 항목"><strong>U21 · 방학특강</strong></td><td data-label="사용자·운영자 요구">운영 중인 특강의 주차별 콘텐츠·자료·순위를 조회한다.</td><td data-label="수용 기준">설정된 주차와 공개·참여 기간이 표시와 입력 가능 여부에 반영된다.</td><td data-label="연결 문서"><a href="specification.html#u21">기능명세</a> · <a href="screens.html#u21">화면설계</a></td></tr>
+<tr id="u22"><td data-label="ID와 항목"><strong>U22 · 나의 강의실</strong></td><td data-label="사용자·운영자 요구">수강 권한이 있는 자격증·도입 강좌를 학습한다.</td><td data-label="수용 기준">권한이 없는 과정에는 접근할 수 없고 강좌별 진도가 반영된다.</td><td data-label="연결 문서"><a href="specification.html#u22">기능명세</a> · <a href="screens.html#u22">화면설계</a></td></tr>
+<tr id="u23"><td data-label="ID와 항목"><strong>U23 · 영상실</strong></td><td data-label="사용자·운영자 요구">카테고리별 영상을 찾아 재생한다.</td><td data-label="수용 기준">선택한 영상이 상세에 연결되고 권한 조건을 따른다.</td><td data-label="연결 문서"><a href="specification.html#u23">기능명세</a> · <a href="screens.html#u23">화면설계</a></td></tr>
+<tr id="u24"><td data-label="ID와 항목"><strong>U24 · 자료실</strong></td><td data-label="사용자·운영자 요구">자료를 분류·검색하고 권한에 맞게 내려받는다.</td><td data-label="수용 기준">허용 자료의 다운로드가 동작하며 제한 자료에는 접근 안내가 뜬다.</td><td data-label="연결 문서"><a href="specification.html#u24">기능명세</a> · <a href="screens.html#u24">화면설계</a></td></tr>
+<tr id="u25"><td data-label="ID와 항목"><strong>U25 · 수료증 확인</strong></td><td data-label="사용자·운영자 요구">발급 상태인 수료증을 확인할 수 있다.</td><td data-label="수용 기준">연결된 발급 건을 확인할 수 있다.</td><td data-label="연결 문서"><a href="specification.html#u25">기능명세</a> · <a href="screens.html#u25">화면설계</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="members"><h2>관리자 접속 통계와 회원</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="a01"><td data-label="ID와 항목"><strong>A01 · 대시보드</strong></td><td data-label="사용자·운영자 요구">일별·기간별 운영 현황을 확인할 수 있다.</td><td data-label="수용 기준">기간과 데이터 종류에 맞는 값이 표시된다.</td><td data-label="연결 문서"><a href="specification.html#a01">기능명세</a> · <a href="screens.html#a01">화면설계</a></td></tr>
+<tr id="a02"><td data-label="ID와 항목"><strong>A02 · 로그인 통계</strong></td><td data-label="사용자·운영자 요구">로그인 및 시간대별 접속을 조회한다.</td><td data-label="수용 기준">표시 집계의 기간·중복 기준을 확인할 수 있다.</td><td data-label="연결 문서"><a href="specification.html#a02">기능명세</a> · <a href="screens.html#a02">화면설계</a></td></tr>
+<tr id="a03"><td data-label="ID와 항목"><strong>A03 · 메뉴 이용 통계</strong></td><td data-label="사용자·운영자 요구">메뉴별 조회수와 이용 시간을 비교한다.</td><td data-label="수용 기준">날짜 필터와 지표가 일치한다.</td><td data-label="연결 문서"><a href="specification.html#a03">기능명세</a> · <a href="screens.html#a03">화면설계</a></td></tr>
+<tr id="a04"><td data-label="ID와 항목"><strong>A04 · 콘텐츠 이용 순위</strong></td><td data-label="사용자·운영자 요구">회원·콘텐츠의 실행 기록을 순위와 합계로 조회한다.</td><td data-label="수용 기준">이용 횟수와 기간 조건을 확인할 수 있다.</td><td data-label="연결 문서"><a href="specification.html#a04">기능명세</a> · <a href="screens.html#a04">화면설계</a></td></tr>
+<tr id="a05"><td data-label="ID와 항목"><strong>A05 · 회원관리</strong></td><td data-label="사용자·운영자 요구">회원·학생·프로그램 접근권한을 조회·관리한다.</td><td data-label="수용 기준">확인된 신규 매칭 인원 또는 0명이 표시된다.</td><td data-label="연결 문서"><a href="specification.html#a05">기능명세</a> · <a href="screens.html#a05">화면설계</a></td></tr>
+<tr id="a06"><td data-label="ID와 항목"><strong>A06 · 프로그램 매칭</strong></td><td data-label="사용자·운영자 요구">업로드한 학원장·구독 자료로 회원 권한을 관리한다.</td><td data-label="수용 기준">동일 파일이 최신 목록에 중복되지 않고 변경·신규 매칭 결과를 확인한다.</td><td data-label="연결 문서"><a href="specification.html#a06">기능명세</a> · <a href="screens.html#a06">화면설계</a></td></tr>
+<tr id="a07"><td data-label="ID와 항목"><strong>A07 · 구 회원정보와 가맹원 체험</strong></td><td data-label="사용자·운영자 요구">이전 회원 명단과 가맹원 체험 내역을 운영한다.</td><td data-label="수용 기준">각 목록과 상태가 메뉴별로 구분된다.</td><td data-label="연결 문서"><a href="specification.html#a07">기능명세</a> · <a href="screens.html#a07">화면설계</a></td></tr>
+<tr id="a08"><td data-label="ID와 항목"><strong>A08 · 학원 추가 신청</strong></td><td data-label="사용자·운영자 요구">소속 추가 요청의 결과를 관리한다.</td><td data-label="수용 기준">처리 결과가 신청 상태에 반영된다.</td><td data-label="연결 문서"><a href="specification.html#a08">기능명세</a> · <a href="screens.html#a08">화면설계</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="content"><h2>관리자 강의와 콘텐츠</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="a09"><td data-label="ID와 항목"><strong>A09 · 자격증 강의·수강 회원</strong></td><td data-label="사용자·운영자 요구">자격증 과정과 수강 권한을 관리한다.</td><td data-label="수용 기준">수강 권한이 해당 과정 강의실에 반영된다.</td><td data-label="연결 문서"><a href="specification.html#a09">기능명세</a> · <a href="screens.html#a09">화면설계</a></td></tr>
+<tr id="a10"><td data-label="ID와 항목"><strong>A10 · 도입강좌와 수강 회원</strong></td><td data-label="사용자·운영자 요구">도입 교육기관 강의와 이용 대상을 관리한다.</td><td data-label="수용 기준">설정한 강좌와 대상이 강의실에 연결된다.</td><td data-label="연결 문서"><a href="specification.html#a10">기능명세</a> · <a href="screens.html#a10">화면설계</a></td></tr>
+<tr id="a11"><td data-label="ID와 항목"><strong>A11 · 수료증 발급</strong></td><td data-label="사용자·운영자 요구">대상 과정의 수료증 발급 기록을 관리한다.</td><td data-label="수용 기준">발급 건과 수료증 확인 경로가 연결된다.</td><td data-label="연결 문서"><a href="specification.html#a11">기능명세</a> · <a href="screens.html#a11">화면설계</a></td></tr>
+<tr id="a12"><td data-label="ID와 항목"><strong>A12 · 웹학습 콘텐츠 관리</strong></td><td data-label="사용자·운영자 요구">게임·학습 콘텐츠의 등록 및 공개 조건을 관리한다.</td><td data-label="수용 기준">설정 조건이 목록과 실행 화면에 반영된다.</td><td data-label="연결 문서"><a href="specification.html#a12">기능명세</a> · <a href="screens.html#a12">화면설계</a></td></tr>
+<tr id="a13"><td data-label="ID와 항목"><strong>A13 · 영상실·자료실·가맹점 영상</strong></td><td data-label="사용자·운영자 요구">교육 자료와 영상의 분류·공개 정보를 관리한다.</td><td data-label="수용 기준">공개 및 대상 조건에 맞는 이용 화면으로 연결된다.</td><td data-label="연결 문서"><a href="specification.html#a13">기능명세</a> · <a href="screens.html#a13">화면설계</a></td></tr>
+<tr id="a14"><td data-label="ID와 항목"><strong>A14 · 악보제작</strong></td><td data-label="사용자·운영자 요구">학습용 악보 제작과 미리보기·등록 작업을 지원한다.</td><td data-label="수용 기준">악보 프로젝트와 지정한 실행 구성이 연결된다.</td><td data-label="연결 문서"><a href="specification.html#a14">기능명세</a> · <a href="screens.html#a14">화면설계</a></td></tr>
+<tr id="a15"><td data-label="ID와 항목"><strong>A15 · AI 이러닝 운영</strong></td><td data-label="사용자·운영자 요구">교재·챕터와 학습 결과를 관리한다.</td><td data-label="수용 기준">공개 설정이 사용자 교재·챕터 화면에 반영된다.</td><td data-label="연결 문서"><a href="specification.html#a15">기능명세</a> · <a href="screens.html#a15">화면설계</a></td></tr>
+<tr id="a16"><td data-label="ID와 항목"><strong>A16 · 방학특강 운영</strong></td><td data-label="사용자·운영자 요구">시즌, 주차, 자료, 랭킹 조건을 관리한다.</td><td data-label="수용 기준">설정한 시즌과 기간 기준으로 사용자 특강 화면이 달라진다.</td><td data-label="연결 문서"><a href="specification.html#a16">기능명세</a> · <a href="screens.html#a16">화면설계</a></td></tr>
+<tr id="a17"><td data-label="ID와 항목"><strong>A17 · 스뮤플과 랭킹판</strong></td><td data-label="사용자·운영자 요구">별도 콘텐츠 모듈과 랭킹 운영 화면을 제공한다.</td><td data-label="수용 기준">전용 권한으로 해당 모듈에 접근할 수 있다.</td><td data-label="연결 문서"><a href="specification.html#a17">기능명세</a> · <a href="screens.html#a17">화면설계</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="operations"><h2>관리자 문의와 운영 정책</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 항목</th><th scope="col">사용자·운영자 요구</th><th scope="col">수용 기준</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="a18"><td data-label="ID와 항목"><strong>A18 · 무료 이용 정책</strong></td><td data-label="사용자·운영자 요구">대상과 기간에 맞는 무료 접근 정책을 운영한다.</td><td data-label="수용 기준">적용 기간과 범위를 벗어나면 정책 접근이 종료된다.</td><td data-label="연결 문서"><a href="specification.html#a18">기능명세</a> · <a href="screens.html#a18">화면설계</a></td></tr>
+<tr id="a19"><td data-label="ID와 항목"><strong>A19 · 공지·FAQ·약관 관리</strong></td><td data-label="사용자·운영자 요구">공개 게시물과 정책을 관리자 화면에서 관리한다.</td><td data-label="수용 기준">게시 상태가 공개 화면의 표시와 일치한다.</td><td data-label="연결 문서"><a href="specification.html#a19">기능명세</a> · <a href="screens.html#a19">화면설계</a></td></tr>
+<tr id="a20"><td data-label="ID와 항목"><strong>A20 · 문의 접수 관리</strong></td><td data-label="사용자·운영자 요구">도입·체험·자격증 문의를 유형별로 처리한다.</td><td data-label="수용 기준">번호가 표시된 유형과 필터가 실제 접수 데이터에 맞는다.</td><td data-label="연결 문서"><a href="specification.html#a20">기능명세</a> · <a href="screens.html#a20">화면설계</a></td></tr>
+<tr id="a21"><td data-label="ID와 항목"><strong>A21 · 부관리자 권한과 감사 로그</strong></td><td data-label="사용자·운영자 요구">관리자별 접근 범위와 작업 내역을 관리한다.</td><td data-label="수용 기준">권한 없는 메뉴를 제한하며 작업 기록을 확인할 수 있다.</td><td data-label="연결 문서"><a href="specification.html#a21">기능명세</a> · <a href="screens.html#a21">화면설계</a></td></tr>
+<tr id="a22"><td data-label="ID와 항목"><strong>A22 · 랭킹 반영 재시도</strong></td><td data-label="사용자·운영자 요구">저장 점수의 랭킹 누락을 서버에서 재처리한다.</td><td data-label="수용 기준">소속이 확인되면 유효 점수가 한 건으로 반영된다.</td><td data-label="연결 문서"><a href="specification.html#a22">기능명세</a> · <a href="screens.html#a22">화면설계</a></td></tr>
+</tbody></table></div>
+</section><section class="doc-chapter" id="quality"><h2>공통 품질과 운영 검수</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">ID와 영역</th><th scope="col">요구사항</th><th scope="col">검증 방법</th></tr></thead><tbody>
+<tr id="n01"><td data-label="ID와 영역"><strong>N01 · 인증과 권한</strong></td><td data-label="요구사항">학생·학습 기록·자료는 활성 회원과 소속 및 권한 조건을 서버에서 확인한다. 관리자 메뉴도 역할별 허용 범위를 적용한다.</td><td data-label="검증 방법">권한 없음·만료·다른 회원의 데이터 요청 시 서버가 거부하는지 점검한다.</td></tr>
+<tr id="n02"><td data-label="ID와 영역"><strong>N02 · 정확성과 중복 방지</strong></td><td data-label="요구사항">최신 매칭 자료와 이력을 구분한다. 이용 횟수·랭킹 점수·진도는 정의된 기준으로 집계한다.</td><td data-label="검증 방법">같은 파일 또는 같은 실행·점수 시도를 반복 처리할 때 중복이 없는지 확인한다.</td></tr>
+<tr id="n03"><td data-label="ID와 영역"><strong>N03 · 실패와 빈 상태</strong></td><td data-label="요구사항">조회 중, 결과 없음, 권한 필요, 실패, 반영 대기를 구분한다.</td><td data-label="검증 방법">느린 네트워크와 빈 목록을 시뮬레이션해 오류 상태에서 다음 행동을 선택할 수 있는지 확인한다.</td></tr>
+<tr id="n04"><td data-label="ID와 영역"><strong>N04 · 성능과 접근성</strong></td><td data-label="요구사항">공통 자산과 목록 로딩을 최적화하고 반응형 메뉴, 버튼 레이블, 키보드 접근을 확인한다. 게임별 지원 기기·입력 조건을 적용한다.</td><td data-label="검증 방법">같은 조건으로 진입·목록·실행 시간을 비교하고 터치·키보드·실기기는 별도 확인한다.</td></tr>
+<tr id="n05"><td data-label="ID와 영역"><strong>N05 · 감사와 검증</strong></td><td data-label="요구사항">운영 변경·발급·수동 복구의 이력을 남긴다. 화면·서버 검증과 실제 기기 검증의 범위를 구분한다.</td><td data-label="검증 방법">감사 로그에서 사용자 영향이 있는 작업을 추적할 수 있는지 확인한다.</td></tr>
+</tbody></table></div><p>검수 결과는 공개 화면, 인증 환경, 실제 기기와 악기 입력을 구분해 기록한다. 운영 통계와 학생 기록에 시험 데이터가 섞이지 않도록 검수 자료를 격리한다.</p>
+</section>
+<footer>출처 · 2026.12.02 주은쌤 전체 요구사항 정의서 v1.0<br>활성 프로그램, 게시물, 임시 권한과 특강 일정은 운영 설정에 따라 달라진다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 악보제작 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 악보제작 요구사항 정의서</h1><p class="meta project-scope">ABC Notation 기반 악보 데이터·게임 콘텐츠 생성 툴 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 악보제작 설계 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">드럼 콘텐츠 제작자가 ABC 기보로 악보를 편집하고, 재생으로 확인한 뒤 악보와 연주 영상을 산출하는 화면이다.</p>
+<section class="doc-chapter" id="workflow"><h2>업무 범위</h2>
+<p>제목·템포 설정 → ABC 입력 → 악보 미리보기와 재생 → 저장·SVG 출력 또는 가상악기 녹화</p>
+</section>
+<section class="doc-chapter" id="criteria"><h2>요구사항과 수용 기준</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구 ID</th><th scope="col">요구사항</th><th scope="col">수용 기준</th><th scope="col">기능명세</th></tr></thead><tbody>
+<tr id="SC-REQ-01">
+<td data-label="요구 ID">SC-REQ-01</td>
+<td data-label="요구사항">드럼 악보를 ABC 코드 또는 악기·도구 버튼으로 편집할 수 있어야 한다.</td>
+<td data-label="수용 기준">버튼을 누르면 커서 위치에 대응 코드가 들어가고 미리보기에 편집 결과가 반영된다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-01">SC-FN-01</a></td>
+</tr>
+<tr id="SC-REQ-02">
+<td data-label="요구 ID">SC-REQ-02</td>
+<td data-label="요구사항">편집 중인 악보를 오선으로 확인하고 화면에서 확대·축소할 수 있어야 한다.</td>
+<td data-label="수용 기준">유효한 ABC 입력이 악보에 반영되고 확대·축소 표시가 갱신된다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-02">SC-FN-02</a></td>
+</tr>
+<tr id="SC-REQ-03">
+<td data-label="요구 ID">SC-REQ-03</td>
+<td data-label="요구사항">악보를 지정한 템포로 재생하고 로컬 미디어와 함께 들을 수 있어야 한다.</td>
+<td data-label="수용 기준">PLAY와 STOP으로 재생 상태가 바뀌고 BPM, 볼륨과 미디어 지연을 조절할 수 있다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-03">SC-FN-03</a></td>
+</tr>
+<tr id="SC-REQ-04">
+<td data-label="요구 ID">SC-REQ-04</td>
+<td data-label="요구사항">편집한 악보를 제목으로 저장하고 불러와 이어서 작업할 수 있어야 한다.</td>
+<td data-label="수용 기준">제목이 있어야 저장되며, 저장 항목 선택 시 본문과 BPM을 다시 불러올 수 있다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-04">SC-FN-04</a></td>
+</tr>
+<tr id="SC-REQ-05">
+<td data-label="요구 ID">SC-REQ-05</td>
+<td data-label="요구사항">악보 SVG를 내려받고 전체 ABC를 복사할 수 있어야 한다.</td>
+<td data-label="수용 기준">SVG는 곡명으로 내려받고, Copy로 헤더를 포함한 ABC를 복사한다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-05">SC-FN-05</a></td>
+</tr>
+<tr id="SC-REQ-06">
+<td data-label="요구 ID">SC-REQ-06</td>
+<td data-label="요구사항">불이 켜지는 드럼 패드로 연주 순서를 확인하고, 녹화를 지원하는 브라우저에서 화면을 녹화할 수 있어야 한다.</td>
+<td data-label="수용 기준">가상악기에서 시작 시 카운트다운과 패드 반응이 표시된다. 녹화 종료 시 WebM 파일을 내려받는다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-06">SC-FN-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>선택한 미디어는 브라우저 세션에 연결되므로 다른 세션에서는 원본 파일을 다시 선택한다. 녹화는 화면 공유 권한과 VP9 WebM 지원이 필요하다.</p><p>이 문서는 HUB의 드럼 악보 제작 흐름을 다룬다. 카드 갤러리의 리듬게임 화면은 제작 도구와 연계된 콘텐츠 사례다.</p>
+</section>
+<footer>출처 · HUB 악보제작 요구사항 정의서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

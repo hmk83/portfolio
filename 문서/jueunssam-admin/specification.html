@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주은쌤 관리자 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>주은쌤 관리자 기능명세서</h1><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p><p class="meta project-scope">주은쌤의 회원·권한·콘텐츠·문의·운영 통계를 관리하는 콘솔입니다. 화면과 데이터는 관리자 역할에 따라 달라집니다.</p></header><nav class="document-tabs" aria-label="주은쌤 2.0 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">인증과 메뉴 접근, 조회와 편집, 결과 안내까지 33개 기능의 입력·처리를 정의했다.</p><p><a href="../../index.html#case-jueunssam">주은쌤 서비스 프로젝트 보기</a></p><nav class="screen-index" aria-label="문서 목차"><a href="#overview">접속과 운영 현황</a><a href="#members">회원과 프로그램 권한</a><a href="#courses">자격증과 도입 교육기관</a><a href="#content">콘텐츠와 특강 운영</a><a href="#benefits">별도 서비스와 혜택</a><a href="#inquiries">접수와 고객센터 운영</a><a href="#access">관리 권한과 작업 이력</a><a href="#common">중요 처리 규칙과 예외</a></nav><section class="doc-chapter" id="overview"><h2>접속과 운영 현황</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad01"><td data-label="기능과 메뉴"><strong>AD01 · 관리자 로그인</strong></td><td data-label="입력 및 조회 조건">이메일 · 비밀번호 · 로그인 결과</td><td data-label="처리 결과">세션의 관리자 여부를 확인한다. 관리자 세션이 없으면 로그인 화면으로 이동한다.</td><td data-label="연결 문서"><a href="requirements.html#ad01">요구사항 정의서</a> · <a href="screens.html#ad01">화면설계서</a></td></tr>
+<tr id="ad02"><td data-label="기능과 메뉴"><strong>AD02 · 대시보드</strong></td><td data-label="입력 및 조회 조건">기간 · 전체 회원 · 프로그램 매칭 회원 · 웹학습 플레이 · 수료증 발급 · 콘텐츠 업로드</td><td data-label="처리 결과">선택 기간의 지표와 요약 목록을 조회한다. 상단에서 실시간 접속 회원 및 관리자 상태를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad02">요구사항 정의서</a> · <a href="screens.html#ad02">화면설계서</a> · <a href="screens.html#screen-dashboard">대시보드</a></td></tr>
+<tr id="ad03"><td data-label="기능과 메뉴"><strong>AD03 · 로그인 통계</strong></td><td data-label="입력 및 조회 조건">날짜 · 시간대 그래프 · 시간별 접속 상세</td><td data-label="처리 결과">일자와 시간대 기준으로 계정 중복을 제외해 집계한다. 시간 막대를 클릭하면 해당 시간의 목록을 표시한다.</td><td data-label="연결 문서"><a href="requirements.html#ad03">요구사항 정의서</a> · <a href="screens.html#ad03">화면설계서</a></td></tr>
+<tr id="ad04"><td data-label="기능과 메뉴"><strong>AD04 · 메뉴 이용 통계</strong></td><td data-label="입력 및 조회 조건">날짜 이동 · 조회수 · 이용 회원 · 평균/총 이용 시간 · 메뉴별 목록</td><td data-label="처리 결과">선택한 날짜의 메뉴 이용 기록을 집계하고 지표와 목록을 렌더링한다.</td><td data-label="연결 문서"><a href="requirements.html#ad04">요구사항 정의서</a> · <a href="screens.html#ad04">화면설계서</a></td></tr>
+<tr id="ad05"><td data-label="기능과 메뉴"><strong>AD05 · 콘텐츠 이용 순위</strong></td><td data-label="입력 및 조회 조건">집계 기간 · 순위 · 회원명 · 학원·기관명 · 총 이용 횟수 · 상세</td><td data-label="처리 결과">웹학습 실행 기록의 이용 횟수를 집계한다. 순위와 상세를 제공한다.</td><td data-label="연결 문서"><a href="requirements.html#ad05">요구사항 정의서</a> · <a href="screens.html#ad05">화면설계서</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="members"><h2>회원과 프로그램 권한</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad06"><td data-label="기능과 메뉴"><strong>AD06 · 회원관리</strong></td><td data-label="입력 및 조회 조건">가입 방식 · 회원 구분 · 프로그램 · 수료증 · 상태 · 링크 필터 / 회원 추가 · 편집 · 수동 매칭</td><td data-label="처리 결과">회원 목록을 검색·필터링한다. 상세에서 계정과 권한을 관리한다. 수동 매칭 결과를 신규 인원으로 표시한다.</td><td data-label="연결 문서"><a href="requirements.html#ad06">요구사항 정의서</a> · <a href="screens.html#ad06">화면설계서</a></td></tr>
+<tr id="ad07"><td data-label="기능과 메뉴"><strong>AD07 · 프로그램 매칭</strong></td><td data-label="입력 및 조회 조건">엑셀 업로드 · 유형별 최신 원본 · 이력 · 매칭/미매칭 필터 · 권한 배제 · 매칭 목록</td><td data-label="처리 결과">학원장·피아노·드럼·시니어드럼·아트톡톡 명단을 유형별로 반영한다. 이름·연락처를 대조하고 피아노는 학원 ID로 학원장 정보를 참조한다.</td><td data-label="연결 문서"><a href="requirements.html#ad07">요구사항 정의서</a> · <a href="screens.html#ad07">화면설계서</a></td></tr>
+<tr id="ad08"><td data-label="기능과 메뉴"><strong>AD08 · 구 회원정보</strong></td><td data-label="입력 및 조회 조건">원본 업로드 · 구 회원 조회 · 기존 연결 및 상태 · 상세</td><td data-label="처리 결과">이전 회원 정보와 연결 상태를 확인해 기존 회원을 식별한다.</td><td data-label="연결 문서"><a href="requirements.html#ad08">요구사항 정의서</a> · <a href="screens.html#ad08">화면설계서</a></td></tr>
+<tr id="ad09"><td data-label="기능과 메뉴"><strong>AD09 · 어린화가들 가맹원 체험</strong></td><td data-label="입력 및 조회 조건">가맹원 목록 · 등록 정보 · 매칭/체험 상태 · 상세</td><td data-label="처리 결과">가맹원 원본 내역과 가입 회원 연결 상태를 조회하고 체험 정책에 맞춰 운영한다.</td><td data-label="연결 문서"><a href="requirements.html#ad09">요구사항 정의서</a> · <a href="screens.html#ad09">화면설계서</a></td></tr>
+<tr id="ad10"><td data-label="기능과 메뉴"><strong>AD10 · 학원 추가 신청</strong></td><td data-label="입력 및 조회 조건">신청 정보 · 처리 상태 필터 · 승인 · 반려</td><td data-label="처리 결과">신청 내용을 확인한 뒤 해당 관리자 권한으로 승인 또는 반려한다.</td><td data-label="연결 문서"><a href="requirements.html#ad10">요구사항 정의서</a> · <a href="screens.html#ad10">화면설계서</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="courses"><h2>자격증과 도입 교육기관</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad11"><td data-label="기능과 메뉴"><strong>AD11 · 자격증 강의 관리</strong></td><td data-label="입력 및 조회 조건">과정·분류 · 강의 제목 · 영상 주소 · 강의 목록 · 등록/수정</td><td data-label="처리 결과">과정 단계에 맞게 영상과 정보를 관리하고 사용자 강의실 연결을 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad11">요구사항 정의서</a> · <a href="screens.html#ad11">화면설계서</a></td></tr>
+<tr id="ad12"><td data-label="기능과 메뉴"><strong>AD12 · 자격증 수강 회원</strong></td><td data-label="입력 및 조회 조건">회원 검색 · 자격증 과정 · 권한 목록 · 상세</td><td data-label="처리 결과">회원과 과정 사이의 수강 권한을 조회하고 필요한 대상에 등록·편집한다.</td><td data-label="연결 문서"><a href="requirements.html#ad12">요구사항 정의서</a> · <a href="screens.html#ad12">화면설계서</a></td></tr>
+<tr id="ad13"><td data-label="기능과 메뉴"><strong>AD13 · 수료증 발급</strong></td><td data-label="입력 및 조회 조건">발급 대상 · 과정 · 증서 정보 · 상태 및 상세</td><td data-label="처리 결과">과정과 발급 대상을 확인하고 운영 기준에 맞는 발급 기록을 관리한다.</td><td data-label="연결 문서"><a href="requirements.html#ad13">요구사항 정의서</a> · <a href="screens.html#ad13">화면설계서</a></td></tr>
+<tr id="ad14"><td data-label="기능과 메뉴"><strong>AD14 · 도입강좌 강의 관리</strong></td><td data-label="입력 및 조회 조건">프로그램/과정 · 강의 제목 · 영상 정보 · 목록 · 등록/수정</td><td data-label="처리 결과">프로그램별 도입강좌를 조회하고 등록·편집한다.</td><td data-label="연결 문서"><a href="requirements.html#ad14">요구사항 정의서</a> · <a href="screens.html#ad14">화면설계서</a></td></tr>
+<tr id="ad15"><td data-label="기능과 메뉴"><strong>AD15 · 도입강좌 수강 회원</strong></td><td data-label="입력 및 조회 조건">회원 검색 · 도입 과정 · 이용 권한 · 상세</td><td data-label="처리 결과">대상 회원과 프로그램·강좌를 확인해 수강 권한을 관리한다.</td><td data-label="연결 문서"><a href="requirements.html#ad15">요구사항 정의서</a> · <a href="screens.html#ad15">화면설계서</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="content"><h2>콘텐츠와 특강 운영</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad16"><td data-label="기능과 메뉴"><strong>AD16 · 웹학습</strong></td><td data-label="입력 및 조회 조건">검색 · 프로그램/카테고리 · 제목 · 실행 URL · 썸네일 · 숨김/예약 · 랭킹 여부</td><td data-label="처리 결과">콘텐츠를 등록·편집한다. 무료 체험 선정 설정과 이용 횟수 관련 정보를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad16">요구사항 정의서</a> · <a href="screens.html#ad16">화면설계서</a> · <a href="screens.html#screen-web-learning">웹학습 콘텐츠 목록</a> · <a href="screens.html#screen-form">웹학습 등록 화면</a></td></tr>
+<tr id="ad17"><td data-label="기능과 메뉴"><strong>AD17 · 영상실</strong></td><td data-label="입력 및 조회 조건">영상 목록 · 검색 · 분류 · 영상 링크 · 자료 정보</td><td data-label="처리 결과">영상 레코드를 조회하고 수정·등록한다. 제공 대상과 관련된 공개 조건을 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad17">요구사항 정의서</a> · <a href="screens.html#ad17">화면설계서</a></td></tr>
+<tr id="ad18"><td data-label="기능과 메뉴"><strong>AD18 · 자료실</strong></td><td data-label="입력 및 조회 조건">자료 유형 · 제목 · 파일/링크 · 썸네일 · 검색/정렬</td><td data-label="처리 결과">자료를 등록·편집하고 파일 링크와 카테고리를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad18">요구사항 정의서</a> · <a href="screens.html#ad18">화면설계서</a></td></tr>
+<tr id="ad19"><td data-label="기능과 메뉴"><strong>AD19 · 악보제작</strong></td><td data-label="입력 및 조회 조건">프로젝트 · 편집 작업 · 미리보기 · 저장</td><td data-label="처리 결과">악보 제작 화면에서 입력 자료를 정리하고 미리보기·실행 구성을 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad19">요구사항 정의서</a> · <a href="screens.html#ad19">화면설계서</a></td></tr>
+<tr id="ad20"><td data-label="기능과 메뉴"><strong>AD20 · Ai e-Learning</strong></td><td data-label="입력 및 조회 조건">레벨 · 타이틀 · 챕터 · 공개 여부/날짜 · 참여·실행 · 결과</td><td data-label="처리 결과">교재·챕터를 등록·수정하고 공개 설정, 미리보기, 학습 결과를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad20">요구사항 정의서</a> · <a href="screens.html#ad20">화면설계서</a></td></tr>
+<tr id="ad21"><td data-label="기능과 메뉴"><strong>AD21 · 방학특강</strong></td><td data-label="입력 및 조회 조건">시즌 설정 · 이용 허용 회원 · 주차별 공개 · 학습/자료/랭킹</td><td data-label="처리 결과">시즌 운영 기간과 대상 회원을 설정하고 주차별 학습 자료와 순위 설정을 관리한다.</td><td data-label="연결 문서"><a href="requirements.html#ad21">요구사항 정의서</a> · <a href="screens.html#ad21">화면설계서</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="benefits"><h2>별도 서비스와 혜택</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad22"><td data-label="기능과 메뉴"><strong>AD22 · 스뮤플</strong></td><td data-label="입력 및 조회 조건">회원 · 학원·기관명 · 구독 유형 · 이용 기간 · 상태 · 스뮤플 설정</td><td data-label="처리 결과">등록된 회원과 구독 기간을 조회하고 대상 회원에 구독을 등록·편집한다.</td><td data-label="연결 문서"><a href="requirements.html#ad22">요구사항 정의서</a> · <a href="screens.html#ad22">화면설계서</a></td></tr>
+<tr id="ad23"><td data-label="기능과 메뉴"><strong>AD23 · 랭킹판</strong></td><td data-label="입력 및 조회 조건">랭킹판 메뉴 · 집계 대상 · 순위 표시 · 설정</td><td data-label="처리 결과">용도별 랭킹 화면과 집계 상태를 확인한다. 게임 종료 점수 등록은 웹학습 공통 랭킹 흐름을 따른다.</td><td data-label="연결 문서"><a href="requirements.html#ad23">요구사항 정의서</a> · <a href="screens.html#ad23">화면설계서</a></td></tr>
+<tr id="ad24"><td data-label="기능과 메뉴"><strong>AD24 · 무료 이용 정책</strong></td><td data-label="입력 및 조회 조건">신규가입 기본 무료기간 · 가입기간 정책 생성 · 정책 목록</td><td data-label="처리 결과">대상 프로그램과 적용 기간, 정책 상태를 입력해 무료 접근 조건을 관리한다.</td><td data-label="연결 문서"><a href="requirements.html#ad24">요구사항 정의서</a> · <a href="screens.html#ad24">화면설계서</a></td></tr>
+<tr id="ad25"><td data-label="기능과 메뉴"><strong>AD25 · 가맹점 교육영상</strong></td><td data-label="입력 및 조회 조건">영상 목록 · 제목 · 영상 링크 · 분류 및 상태</td><td data-label="처리 결과">가맹점 대상 영상을 등록·편집하고 시청 범위를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad25">요구사항 정의서</a> · <a href="screens.html#ad25">화면설계서</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="inquiries"><h2>접수와 고객센터 운영</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad26"><td data-label="기능과 메뉴"><strong>AD26 · 공지사항</strong></td><td data-label="입력 및 조회 조건">공지 목록 · 분류 · 제목/본문 · 공개 설정 · 등록/편집</td><td data-label="처리 결과">공지 내용을 관리하고 사용자 공지 상세와 공개 여부를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad26">요구사항 정의서</a> · <a href="screens.html#ad26">화면설계서</a></td></tr>
+<tr id="ad27"><td data-label="기능과 메뉴"><strong>AD27 · 자주묻는질문</strong></td><td data-label="입력 및 조회 조건">FAQ 목록 · 분류 · 질문 · 답변 · 공개 상태</td><td data-label="처리 결과">질문과 답변을 입력하고 분류에 맞춰 공개 상태를 관리한다.</td><td data-label="연결 문서"><a href="requirements.html#ad27">요구사항 정의서</a> · <a href="screens.html#ad27">화면설계서</a></td></tr>
+<tr id="ad28"><td data-label="기능과 메뉴"><strong>AD28 · 도입문의 관리</strong></td><td data-label="입력 및 조회 조건">신청일시 · 신청 페이지 · 도입 프로그램 · 담당자 · 연락처 · 메일 · 상담 메모 · 상태</td><td data-label="처리 결과">상단 도입문의 건수에서 미확인 목록으로 이동한다. 접수 상세와 상담 메모, 처리 상태를 관리한다.</td><td data-label="연결 문서"><a href="requirements.html#ad28">요구사항 정의서</a> · <a href="screens.html#ad28">화면설계서</a></td></tr>
+<tr id="ad29"><td data-label="기능과 메뉴"><strong>AD29 · 체험수업 신청</strong></td><td data-label="입력 및 조회 조건">접수 목록 · 체험 희망일 · 신청 정보 · 메모 · 처리 상태</td><td data-label="처리 결과">상단 체험신청 건수에서 해당 유형의 미확인 신청을 연다. 진행 상태와 상담 내역을 기록한다.</td><td data-label="연결 문서"><a href="requirements.html#ad29">요구사항 정의서</a> · <a href="screens.html#ad29">화면설계서</a></td></tr>
+<tr id="ad30"><td data-label="기능과 메뉴"><strong>AD30 · 자격증 문의</strong></td><td data-label="입력 및 조회 조건">과정 · 신청자 · 연락처 · 메일 · 상담 메모 · 상태</td><td data-label="처리 결과">상단 자격증 건수에서 해당 유형의 미확인 목록을 연다. 접수 내용과 처리 상태를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad30">요구사항 정의서</a> · <a href="screens.html#ad30">화면설계서</a></td></tr>
+<tr id="ad31"><td data-label="기능과 메뉴"><strong>AD31 · 약관</strong></td><td data-label="입력 및 조회 조건">문서 유형 · 제목/본문 · 게시 대상 · 저장 상태</td><td data-label="처리 결과">약관 정보를 조회하고 편집·저장한다. 편집 내용을 이탈 전 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad31">요구사항 정의서</a> · <a href="screens.html#ad31">화면설계서</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="access"><h2>관리 권한과 작업 이력</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 메뉴</th><th scope="col">입력 및 조회 조건</th><th scope="col">처리 결과</th><th scope="col">연결 문서</th></tr></thead><tbody>
+<tr id="ad32"><td data-label="기능과 메뉴"><strong>AD32 · 부관리자 설정</strong></td><td data-label="입력 및 조회 조건">관리자 목록 · 역할 · 메뉴 권한 · 상세/저장</td><td data-label="처리 결과">부관리자의 허용 메뉴를 확인·저장한다. 접속 통계 권한은 관련 이용 통계와 콘텐츠 이용 순위 접근에 반영된다.</td><td data-label="연결 문서"><a href="requirements.html#ad32">요구사항 정의서</a> · <a href="screens.html#ad32">화면설계서</a></td></tr>
+<tr id="ad33"><td data-label="기능과 메뉴"><strong>AD33 · 로그</strong></td><td data-label="입력 및 조회 조건">기간 · 메뉴 · 작업 · 검색 · 관리자 식별 정보 · 상세</td><td data-label="처리 결과">감사 로그에서 작업 유형, 대상, 시각, 세부 정보를 확인한다.</td><td data-label="연결 문서"><a href="requirements.html#ad33">요구사항 정의서</a> · <a href="screens.html#ad33">화면설계서</a></td></tr>
+</tbody></table></div>
+</section><section class="doc-chapter" id="common"><h2>중요 처리 규칙과 예외</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">대상</th><th scope="col">규칙</th><th scope="col">오류 또는 운영 확인</th></tr></thead><tbody>
+<tr><td data-label="대상">프로그램 매칭</td><td data-label="규칙">학원장·구독 최신 명단과 이력을 구분한다. 이름과 연락처로 확인된 회원에만 적용한다. 피아노 구독에서 빠진 이름·연락처는 같은 학원 ID의 등록 학원장 명단에서 확인한다.</td><td data-label="오류 또는 운영 확인">동일 파일은 중복으로 추가하지 않는다. 불일치·여러 후보·권한 배제는 확인한다.</td></tr>
+<tr><td data-label="대상">접속 통계</td><td data-label="규칙">로그인·메뉴 이용·콘텐츠 이용 횟수마다 집계 대상과 기간을 적용한다.</td><td data-label="오류 또는 운영 확인">시간별 상세, 동일 계정 중복 제외, 기간 표시를 서로 대조한다.</td></tr>
+<tr><td data-label="대상">문의 상태</td><td data-label="규칙">미확인·연락 중·처리 완료 상태와 상담 메모를 접수 건에 연결한다.</td><td data-label="오류 또는 운영 확인">도입·체험·자격증 유형은 별도 목록으로 이동한다. 미확인 건수 클릭 시 미확인 조건으로 열린다.</td></tr>
+<tr><td data-label="대상">권한과 소속</td><td data-label="규칙">관리자 메뉴 권한, 회원 프로그램 기간, 선택 학원별 학생·기록 범위는 각각 확인한다.</td><td data-label="오류 또는 운영 확인">역할 미허용과 회원 이용기간 종료를 구분해 확인한다.</td></tr>
+<tr><td data-label="대상">랭킹 누락 대응</td><td data-label="규칙">서버는 저장된 학습 점수를 검증된 소속으로 랭킹에 반영한다. 반영 대기는 서버 작업이 재시도하고 동일 시도는 한 건으로 처리한다.</td><td data-label="오류 또는 운영 확인">서버가 이미 받은 점수인지 확인한다. 수동 복구 시 근거와 처리 내역을 관리자 로그에 남긴다.</td></tr>
+</tbody></table></div>
+</section><footer>출처 · 주은쌤 관리자 기능명세서 v1.0 · 2026.12.02<br>권한과 저장 결과의 검증 기준은 명세에 따른다. 이번 운영 캡처는 화면 탐색과 빈 폼 열기·닫기까지 확인했다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

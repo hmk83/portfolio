@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>드럼 리듬 연주 학습 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>드럼 리듬 연주 학습 요구사항 정의서</h1><p class="meta project-scope">주은에듀테크 · 주은쌤 웹학습 겨울방학특강 · 2027년 시즌 1~8주차</p><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·운영</p></header>
+<nav class="document-tabs" aria-label="드럼 리듬 연주 학습 설계 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">학생이 악보를 보며 드럼을 연주하고, 원하는 속도와 구간으로 반복 연습할 수 있어야 한다. 교사는 주차별 곡과 악보를 관리하며, 지정된 곡의 정식 연주 기록은 시즌 통합 순위에 반영된다.</p>
+
+<section class="doc-chapter" id="entry"><h2>수강 대상·악보·판정</h2>
+<p>웹학습의 방학특강에서 학생 선택, 주차 상세, 악보 선택, 연주 및 연습, 결과와 주차 복귀까지를 다룬다. 운영 악보 형식은 컬러악보와 컬러오선악보 두 가지다. 일반 오선악보는 표시 비교를 위한 검증 화면으로 기록한다.</p><div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th><th scope="col">요구사항</th><th scope="col">인수 기준</th><th scope="col">연결 명세</th>
+</tr></thead><tbody>
+<tr id="R01">
+<td data-label="ID">R01</td>
+<td data-label="요구사항">접근 권한에 맞게 특강을 열고 학생과 주차를 선택한다.</td>
+<td data-label="인수 기준">준비 중, 이용 가능, 시즌 종료 상태의 안내가 구분된다. 권한을 부여받은 회원은 개강 전에도 이용할 수 있다.</td>
+<td data-label="연결 명세"><a href="specification.html#F01">F01</a></td>
+</tr>
+<tr id="R02">
+<td data-label="ID">R02</td>
+<td data-label="요구사항">곡명과 악보 형식을 확인하고 연주에 진입한다.</td>
+<td data-label="인수 기준">주차별 곡명은 공유하며 두 형식의 ABC를 각각 조회한다. 악보가 비어 있으면 준비 중 안내를 표시한다.</td>
+<td data-label="연결 명세"><a href="specification.html#F01">F01</a></td>
+</tr>
+<tr id="R03">
+<td data-label="ID">R03</td>
+<td data-label="요구사항">ABC의 리듬을 악보와 진행 도트에 반영한다.</td>
+<td data-label="인수 기준">음가, 쉼표, 동시 타격과 마디 경계가 원본과 일치한다. 컬러악보는 음가별 크기와 시작 위치가 구분된다.</td>
+<td data-label="연결 명세"><a href="specification.html#F02">F02</a> · <a href="specification.html#F04">F04</a></td>
+</tr>
+<tr id="R04">
+<td data-label="ID">R04</td>
+<td data-label="요구사항">전자드럼과 가상 패드로 연주할 수 있게 한다.</td>
+<td data-label="인수 기준">각 입력은 대응되는 타격 부위에 들어간다. 터치 패드는 표시와 숨기기가 가능하다. 지원 단축키 입력도 같은 부위 판정을 사용한다.</td>
+<td data-label="연결 명세"><a href="specification.html#F03">F03</a></td>
+</tr>
+<tr id="R05">
+<td data-label="ID">R05</td>
+<td data-label="요구사항">반주와 드럼 음량을 개별 조절할 수 있게 한다.</td>
+<td data-label="인수 기준">음량 조절 후에도 입력이 계속 처리된다. 반주가 등록된 곡에는 반주 음량 조절이 표시된다.</td>
+<td data-label="연결 명세"><a href="specification.html#F03">F03</a> · <a href="specification.html#F04">F04</a></td>
+</tr>
+<tr id="R06">
+<td data-label="ID">R06</td>
+<td data-label="요구사항">판정과 점수 및 연속 타격을 즉시 보여준다.</td>
+<td data-label="인수 기준">세 성공 판정과 오답 안내를 구분한다. 3콤보부터 배지를 표시하고 실패 시 초기화한다.</td>
+<td data-label="연결 명세"><a href="specification.html#F05">F05</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="practice"><h2>연습과 기록</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th><th scope="col">요구사항</th><th scope="col">인수 기준</th><th scope="col">연결 명세</th>
+</tr></thead><tbody>
+<tr id="R07">
+<td data-label="ID">R07</td>
+<td data-label="요구사항">곡 전체를 원하는 속도로 연습한다.</td>
+<td data-label="인수 기준">50%, 75%, 100%를 제공하고 처음 열 때 100%를 선택한다. 연습 결과는 순위에 반영되지 않는다.</td>
+<td data-label="연결 명세"><a href="specification.html#F06">F06</a></td>
+</tr>
+<tr id="R08">
+<td data-label="ID">R08</td>
+<td data-label="요구사항">한 마디 또는 연속된 마디를 반복 연습한다.</td>
+<td data-label="인수 기준">시작·끝 마디와 반복 횟수를 조정할 수 있다. 한 마디만 선택해도 진행되며 기본 반복은 3회다. 시작과 반복 시 선택한 첫 마디에서 카운트다운이 표시된다.</td>
+<td data-label="연결 명세"><a href="specification.html#F07">F07</a></td>
+</tr>
+<tr id="R09">
+<td data-label="ID">R09</td>
+<td data-label="요구사항">정식 연주와 연습을 일시정지하고 이어서 진행한다.</td>
+<td data-label="인수 기준">계속 연주, 처음부터, 종료를 제공한다. 재개 위치와 구간 설정이 상태에 맞게 유지된다.</td>
+<td data-label="연결 명세"><a href="specification.html#F04">F04</a> · <a href="specification.html#F08">F08</a></td>
+</tr>
+<tr id="R10">
+<td data-label="ID">R10</td>
+<td data-label="요구사항">결과에서 점수와 최대 콤보를 확인하고 다음 동작을 선택한다.</td>
+<td data-label="인수 기준">결과에서 다시 연주, 연습선택, 주차선택으로 이동한다. 저장된 최고점이 갱신되면 NEW를 표시한다.</td>
+<td data-label="연결 명세"><a href="specification.html#F09">F09</a> · <a href="specification.html#F10">F10</a></td>
+</tr>
+<tr id="R11">
+<td data-label="ID">R11</td>
+<td data-label="요구사항">지정된 곡의 정식 연주를 통합 순위에 반영한다.</td>
+<td data-label="인수 기준">2027년 2월 1일부터 28일까지 한국시간 기준으로 5·7·8주차의 완료 기록을 집계한다. 두 악보를 합산한 곡당 1,000점, 시즌 총 3,000점이 상한이다.</td>
+<td data-label="연결 명세"><a href="specification.html#F10">F10</a> · <a href="specification.html#F11">F11</a></td>
+</tr>
+<tr id="R12">
+<td data-label="ID">R12</td>
+<td data-label="요구사항">가로형 데스크톱과 태블릿에서 연주 조작이 가능해야 한다.</td>
+<td data-label="인수 기준">악보 스크롤, 점수, 일시정지, 안내 문구와 패드가 서로 가리지 않는다. 관찰되지 않은 기기 조합은 출시 전 QA에서 확인한다.</td>
+<td data-label="연결 명세"><a href="screens.html#S04">S04</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="qa"><h2>검증 범위</h2>
+<p>첨부 캡처는 Chrome 1440×900 검증 세션에서 7주차 등록 악보를 가상 패드 입력으로 재생한 결과다. 실제 MIDI 드럼, 반주 청취 및 서버 기록 저장은 별도 검증 항목이다.</p>
+</section>
+<footer>출처 · 주은쌤 웹학습 겨울방학특강 드럼 연주 요구사항 정의서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

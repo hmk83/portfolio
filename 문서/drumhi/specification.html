@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRUM Hi 기능명세서</title><link rel="stylesheet" href="../documents.css"><link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document drumhi-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>DRUM Hi 기능명세서</h1><p class="meta project-scope">주은에듀테크 프로젝트에서 PM으로 서비스 기획 전체를 담당했습니다. 화면 자료는 개발 요구사항을 전달하는 데 사용한 태블릿 목업입니다.</p></header><nav class="document-tabs" aria-label="설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">기능 18개의 정상 처리와 예외를 정의하고, 관련 요구사항과 태블릿 목업으로 연결했다.</p><nav class="screen-index" aria-label="문서 목차"><a href="#entry">계정 · 곡 탐색 · 이용권</a><a href="#drum">연주 · 판정 · 결과</a><a href="#mind">인지 활동 · 리포트</a><a href="#operation">기록 · 마이 · 운영</a></nav>
+<section class="doc-chapter" id="entry"><h2>계정 · 곡 탐색 · 이용권</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">입력과 정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="dh-f01"><td data-label="기능과 요구사항"><strong>DH-F01 · Google 계정과 서비스 진입</strong><br><a href="requirements.html#dh-r01">DH-R01</a><br><a href="screens.html#screen-login">화면설계 보기</a></td><td data-label="입력과 정상 처리">Google 인증 요청 → 회원 상태와 내부 회원 ID 확인 → 곡 목록으로 이동한다. 이름·사진·이메일은 표시 정보로 쓴다.</td><td data-label="예외와 검수 기준">중복 요청을 잠근다. 취소·오프라인·실패를 구분하고 로그인 화면에서 재시도한다.</td></tr>
+<tr id="dh-f02"><td data-label="기능과 요구사항"><strong>DH-F02 · 관리자 카탈로그와 다국어</strong><br><a href="requirements.html#dh-r02">DH-R02</a><br><a href="screens.html#screen-library">화면설계 보기</a></td><td data-label="입력과 정상 처리">카테고리·난이도·등급 코드를 유지하며 관리자 한·영 표시값을 적용한다. 곡 제목과 아티스트는 그대로 표시한다.</td><td data-label="예외와 검수 기준">카테고리 삭제로 비공개 전환된 곡은 캐시에서도 제거한다. 기준 카테고리와 누락 언어 대체값은 운영에서 결정한다.</td></tr>
+<tr id="dh-f03"><td data-label="기능과 요구사항"><strong>DH-F03 · 공개곡 탐색과 미리듣기</strong><br><a href="requirements.html#dh-r03">DH-R03</a><br><a href="screens.html#screen-library">화면설계 보기</a></td><td data-label="입력과 정상 처리">공개곡을 최신 등록순으로 표시한다. 곡 선택을 중앙에 강조하고 전용 미리듣기를 최대 20초 재생한다.</td><td data-label="예외와 검수 기준">미리듣기 실패는 곡 탐색을 막지 않는다. 새 곡 선택·화면 이탈·백그라운드 진입 시 이전 음원을 정지한다.</td></tr>
+<tr id="dh-f04"><td data-label="기능과 요구사항"><strong>DH-F04 · 연주 준비와 악보 형식</strong><br><a href="requirements.html#dh-r04">DH-R04</a><br><a href="screens.html#screen-difficulty">화면설계 보기</a></td><td data-label="입력과 정상 처리">전체 음원과 ABC 악보를 검증한다. 악보 형식은 컬러 원형·컬러 오선·흑백 오선 중 등록값으로 결정한다.</td><td data-label="예외와 검수 기준">음원 오류와 ABC 오류를 구분한다. 필요한 자산이 준비되기 전에는 시작을 막고 재시도·닫기를 제공한다.</td></tr>
+<tr id="dh-f05"><td data-label="기능과 요구사항"><strong>DH-F05 · 곡 공개와 난이도 이용 권한</strong><br><a href="requirements.html#dh-r05">DH-R05</a><br><a href="screens.html#screen-gate">화면설계 보기</a></td><td data-label="입력과 정상 처리">곡의 공개 상태를 우선 확인한다. 공개곡의 난이도별 무료 여부와 서버 권한을 조합하여 시작 또는 구매 안내로 분기한다.</td><td data-label="예외와 검수 기준">수동 등급은 미구독 상태를 유지하며 관리자 부여 권한으로 판정한다. 당시 상품 설명 문자열은 권한 근거로 사용하지 않는다.</td></tr>
+<tr id="dh-f06"><td data-label="기능과 요구사항"><strong>DH-F06 · 패스 구매와 복원</strong><br><a href="requirements.html#dh-r06">DH-R06</a><br><a href="screens.html#screen-gate">화면설계 보기</a></td><td data-label="입력과 정상 처리">구매·복원 진행 중 조작을 제한한다. 스토어 확인 후 서버가 영수증을 검증하고 권한을 갱신하면 원래 선택으로 돌아간다.</td><td data-label="예외와 검수 기준">취소·실패·해지 예정·만료를 구분한다. 처리 중 중복 권한 부여를 막고 유효 기간을 준수한다. Android 검증 우선이다.</td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="drum"><h2>연주 · 판정 · 결과</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">입력과 정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="dh-f07"><td data-label="기능과 요구사항"><strong>DH-F07 · 연주 입력과 MIDI 상태</strong><br><a href="requirements.html#dh-r07">DH-R07</a><br><a href="screens.html#screen-play">화면설계 보기</a></td><td data-label="입력과 정상 처리">악보와 재생 시각을 동기화하여 현재 줄·진행 상태를 보여준다. MIDI 상태는 확인 중·연결·미연결·권한 거부·미지원으로 표시한다.</td><td data-label="예외와 검수 기준">인지 활동은 화면 입력을 지원한다. 웹 목업에는 킥 35/36 매핑이 빠져 있어 실기기 검수 범위로 둔다.</td></tr>
+<tr id="dh-f08"><td data-label="기능과 요구사항"><strong>DH-F08 · Unity 판정과 코칭</strong><br><a href="requirements.html#dh-r08">DH-R08</a><br><a href="screens.html#screen-play">화면설계 보기</a></td><td data-label="입력과 정상 처리">실제 입력 시각에서 지연을 보정하고, 같은 악기의 가장 가까운 미처리 기대 입력 한 건과 연결한다. 입력 시각의 부호를 코칭에 사용한다.</td><td data-label="예외와 검수 기준">같은 박자의 킥·심벌은 별개 입력이다. 마감까지 미입력은 MISS로 확정한다. 고정 연출값으로 실제 판정을 검증하지 않는다.</td></tr>
+<tr id="dh-f09"><td data-label="기능과 요구사항"><strong>DH-F09 · 일시정지·재개·종료</strong><br><a href="requirements.html#dh-r09">DH-R09</a><br><a href="screens.html#screen-pause">화면설계 보기</a></td><td data-label="입력과 정상 처리">일시정지 시 진행과 악보 입력을 멈춘다. 계속하기는 3초 뒤 재개하고, 난이도 선택은 같은 곡의 카드로 돌아간다.</td><td data-label="예외와 검수 기준">연주 종료는 중도 종료로 기록하고 목록으로 이동한다. 일시정지 배경 조작과 완료 결과 생성을 막는다.</td></tr>
+<tr id="dh-f10"><td data-label="기능과 요구사항"><strong>DH-F10 · 연주 결과와 저장</strong><br><a href="requirements.html#dh-r10">DH-R10</a><br><a href="screens.html#screen-result">화면설계 보기</a></td><td data-label="입력과 정상 처리">완주 결과를 세션별 한 건으로 저장하고 판정·점수·코칭·악기별 실수를 표시한다. 당시 결과는 변경하지 않는다.</td><td data-label="예외와 검수 기준">저장 실패는 재시도 경로를 제공한다. 같은 완료 요청을 재전송해도 사용자 이력과 관리자 결과가 중복되지 않는다.</td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="mind"><h2>인지 활동 · 리포트</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">입력과 정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="dh-f11"><td data-label="기능과 요구사항"><strong>DH-F11 · 인지 활동 목록과 연령 기준</strong><br><a href="requirements.html#dh-r11">DH-R11</a><br><a href="screens.html#screen-cognitive-age">화면설계 보기</a></td><td data-label="입력과 정상 처리">노출 가능한 3개 활동에서 하나를 선택한다. 유아·초등·청소년·성인·고령 프로필에 맞는 제시시간·공백·응답 제한을 적용한다.</td><td data-label="예외와 검수 기준">연령 프로필과 규준 데이터는 별도 관리한다. 입력 장치 연결 실패 시 재검색이나 화면 입력으로 진행한다.</td></tr>
+<tr id="dh-f12"><td data-label="기능과 요구사항"><strong>DH-F12 · 인지 활동 입력과 진행</strong><br><a href="requirements.html#dh-r12">DH-R12</a><br><a href="screens.html#screen-cognitive-play">화면설계 보기</a></td><td data-label="입력과 정상 처리">순서 기억은 제시된 순서를, 스트룹은 글자색을, 규칙 찾기는 다음 색을 채점한다. 터치와 MIDI를 공통 이벤트로 변환한다.</td><td data-label="예외와 검수 기준">정오답 모두 O/X 후 자동 이동한다. 자극·기억 공백·피드백 중 입력은 채점하지 않으며 전환 시 타이머를 정리한다.</td></tr>
+<tr id="dh-f13"><td data-label="기능과 요구사항"><strong>DH-F13 · 인지 결과와 통합 리포트</strong><br><a href="requirements.html#dh-r13">DH-R13</a><br><a href="screens.html#screen-cognitive-result">화면설계 보기</a></td><td data-label="입력과 정상 처리">정확도·작업기억·반응속도·일관성·오류 통제를 0~100과 방사형 그래프로 표시한다. 원본 수행과 결과·정책 버전을 분리 보존한다.</td><td data-label="예외와 검수 기준">문자 등급을 붙이지 않는다. 규준이 미연결이면 상위 비율 영역을 숨기고, 저장 실패 후 재전송은 한 회기로 반영한다.</td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="operation"><h2>기록 · 마이 · 운영</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능과 요구사항</th><th scope="col">입력과 정상 처리</th><th scope="col">예외와 검수 기준</th></tr></thead><tbody>
+<tr id="dh-f14"><td data-label="기능과 요구사항"><strong>DH-F14 · 기록 조회와 관리자 로그</strong><br><a href="requirements.html#dh-r14">DH-R14</a><br><a href="screens.html#screen-records">화면설계 보기</a></td><td data-label="입력과 정상 처리">사용자 기록 조회는 본인 완주 결과만 반환한다. 관리자는 동일 연주 ID로 완주·중도 종료와 당시 곡·난이도 표시명을 조회한다.</td><td data-label="예외와 검수 기준">불러오기 실패와 기록 없음, 찾을 수 없는 상세를 구분한다. 관리자 변경으로 과거 결과를 재계산하지 않는다.</td></tr>
+<tr id="dh-f15"><td data-label="기능과 요구사항"><strong>DH-F15 · 프로필과 언어·알림 설정</strong><br><a href="requirements.html#dh-r15">DH-R15</a></td><td data-label="입력과 정상 처리">프로필 상세에서 표시 이름만 편집한다. 알림과 앱 언어 설정을 저장하고 즉시 화면에 반영한다.</td><td data-label="예외와 검수 기준">알림은 서비스 설정과 OS 권한을 함께 반영한다. 목업의 로컬 변경과 기기 간 동기화는 별도로 검수한다.</td></tr>
+<tr id="dh-f16"><td data-label="기능과 요구사항"><strong>DH-F16 · 공지·도움말·서비스 상태</strong><br><a href="requirements.html#dh-r16">DH-R16</a></td><td data-label="입력과 정상 처리">공지의 활성 상태와 노출 기간을 서버 시각으로 조회하고 상세를 연다. 도움말과 버전 제한 정보를 제공한다.</td><td data-label="예외와 검수 기준">예약·임시·종료 공지는 사용자 목록에 표시하지 않는다. 만료 링크는 목록으로 복귀한다.</td></tr>
+<tr id="dh-f17"><td data-label="기능과 요구사항"><strong>DH-F17 · 로그아웃과 세션 정리</strong><br><a href="requirements.html#dh-r17">DH-R17</a></td><td data-label="입력과 정상 처리">확인 다이얼로그 → 세션 종료 요청 → 로컬 민감 정보 및 푸시 등록 정리 → 로그인으로 이동한다.</td><td data-label="예외와 검수 기준">취소·실패는 로그인 상태를 유지하고 재시도를 안내한다. 기존 목업의 즉시 화면 전환과 개발 목표를 구분한다.</td></tr>
+<tr id="dh-f18"><td data-label="기능과 요구사항"><strong>DH-F18 · 회원 탈퇴와 재인증</strong><br><a href="requirements.html#dh-r18">DH-R18</a><br><a href="screens.html#screen-withdraw">화면설계 보기</a></td><td data-label="입력과 정상 처리">마이페이지 → 삭제 범위 안내 → 동일 Google 계정 재인증 → 복구 불가 체크 → 탈퇴 요청 → 완료 → 로그인으로 이동한다.</td><td data-label="예외와 검수 기준">재인증 실패나 취소는 삭제를 수행하지 않는다. 체크 이전에는 요청을 막는다. 데이터 보존과 구독 관리는 운영 정책을 별도로 검증한다.</td></tr>
+</tbody></table></div>
+</section><section class="doc-chapter" id="judgment"><h2>Unity 판정 목표값</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">판정</th><th scope="col">Easy 오차</th><th scope="col">Normal 오차</th><th scope="col">Hard 오차</th><th scope="col">점수·콤보</th></tr></thead><tbody>
+<tr><td data-label="판정">GREAT</td><td data-label="Easy 오차">≤90ms</td><td data-label="Normal 오차">≤70ms</td><td data-label="Hard 오차">≤50ms</td><td data-label="점수·콤보">1,000점 · 콤보 +1</td></tr>
+<tr><td data-label="판정">GOOD</td><td data-label="Easy 오차">90ms 초과~160ms</td><td data-label="Normal 오차">70ms 초과~130ms</td><td data-label="Hard 오차">50ms 초과~100ms</td><td data-label="점수·콤보">650점 · 콤보 +1</td></tr>
+<tr><td data-label="판정">BAD</td><td data-label="Easy 오차">160ms 초과~240ms</td><td data-label="Normal 오차">130ms 초과~200ms</td><td data-label="Hard 오차">100ms 초과~160ms</td><td data-label="점수·콤보">200점 · 콤보 초기화</td></tr>
+<tr><td data-label="판정">MISS</td><td data-label="Easy 오차">240ms 초과</td><td data-label="Normal 오차">200ms 초과</td><td data-label="Hard 오차">160ms 초과</td><td data-label="점수·콤보">0점 · 콤보 초기화</td></tr>
+</tbody></table></div><p>표는 동일 악기 입력의 절대 시간 오차 기준이다. 활성 박자의 다른 악기 입력은 BAD, 판정 마감까지 누락된 필수 타격은 MISS로 처리한다. 적용 방식은 실기기에서 검증한다.</p>
+</section>
+<footer>출처 · 사용자 앱 디자이너 전달본 R1 및 화면 사양서(2026.08.26), 사용자 앱 개발 전달본 R6(2026.09.07)<br>웹 목업과 개발 목표 사양을 함께 정리했다. 실제 Unity·MIDI 장치·인증·결제·서버 저장·규준 연동은 별도 통합 검수 범위다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

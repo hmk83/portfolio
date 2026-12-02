@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 악보제작 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 악보제작 기능명세서</h1><p class="meta project-scope">ABC Notation 기반 악보 데이터·게임 콘텐츠 생성 툴 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 악보제작 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">드럼 콘텐츠 제작자가 ABC 기보로 악보를 편집하고, 재생으로 확인한 뒤 악보와 연주 영상을 산출하는 화면이다.</p>
+<section class="doc-chapter" id="functions"><h2>기능별 처리 명세</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능 ID</th><th scope="col">기능</th><th scope="col">입력·처리·결과</th><th scope="col">요구사항</th><th scope="col">화면설계</th></tr></thead><tbody>
+<tr id="SC-FN-01">
+<td data-label="기능 ID">SC-FN-01</td>
+<td data-label="기능">ABC 기보 편집</td>
+<td data-label="입력·처리·결과">악기·킥 조합·박자·마디 도구의 코드를 커서/선택 구간에 삽입한다. 직접 입력과 동일한 본문을 사용한다. Reset 확인 시 제목과 본문을 비운다.</td>
+<td data-label="요구사항"><a href="requirements.html#SC-REQ-01">SC-REQ-01</a></td>
+<td data-label="화면설계"><a href="screens.html#SC-UI-01">SC-UI-01</a></td>
+</tr>
+<tr id="SC-FN-02">
+<td data-label="기능 ID">SC-FN-02</td>
+<td data-label="기능">악보 미리보기</td>
+<td data-label="입력·처리·결과">ABCJS에 프리뷰용 전체 ABC를 전달한다. 배율은 40~300% 범위에서 20%p씩 조절한다. 엔진 초기화 전 Loading Engine을 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#SC-REQ-02">SC-REQ-02</a></td>
+<td data-label="화면설계"><a href="screens.html#SC-UI-02">SC-UI-02</a></td>
+</tr>
+<tr id="SC-FN-03">
+<td data-label="기능 ID">SC-FN-03</td>
+<td data-label="기능">재생과 미디어 믹스</td>
+<td data-label="입력·처리·결과">BPM 40~240, 드럼 음량 0~150%, 미디어 음량 0~100%를 받는다. 오디오·영상은 객체 URL을 생성하며 지연은 -2000~2000ms, 100ms 단위다.</td>
+<td data-label="요구사항"><a href="requirements.html#SC-REQ-03">SC-REQ-03</a></td>
+<td data-label="화면설계"><a href="screens.html#SC-UI-03">SC-UI-03</a></td>
+</tr>
+<tr id="SC-FN-04">
+<td data-label="기능 ID">SC-FN-04</td>
+<td data-label="기능">악보 저장과 불러오기</td>
+<td data-label="입력·처리·결과">신규는 ID를 발급한다. 열린 곡은 동일 ID에 저장하거나 새 ID로 복제 저장한다. 불러오기 전 편집 변경사항을 확인하고 삭제 버튼은 확인을 요청한다.</td>
+<td data-label="요구사항"><a href="requirements.html#SC-REQ-04">SC-REQ-04</a></td>
+<td data-label="화면설계"><a href="screens.html#SC-UI-04">SC-UI-04</a></td>
+</tr>
+<tr id="SC-FN-05">
+<td data-label="기능 ID">SC-FN-05</td>
+<td data-label="기능">SVG와 ABC 내보내기</td>
+<td data-label="입력·처리·결과">출력용 ABC를 별도로 렌더링해 화면용 기호를 정리하고 색을 반영한 SVG를 직렬화한다. SVG가 없으면 안내하며 ABC 복사는 대체 경로를 제공한다.</td>
+<td data-label="요구사항"><a href="requirements.html#SC-REQ-05">SC-REQ-05</a></td>
+<td data-label="화면설계"><a href="screens.html#SC-UI-05">SC-UI-05</a></td>
+</tr>
+<tr id="SC-FN-06">
+<td data-label="기능 ID">SC-FN-06</td>
+<td data-label="기능">가상악기와 녹화</td>
+<td data-label="입력·처리·결과">재생 이벤트를 패드에 매핑한다. 녹화는 화면 공유 권한을 요청하고 MediaRecorder에서 VP9 WebM을 생성한다. 미지원 환경과 시작 실패는 안내한다.</td>
+<td data-label="요구사항"><a href="requirements.html#SC-REQ-06">SC-REQ-06</a></td>
+<td data-label="화면설계"><a href="screens.html#SC-UI-06">SC-UI-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="storage"><h2>저장과 불러오기</h2>
+<p>저장 목록을 서버와 브라우저 저장소에 기록한다. 악보를 불러올 때는 서버·기존 JSON·브라우저 저장소 순으로 시도한다.</p>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>선택한 미디어는 브라우저 세션에 연결되므로 다른 세션에서는 원본 파일을 다시 선택한다. 녹화는 화면 공유 권한과 VP9 WebM 지원이 필요하다.</p><p>이 문서는 HUB의 드럼 악보 제작 흐름을 다룬다. 카드 갤러리의 리듬게임 화면은 제작 도구와 연계된 콘텐츠 사례다.</p>
+</section>
+<footer>출처 · HUB 악보제작 기능명세서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

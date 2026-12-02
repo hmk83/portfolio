@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하하랩 관리자 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document hahalab-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>하하랩 관리자 기능명세서</h1><span class="project-engagement">개인 운영</span><p class="meta project-role">PM · 운영 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p><p class="meta project-scope">관리자 로그인과 운영 메뉴 12개 · 첨부 명세 v1.0 · 2026.12.02</p></header><nav class="document-tabs" aria-label="하하랩 관리자 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">35개 기능의 입력, 처리 결과, 예외를 요구사항 및 화면과 연결했다. 구독 처리, 이관, 공개 예약처럼 운영 데이터에 영향을 주는 작업은 처리 전후 상태를 함께 명시했다.</p>
+<nav class="screen-index" aria-label="문서 목차"><a href="#S-AUTH">관리자 로그인</a><a href="#S-DASH">대시보드</a><a href="#S-TEACH">선생님 관리</a><a href="#S-MOVE">내담자 이관</a><a href="#S-LEARN">학습 등록</a><a href="#S-CARD">Card List 2.0</a><a href="#S-MOTION">Motion Card</a><a href="#S-PRINT">출력소</a><a href="#S-NOTICE">알림 시스템</a><a href="#S-FAQ">자주묻는질문</a><a href="#S-POLICY">약관 및 개인정보</a><a href="#S-LOG">활동 로그</a><a href="#S-SET">설정</a></nav>
+<section class="doc-chapter" id="S-AUTH"><h2>관리자 로그인</h2>
+<p><a href="screens.html#S-AUTH">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-AUTH-01">
+<td data-label="기능 ID·이름"><strong>F-AUTH-01</strong><br>이메일 로그인</td>
+<td data-label="입력">이메일, 비밀번호</td>
+<td data-label="처리 및 결과">인증 후 사용자 검증, 세션 유효성, 관리자 권한, 프로필 상태를 차례로 확인한다.</td>
+<td data-label="예외 및 제약">인증 실패 시 비밀번호를 비우고 오류를 안내한다. 일반 계정은 관리자 진입을 차단한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-AUTH-01">R-AUTH-01</a></td>
+</tr>
+<tr id="F-AUTH-02">
+<td data-label="기능 ID·이름"><strong>F-AUTH-02</strong><br>Google 로그인</td>
+<td data-label="입력">Google 자격 증명</td>
+<td data-label="처리 및 결과">ID 토큰 인증 후 관리자 검증 및 등록된 Google 관리자 이메일 검사를 수행한다.</td>
+<td data-label="예외 및 제약">로컬 프리뷰에서는 Google 로그인을 비활성화한다. 허용 도메인과 운영 계정은 별도 확인한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-AUTH-02">R-AUTH-02</a></td>
+</tr>
+<tr id="F-AUTH-03">
+<td data-label="기능 ID·이름"><strong>F-AUTH-03</strong><br>추가 인증</td>
+<td data-label="입력">인증 앱 코드, 최초 등록 시 QR</td>
+<td data-label="처리 및 결과">기존 TOTP 인증 수단을 사용하거나 새 수단을 등록한다. 검증 후 추가 인증을 마친 세션에서 진입한다.</td>
+<td data-label="예외 및 제약">6자리 형식 오류와 잘못된 코드에 오류를 표시한다. QR과 일회용 코드를 문서나 로그에 남기지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-AUTH-03">R-AUTH-03</a></td>
+</tr>
+<tr id="F-AUTH-04">
+<td data-label="기능 ID·이름"><strong>F-AUTH-04</strong><br>세션 유지와 로그아웃</td>
+<td data-label="입력">사용자 활동, 로그아웃 선택</td>
+<td data-label="처리 및 결과">활동 시간을 기록하며 60분 비활동 시 로그아웃한다. 수동 로그아웃도 제공한다.</td>
+<td data-label="예외 및 제약">로컬 활동 기록만으로 권한을 인정하지 않는다. 서버 세션과 관리자 검증이 필요하다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-AUTH-04">R-AUTH-04</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-DASH"><h2>대시보드</h2>
+<p><a href="screens.html#S-DASH">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-DASH-01">
+<td data-label="기능 ID·이름"><strong>F-DASH-01</strong><br>운영 지표 조회</td>
+<td data-label="입력">관리자 진입</td>
+<td data-label="처리 및 결과">선생님, 내담자, 최근 5분 활동, 최근 7일 가입, 대기 등급, 비숨김 알림 수를 계산한다.</td>
+<td data-label="예외 및 제약">내담자 수는 조회된 clients 행 수이다. 알림 수는 숨김 여부 기준으로 예약 시각과 일치하지 않을 수 있다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-DASH-01">R-DASH-01</a></td>
+</tr>
+<tr id="F-DASH-02">
+<td data-label="기능 ID·이름"><strong>F-DASH-02</strong><br>최근 로그와 화면 이동</td>
+<td data-label="입력">최근 이력 및 현황 선택</td>
+<td data-label="처리 및 결과">게임 완료 이력 최대 8건을 조회하고 운영 카드에서 해당 메뉴로 이동한다.</td>
+<td data-label="예외 및 제약">온라인은 동시 접속 보장이 아니라 last_seen이 최근 5분 이내라는 대리 지표이다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-DASH-02">R-DASH-02</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-TEACH"><h2>선생님 관리</h2>
+<p><a href="screens.html#S-TEACH">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-TEACH-01">
+<td data-label="기능 ID·이름"><strong>F-TEACH-01</strong><br>목록 검색과 필터</td>
+<td data-label="입력">검색어, 상태, 체험, 가입방식, 정렬</td>
+<td data-label="처리 및 결과">목록을 필터링하고 최신 등록, 최근 접속, 체험 종료, 이름 등으로 정렬한다. 페이지별 다중 선택을 지원한다.</td>
+<td data-label="예외 및 제약">선택 범위와 현재 페이지를 구분한다. 관리자 및 탈퇴 계정의 일괄 선택 제한은 구현 조건을 따른다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-TEACH-01">R-TEACH-01</a></td>
+</tr>
+<tr id="F-TEACH-02">
+<td data-label="기능 ID·이름"><strong>F-TEACH-02</strong><br>계정 등록과 상세 수정</td>
+<td data-label="입력">회원 기본 정보, 초기 비밀번호</td>
+<td data-label="처리 및 결과">신규 계정은 서버의 계정 등록 기능을 통해 생성한다. 기존 정보는 선생님 프로필에 저장하고 다시 조회한다.</td>
+<td data-label="예외 및 제약">탈퇴 계정 수정은 차단한다. 신규 비밀번호는 8자 이상이다. Auth와 프로필 불일치는 운영 점검 대상으로 둔다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-TEACH-02">R-TEACH-02</a></td>
+</tr>
+<tr id="F-TEACH-03">
+<td data-label="기능 ID·이름"><strong>F-TEACH-03</strong><br>상태와 비밀번호 관리</td>
+<td data-label="입력">정지 재개 또는 대기 등급 전환, 새 비밀번호</td>
+<td data-label="처리 및 결과">확인 창 후 상태를 변경한다. 비밀번호는 서버 관리 함수를 통해 변경하고 변경 일자와 다음 변경 시점을 기록한다.</td>
+<td data-label="예외 및 제약">탈퇴 계정 수정 및 상태 변경을 제한한다. 비밀번호 확인 불일치와 서버 오류를 안내한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-TEACH-03">R-TEACH-03</a></td>
+</tr>
+<tr id="F-TEACH-04">
+<td data-label="기능 ID·이름"><strong>F-TEACH-04</strong><br>무료기간 설정</td>
+<td data-label="입력">가입일 기준 일수 또는 고정 종료일, 대상 계정</td>
+<td data-label="처리 및 결과">신규 가입 자동 무료기간을 저장하고 종료일 누락 회원에 보완 적용한다. 선택 계정 종료일을 일괄 변경한다.</td>
+<td data-label="예외 및 제약">일수는 0 이상의 정수이며 0은 자동 적용 해제이다. 날짜 방식은 종료일을 요구한다. 일괄 처리 실패 수를 구분한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-TEACH-04">R-TEACH-04</a></td>
+</tr>
+<tr id="F-TEACH-05">
+<td data-label="기능 ID·이름"><strong>F-TEACH-05</strong><br>구독과 결제 요청 처리</td>
+<td data-label="입력">요금제, 결제 시각, 메모, 승인 반려 선택</td>
+<td data-label="처리 및 결과">구독 관리, 결제 등록, 기간 말 해지 예약과 취소를 RPC로 처리한다. 요청 이력과 구독 이력을 다시 조회한다.</td>
+<td data-label="예외 및 제약">관련 테이블 또는 RPC 미준비 시 안내한다. 진행 중 프로의 즉시 하향, 좌석 초과 등 서버 거절을 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-TEACH-05">R-TEACH-05</a></td>
+</tr>
+<tr id="F-TEACH-06">
+<td data-label="기능 ID·이름"><strong>F-TEACH-06</strong><br>단건 및 선택 삭제</td>
+<td data-label="입력">회원 또는 선택 목록, 확인</td>
+<td data-label="처리 및 결과">확인 후 teachers 행 삭제를 요청한다. 상세창과 목록을 갱신한다.</td>
+<td data-label="예외 및 제약">프로필 삭제가 Auth 사용자와 연관 데이터 삭제를 보장하지 않는다. 운영 삭제 범위와 보존 정책은 결정이 필요하다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-TEACH-06">R-TEACH-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-MOVE"><h2>내담자 이관</h2>
+<p><a href="screens.html#S-MOVE">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-MOVE-01">
+<td data-label="기능 ID·이름"><strong>F-MOVE-01</strong><br>이관 대상 미리보기</td>
+<td data-label="입력">원본 선생님, 대상 선생님</td>
+<td data-label="처리 및 결과">관리자 권한을 재확인하고 원본 계정의 삭제되지 않은 내담자 및 예약자를 조회한다. 유형별 수량을 표시한다.</td>
+<td data-label="예외 및 제약">같은 계정이나 계정 미선택은 차단한다. 계정을 바꾸면 기존 미리보기를 무효화한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-MOVE-01">R-MOVE-01</a></td>
+</tr>
+<tr id="F-MOVE-02">
+<td data-label="기능 ID·이름"><strong>F-MOVE-02</strong><br>소유권 일괄 이관</td>
+<td data-label="입력">미리보기 대상 ID, 사용자 확인</td>
+<td data-label="처리 및 결과">내담자와 관련 기록의 소유자를 순차 갱신한 후 양측 수량을 재조회한다.</td>
+<td data-label="예외 및 제약">일부 실패 시 실패한 처리 범위를 표시한다. 복구와 재처리 기준은 인수 단계에서 확인한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-MOVE-02">R-MOVE-02</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-LEARN"><h2>학습 등록</h2>
+<p><a href="screens.html#S-LEARN">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-LEARN-01">
+<td data-label="기능 ID·이름"><strong>F-LEARN-01</strong><br>카탈로그 불러오기와 등록</td>
+<td data-label="입력">랩 종류, HTML 파일명, 이름, 설명, 썸네일, 태그</td>
+<td data-label="처리 및 결과">로컬 카탈로그를 병합하거나 새 학습을 추가한다. 파일명을 학습 경로와 썸네일 경로로 정규화한다.</td>
+<td data-label="예외 및 제약">제외 파일 목록은 등록 대상에서 제외한다. 등록은 HTML 제작이나 배포 자체를 수행하지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-LEARN-01">R-LEARN-01</a></td>
+</tr>
+<tr id="F-LEARN-02">
+<td data-label="기능 ID·이름"><strong>F-LEARN-02</strong><br>노출 예약과 순서 관리</td>
+<td data-label="입력">숨김 활성 상태, 예약 시각, 이동 순서</td>
+<td data-label="처리 및 결과">랩별 목록을 편집하고 공개 숨김 예약 상태를 계산한다. 수동 순서를 다시 매긴다.</td>
+<td data-label="예외 및 제약">목록에서 수정한 값은 전체 저장 전까지 미반영 상태이다. 새로고침 시 미저장 값 소실 가능성을 안내할 필요가 있다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-LEARN-02">R-LEARN-02</a></td>
+</tr>
+<tr id="F-LEARN-03">
+<td data-label="기능 ID·이름"><strong>F-LEARN-03</strong><br>학습 설정 저장</td>
+<td data-label="입력">랩별 전체 목록</td>
+<td data-label="처리 및 결과">app_terms의 lab_launcher_config에 JSON 전체 설정을 생성 또는 갱신하고 재조회한다.</td>
+<td data-label="예외 및 제약">동시 편집 충돌 방지와 수정 이력은 별도 확인 과제이다. 콘텐츠를 지워도 HTML 파일이 삭제되는 것은 아니다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-LEARN-03">R-LEARN-03</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-CARD"><h2>Card List 2.0</h2>
+<p><a href="screens.html#S-CARD">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-CARD-01">
+<td data-label="기능 ID·이름"><strong>F-CARD-01</strong><br>카드 조회와 상세 편집</td>
+<td data-label="입력">검색, 필터, 정렬, 선택 카드</td>
+<td data-label="처리 및 결과">이미지 자산과 카테고리를 조회하고 한글명 영문명 설명 및 사운드 경로를 편집한다.</td>
+<td data-label="예외 및 제약">깨진 이미지나 사운드 경로는 실제 재생 검수가 필요하다. 메타데이터 수정이 원본 파일 교체를 뜻하지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-CARD-01">R-CARD-01</a></td>
+</tr>
+<tr id="F-CARD-02">
+<td data-label="기능 ID·이름"><strong>F-CARD-02</strong><br>공개 승인 및 일괄 변경</td>
+<td data-label="입력">대상 범위, 카테고리, 태그, 공개 승인 활성 상태</td>
+<td data-label="처리 및 결과">선택 카드 또는 현재 목록 전체에 지정한 변경만 적용한다. 공개 및 승인 처리자와 처리 시각을 기록한다.</td>
+<td data-label="예외 및 제약">공개 승인 활성은 서로 다른 속성이다. 대상 범위를 확인하고 변경 안함 항목을 보존한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-CARD-02">R-CARD-02</a></td>
+</tr>
+<tr id="F-CARD-03">
+<td data-label="기능 ID·이름"><strong>F-CARD-03</strong><br>카테고리 관리와 엑셀 교환</td>
+<td data-label="입력">분류 정보 또는 통합문서</td>
+<td data-label="처리 및 결과">분류 생성 수정 삭제, 누락 분류 동기화, 양식 및 목록 내보내기와 가져오기를 지원한다.</td>
+<td data-label="예외 및 제약">카테고리 삭제 시 연결 카드는 기타로 이동한다. 엑셀 ID 파일명 한글명 중복은 유형을 포함해 검사한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-CARD-03">R-CARD-03</a></td>
+</tr>
+<tr id="F-CARD-04">
+<td data-label="기능 ID·이름"><strong>F-CARD-04</strong><br>전체 초기화</td>
+<td data-label="입력">전체 초기화 확인</td>
+<td data-label="처리 및 결과">카드 자산과 분류 등 전체 초기화 처리 경로를 제공한다.</td>
+<td data-label="예외 및 제약">운영 중 실행 전 백업 범위와 복구 절차를 확정해야 한다. 파일과 데이터베이스 삭제 범위는 별도 확인한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-CARD-04">R-CARD-04</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-MOTION"><h2>Motion Card</h2>
+<p><a href="screens.html#S-MOTION">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-MOTION-01">
+<td data-label="기능 ID·이름"><strong>F-MOTION-01</strong><br>모션 분류와 목록 관리</td>
+<td data-label="입력">카테고리, 검색어, 활성, 정렬</td>
+<td data-label="처리 및 결과">분류와 자산을 조회하고 분류별 목록 및 미리보기를 제공한다.</td>
+<td data-label="예외 및 제약">레거시 모듈이 아니라 현재 MotionCardModule을 기준으로 한다. 저장소 접근 실패는 목록 조회와 구분한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-MOTION-01">R-MOTION-01</a></td>
+</tr>
+<tr id="F-MOTION-02">
+<td data-label="기능 ID·이름"><strong>F-MOTION-02</strong><br>모션 파일과 메타데이터 저장</td>
+<td data-label="입력">카테고리, 한글명, 모션 파일 또는 URL, 썸네일</td>
+<td data-label="처리 및 결과">파일은 파일 저장소를 사용하고 외부 URL도 저장한다. 썸네일을 지정하거나 모션에서 자동 생성한다.</td>
+<td data-label="예외 및 제약">신규 항목에 썸네일이 없으면 오류를 안내한다. 외부 URL의 CORS 재생 정책과 자동 추출 가능성을 확인한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-MOTION-02">R-MOTION-02</a></td>
+</tr>
+<tr id="F-MOTION-03">
+<td data-label="기능 ID·이름"><strong>F-MOTION-03</strong><br>엑셀 반영 및 삭제</td>
+<td data-label="입력">통합문서 또는 삭제 대상</td>
+<td data-label="처리 및 결과">엑셀에서 분류와 모션 자산을 반영한다. 삭제 후 저장소 키 정리를 시도한다.</td>
+<td data-label="예외 및 제약">DB 삭제와 파일 정리는 별도 요청이다. 파일 정리 실패는 잔존 자산 점검 대상으로 남는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-MOTION-03">R-MOTION-03</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-PRINT"><h2>출력소</h2>
+<p><a href="screens.html#S-PRINT">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-PRINT-01">
+<td data-label="기능 ID·이름"><strong>F-PRINT-01</strong><br>출력 자료 등록과 수정</td>
+<td data-label="입력">카테고리, 제목, 이미지 PDF, 썸네일, 태그</td>
+<td data-label="처리 및 결과">원본 업로드 후 자산 목록을 저장하고 이미지 기반 WEBP 썸네일을 생성한다.</td>
+<td data-label="예외 및 제약">첨부는 최소 1개 최대 5개이다. 미지원 파일은 제외한다. 썸네일 생성 실패에도 원본 저장을 이어갈 수 있다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-PRINT-01">R-PRINT-01</a></td>
+</tr>
+<tr id="F-PRINT-02">
+<td data-label="기능 ID·이름"><strong>F-PRINT-02</strong><br>분류 목록과 엑셀 관리</td>
+<td data-label="입력">카테고리 편집, 검색, URL 기반 엑셀</td>
+<td data-label="처리 및 결과">분류와 자료를 검색 편집 삭제하고 엑셀 양식 다운로드 및 URL 자산 일괄 반영을 지원한다.</td>
+<td data-label="예외 및 제약">엑셀 자산도 최대 5개 제한을 적용한다. 숨김 자료를 수정할 때 공개 상태가 유지되는지 검수한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-PRINT-02">R-PRINT-02</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-NOTICE"><h2>알림 시스템</h2>
+<p><a href="screens.html#S-NOTICE">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-NOTICE-01">
+<td data-label="기능 ID·이름"><strong>F-NOTICE-01</strong><br>알림 본문과 카테고리 편집</td>
+<td data-label="입력">제목, 설명, 본문, 카테고리</td>
+<td data-label="처리 및 결과">서식 링크 이미지 및 HTML 본문을 편집하고 미리보기 후 저장한다. 카테고리 생성 및 삭제를 지원한다.</td>
+<td data-label="예외 및 제약">HTML 미리보기와 실제 노출의 서식을 비교한다. HTML 정화 동작을 유지하고 위험한 실행 콘텐츠를 허용하지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-NOTICE-01">R-NOTICE-01</a></td>
+</tr>
+<tr id="F-NOTICE-02">
+<td data-label="기능 ID·이름"><strong>F-NOTICE-02</strong><br>수신 범위와 예약 관리</td>
+<td data-label="입력">노출 위치, 대상 범위, 개별 수신자, 예약, 숨김</td>
+<td data-label="처리 및 결과">전체 홈페이지 선생님 노출을 구분하고 유료 회원 또는 선택 사용자 대상을 저장한다. 예약과 숨김을 설정한다.</td>
+<td data-label="예외 및 제약">전체와 홈페이지 노출에는 개별 대상 제한이 있다. 개인 메시지 대상 저장 실패 시 등록 실패를 안내한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-NOTICE-02">R-NOTICE-02</a></td>
+</tr>
+<tr id="F-NOTICE-03">
+<td data-label="기능 ID·이름"><strong>F-NOTICE-03</strong><br>알림 목록 관리</td>
+<td data-label="입력">수정, 숨김 전환 또는 삭제</td>
+<td data-label="처리 및 결과">등록 알림을 조회하고 수정 숨김 삭제 후 목록을 다시 불러온다.</td>
+<td data-label="예외 및 제약">목록 삭제와 대상 연결 데이터의 정리는 DB 제약을 포함해 확인한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-NOTICE-03">R-NOTICE-03</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-FAQ"><h2>자주묻는질문</h2>
+<p><a href="screens.html#S-FAQ">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-FAQ-01">
+<td data-label="기능 ID·이름"><strong>F-FAQ-01</strong><br>FAQ 분류 관리</td>
+<td data-label="입력">제목, 설명, 순서, 활성</td>
+<td data-label="처리 및 결과">분류를 생성 수정 삭제하고 FAQ 편집에 사용할 분류 목록을 갱신한다.</td>
+<td data-label="예외 및 제약">연결된 FAQ가 있는 분류 삭제 정책은 확인 창 및 DB 동작과 대조한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-FAQ-01">R-FAQ-01</a></td>
+</tr>
+<tr id="F-FAQ-02">
+<td data-label="기능 ID·이름"><strong>F-FAQ-02</strong><br>FAQ 질문과 답변 관리</td>
+<td data-label="입력">분류, 질문, 답변, 순서, 활성</td>
+<td data-label="처리 및 결과">일반 텍스트 줄바꿈을 HTML로 변환하거나 HTML 답변을 저장한다. 수정 삭제 및 목록 미리보기를 제공한다.</td>
+<td data-label="예외 및 제약">분류 질문 답변 누락을 각각 차단한다. HTML 안전성은 실제 사용자 렌더 경로까지 검수한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-FAQ-02">R-FAQ-02</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-POLICY"><h2>약관 및 개인정보</h2>
+<p><a href="screens.html#S-POLICY">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-POLICY-01">
+<td data-label="기능 ID·이름"><strong>F-POLICY-01</strong><br>정책 문서 즉시 및 예약 저장</td>
+<td data-label="입력">문서 종류, 제목, 본문, 활성, 적용 시각</td>
+<td data-label="처리 및 결과">즉시 반영 또는 미래 시각으로 새 버전을 생성하거나 기존 버전을 수정한다.</td>
+<td data-label="예외 및 제약">운영 환경의 예약 지원 여부를 확인한다. 현재보다 이른 예약 시각은 거절한다. 법률 내용 검토는 별도이다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-POLICY-01">R-POLICY-01</a></td>
+</tr>
+<tr id="F-POLICY-02">
+<td data-label="기능 ID·이름"><strong>F-POLICY-02</strong><br>버전 조회와 삭제</td>
+<td data-label="입력">선택 버전, 삭제 확인</td>
+<td data-label="처리 및 결과">버전 히스토리를 조회해 편집기로 불러오고 확인 후 삭제한다. 공개 페이지 링크를 제공한다.</td>
+<td data-label="예외 및 제약">수정과 삭제가 가능하므로 불변 감사 이력이나 법정 보관을 보장한다고 해석하지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-POLICY-02">R-POLICY-02</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-LOG"><h2>활동 로그</h2>
+<p><a href="screens.html#S-LOG">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-LOG-01">
+<td data-label="기능 ID·이름"><strong>F-LOG-01</strong><br>활동 이력 조회와 필터</td>
+<td data-label="입력">검색어, 활동 유형</td>
+<td data-label="처리 및 결과">histories 최근 최대 300건을 조회하고 선생님 정보를 연결한다. 수업 시스템 학생관리 결제 등으로 유형을 분류한다.</td>
+<td data-label="예외 및 제약">이력 필드가 다른 스키마를 위한 대체 조회가 존재한다. 모든 관리자 작업의 감사 로그 수집을 보장하지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-LOG-01">R-LOG-01</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="S-SET"><h2>설정</h2>
+<p><a href="screens.html#S-SET">화면설계 보기</a></p><div class="table-wrap"><table><thead>
+<tr><th scope="col">기능 ID·이름</th><th scope="col">입력</th><th scope="col">처리 및 결과</th><th scope="col">예외 및 제약</th><th scope="col">요구사항</th></tr></thead><tbody>
+<tr id="F-SET-01">
+<td data-label="기능 ID·이름"><strong>F-SET-01</strong><br>세션 진단과 정보 복사</td>
+<td data-label="입력">세션 재확인 또는 진단 복사</td>
+<td data-label="처리 및 결과">현재 세션과 관리자 권한을 확인해 상태와 만료 시각을 표시한다. 진단 문자열을 클립보드로 복사한다.</td>
+<td data-label="예외 및 제약">복사 실패를 안내한다. 토큰과 비밀번호는 진단 항목에 포함하지 않는다. 개인정보가 있는 진단 내용은 내부 취급한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R-SET-01">R-SET-01</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<footer>출처 · 하하랩 관리자 명세 v1.0 및 QA 설계 자료. 운영 계정 로그인과 실제 데이터 변경은 이번 검수 범위에서 제외했다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

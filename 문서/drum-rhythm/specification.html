@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>드럼 리듬 연주 학습 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>드럼 리듬 연주 학습 기능명세서</h1><p class="meta project-scope">주은에듀테크 · 주은쌤 웹학습 겨울방학특강 · 2027년 시즌 1~8주차</p><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·운영</p></header>
+<nav class="document-tabs" aria-label="드럼 리듬 연주 학습 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">악보 파싱, 드럼 입력, 판정, 재생 상태와 결과 저장의 구현 기준을 정의한다. 기능 ID는 요구사항 및 화면설계서와 연결한다.</p>
+
+<section class="doc-chapter" id="play"><h2>연주 처리</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">기능 · 요구</th><th scope="col">입력과 처리</th><th scope="col">출력 및 예외</th><th scope="col">요구사항</th>
+</tr></thead><tbody>
+<tr id="F01">
+<td data-label="기능 · 요구">F01 · R01–02</td>
+<td data-label="입력과 처리">시즌·학생·주차·악보 형식으로 연주 대상을 결정한다. score_abc.color와 score_abc.staff를 조회한다.</td>
+<td data-label="출력 및 예외">등록 ABC로 악보를 렌더링한다. 악보가 없거나 파싱에 실패하면 안내를 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R01">R01</a> · <a href="requirements.html#R02">R02</a></td>
+</tr>
+<tr id="F02">
+<td data-label="기능 · 요구">F02 · R03</td>
+<td data-label="입력과 처리">ABCJS에서 박자표, 기본 음가, 템포와 기보 이벤트를 읽는다. 진행 위치는 타격 시작 시각과 연결한다.</td>
+<td data-label="출력 및 예외">동시 타격은 같은 시작 시각을 공유한다. 컬러악보는 음가별 크기와 리듬 위치, 컬러오선악보는 파트별 색과 도트를 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R03">R03</a></td>
+</tr>
+<tr id="F03">
+<td data-label="기능 · 요구">F03 · R04–05</td>
+<td data-label="입력과 처리">Web MIDI Note On, 단축키, 가상 패드 입력을 동일한 파트 번호로 변환한다. 키·가상 패드는 샘플을 재생한다.</td>
+<td data-label="출력 및 예외">판정에 입력 시각을 전달한다. 타격 부위가 매칭되지 않으면 채점하지 않는다. 드럼 표시 0~100%는 내부 게인 0~300%에 대응한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R04">R04</a> · <a href="requirements.html#R05">R05</a></td>
+</tr>
+<tr id="F04">
+<td data-label="기능 · 요구">F04 · R03, R05, R09</td>
+<td data-label="입력과 처리">카운트다운 3·2·1·START를 표시한다. 반주 재생 시 오디오 재생 시간으로 악보 진행을 계산한다.</td>
+<td data-label="출력 및 예외">준비 중에는 판정을 대기한다. 반주를 사용할 수 없으면 브라우저 시간으로 진행한다. 정지 시 오디오와 진행을 멈춘다.</td>
+<td data-label="요구사항"><a href="requirements.html#R03">R03</a> · <a href="requirements.html#R05">R05</a> · <a href="requirements.html#R09">R09</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="input"><h2>드럼 입력 매핑</h2>
+<p>MIDI 노트 번호, 단축키 또는 가상 패드의 위치를 공통 파트 번호로 변환한다. 같은 파트는 두 악보 형식에서 같은 타격 부위에 대응한다.</p><div class="table-wrap"><table><thead><tr>
+<th scope="col">파트</th><th scope="col">MIDI 노트 번호</th><th scope="col">키보드</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="파트">크래쉬</td>
+<td data-label="MIDI 노트 번호">49, 57</td>
+<td data-label="키보드">Ctrl/⌘ + C</td>
+</tr>
+<tr>
+<td data-label="파트">탐1</td>
+<td data-label="MIDI 노트 번호">48, 50</td>
+<td data-label="키보드">Ctrl/⌘ + V</td>
+</tr>
+<tr>
+<td data-label="파트">탐2</td>
+<td data-label="MIDI 노트 번호">45, 47</td>
+<td data-label="키보드">Ctrl/⌘ + X</td>
+</tr>
+<tr>
+<td data-label="파트">라이드</td>
+<td data-label="MIDI 노트 번호">51, 53, 59</td>
+<td data-label="키보드">Ctrl/⌘ + A</td>
+</tr>
+<tr>
+<td data-label="파트">스네어</td>
+<td data-label="MIDI 노트 번호">37, 38, 40</td>
+<td data-label="키보드">Ctrl/⌘ + F</td>
+</tr>
+<tr>
+<td data-label="파트">하이햇</td>
+<td data-label="MIDI 노트 번호">42, 44, 46</td>
+<td data-label="키보드">Ctrl/⌘ + Z</td>
+</tr>
+<tr>
+<td data-label="파트">플로어탐</td>
+<td data-label="MIDI 노트 번호">41, 43</td>
+<td data-label="키보드">Ctrl/⌘ + S</td>
+</tr>
+<tr>
+<td data-label="파트">킥</td>
+<td data-label="MIDI 노트 번호">35, 36</td>
+<td data-label="키보드">Enter</td>
+</tr>
+</tbody></table></div><p>MIDI는 벨로시티가 0보다 큰 Note On을 처리한다. 단축키는 키 반복과 편집 필드 입력을 제외한다. 가상 패드는 터치 또는 클릭으로 타격하고, 일시정지나 구간 선택 중에는 점수를 올리지 않는다.</p><p>터치와 단축키는 동일한 파트 샘플을 재생한다. MIDI 입력 시에는 전자드럼 자체의 소리를 사용한다.</p>
+</section>
+<section class="doc-chapter" id="F05"><h2>F05 타격 판정과 콤보</h2>
+<p><a href="requirements.html#R06">R06</a></p><div class="table-wrap"><table><thead><tr>
+<th scope="col">판정</th><th scope="col">절대 오차</th><th scope="col">기본 점수</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="판정">정말 완벽해!</td>
+<td data-label="절대 오차">40ms 이내</td>
+<td data-label="기본 점수">100점</td>
+</tr>
+<tr>
+<td data-label="판정">완벽해!</td>
+<td data-label="절대 오차">40ms 초과 80ms 이내</td>
+<td data-label="기본 점수">90점</td>
+</tr>
+<tr>
+<td data-label="판정">좋았어!</td>
+<td data-label="절대 오차">80ms 초과 160ms 이내</td>
+<td data-label="기본 점수">70점</td>
+</tr>
+<tr>
+<td data-label="판정">괜찮아!</td>
+<td data-label="절대 오차">미타격, 허용 범위 이탈로 놓친 음표, 잘못된 부위 및 쉼표 타격</td>
+<td data-label="기본 점수">0점</td>
+</tr>
+</tbody></table></div><p>성공한 타격마다 콤보를 먼저 1 올리고 해당 판정의 기본 점수에 그 콤보의 배수를 곱한다. 쉼표를 정상적으로 지나가면 콤보가 유지된다. 동시 타격 묶음에서 다른 부위를 함께 입력하면 해당 묶음은 오답 처리된다.</p><p>콤보 배수  1~3 ×1.0 · 4~7 ×1.1 · 8~11 ×1.2 · 12~15 ×1.3 · 16~19 ×1.4 · 20~24 ×1.5 · 25~29 ×1.6 · 30~34 ×1.7 · 35~39 ×1.8 · 40 이상 ×2.0</p>
+</section>
+<section class="doc-chapter" id="states"><h2>연습·일시정지·결과</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">기능 · 요구</th><th scope="col">상태 전이</th><th scope="col">예외와 완료 처리</th><th scope="col">요구사항</th>
+</tr></thead><tbody>
+<tr id="F06">
+<td data-label="기능 · 요구">F06 · R07</td>
+<td data-label="상태 전이">연습모드 → 속도 선택 → 전체 곡 카운트다운 → 재생 → 연습 결과</td>
+<td data-label="예외와 완료 처리">50%·75%·100% 제공. 연습 결과는 저장·순위 집계를 호출하지 않는다.</td>
+<td data-label="요구사항"><a href="requirements.html#R07">R07</a></td>
+</tr>
+<tr id="F07">
+<td data-label="기능 · 요구">F07 · R08</td>
+<td data-label="상태 전이">구간연습 → 마디 선택 → 첫 마디 스크롤 → 카운트다운 → 구간 반복 → 연습 결과</td>
+<td data-label="예외와 완료 처리">첫 선택은 시작과 끝이 같은 마디다. 반복은 1~99회다. 범위 바깥을 회색 처리하고 상단에 현재/전체 반복 횟수를 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R08">R08</a></td>
+</tr>
+<tr id="F08">
+<td data-label="기능 · 요구">F08 · R09</td>
+<td data-label="상태 전이">재생 ↔ 일시정지 → 계속 연주, 처음부터 또는 종료</td>
+<td data-label="예외와 완료 처리">이어서 재생할 때 카운트다운을 적용한다. 구간의 새 반복은 첫 마디에서 시작한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R09">R09</a></td>
+</tr>
+<tr id="F09">
+<td data-label="기능 · 요구">F09 · R10</td>
+<td data-label="상태 전이">연주 완료 → 결과 카드 → 다시 연주, 연습선택 또는 주차선택</td>
+<td data-label="예외와 완료 처리">완료 결과의 수치를 순차 카운트업한다. 저장이 실패하면 이번 연주값과 저장 실패 안내를 표시한다.</td>
+<td data-label="요구사항"><a href="requirements.html#R10">R10</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="F10"><h2>F10 연주 기록 저장</h2>
+<p><a href="requirements.html#R10">R10</a> · <a href="requirements.html#R11">R11</a></p><div class="table-wrap"><table><thead><tr>
+<th scope="col">단계</th><th scope="col">사용 값</th><th scope="col">동작</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="단계">시작</td>
+<td data-label="사용 값">시즌, 주차, 학생, 형식, 예정 타격 수, 길이</td>
+<td data-label="동작">일반 연주에서 기록 저장이 가능한 조건이면 서버에서 시도 ID를 받는다.</td>
+</tr>
+<tr>
+<td data-label="단계">완료</td>
+<td data-label="사용 값">시도 ID와 판정열 P/E/G/M/R</td>
+<td data-label="동작">서버에서 점수와 최대 콤보를 집계한다. 개인 최고점과 갱신 여부를 결과 화면에 반환한다.</td>
+</tr>
+<tr>
+<td data-label="단계">제외</td>
+<td data-label="사용 값">연습모드, 구간연습, 중도 종료, 시즌 종료 후 연주</td>
+<td data-label="동작">이 흐름에서는 통합 순위용 완료 기록을 제출하지 않는다.</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="F11"><h2>F11 시즌 통합 집계</h2>
+<p><a href="requirements.html#R11">R11</a></p><p>5주차 레몬에이드, 7주차 Pretty Girl, 8주차 RED RED를 집계한다. 한국시간 2027년 2월 1일 00:00 이상, 3월 1일 00:00 미만의 유효 기록이 대상이다.</p><p>학생의 곡별·악보별 최고점을 해당 악보의 이론 만점으로 나누어 각 500점 범위로 환산한다. 곡당 두 형식의 점수를 합산한 뒤 대상 세 곡을 더한다. 상위권 동점은 집계 점수, 정밀 환산값, 최고 판정 비율 순으로 비교하며 장학금 범위의 동점은 결선 규칙을 적용한다.</p>
+</section>
+<footer>출처 · 주은쌤 웹학습 겨울방학특강 드럼 연주 기능명세서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

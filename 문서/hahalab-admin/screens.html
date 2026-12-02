@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하하랩 관리자 화면설계서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document hahalab-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>하하랩 관리자 화면설계서</h1><span class="project-engagement">개인 운영</span><p class="meta project-role">PM · 운영 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p><p class="meta project-scope">관리자 로그인과 운영 메뉴 12개 · 첨부 명세 v1.0 · 2026.12.02</p></header><nav class="document-tabs" aria-label="하하랩 관리자 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html" aria-current="page">화면설계서</a></nav>
+<p class="intro">관리자 로그인과 운영 메뉴 12개의 설계도에 화면 영역, 입력 항목, 상태별 동작을 연결했다. 선생님 상세와 결제, 공통 확인창은 별도 표로 정리했다.</p>
+<nav class="screen-index" aria-label="문서 목차"><a href="#S-AUTH">관리자 로그인</a><a href="#S-DASH">대시보드</a><a href="#S-TEACH">선생님 관리</a><a href="#S-MOVE">내담자 이관</a><a href="#S-LEARN">학습 등록</a><a href="#S-CARD">Card List 2.0</a><a href="#S-MOTION">Motion Card</a><a href="#S-PRINT">출력소</a><a href="#S-NOTICE">알림 시스템</a><a href="#S-FAQ">자주묻는질문</a><a href="#S-POLICY">약관 및 개인정보</a><a href="#S-LOG">활동 로그</a><a href="#S-SET">설정</a><a href="#S-TEACH-DETAIL">선생님 상세와 결제</a><a href="#S-COMMON-DIALOG">확인창과 오류</a><a href="#transitions">화면 전환과 공개 반영</a></nav>
+<section class="doc-chapter" id="common"><h2>공통 화면 구조</h2>
+<p>데스크톱에서는 왼쪽 운영 메뉴와 오른쪽 업무 영역을 사용한다. 좁은 화면에서는 메뉴가 위쪽에 배치되고 업무 영역은 아래로 이어진다. 처리 결과, 권한 오류, 빈 목록을 구분해 표시한다.</p>
+</section>
+<section class="doc-chapter" id="S-AUTH"><h2>관리자 로그인</h2>
+<p>관리자 주소 → 로그인 → 추가 인증</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-AUTH.png" width="1500" height="720" loading="lazy" alt="관리자 로그인 화면 배치도"></div><figcaption>S-AUTH · 관리자 로그인 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>이메일과 비밀번호 입력</li><li>관리자 로그인 또는 Google 로그인</li><li>추가 인증 QR과 6자리 코드</li><li>로그인 실패 및 권한 안내</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">이메일</td>
+<td data-label="형식">이메일 형식</td>
+<td data-label="규칙">이메일 로그인에 필요</td>
+</tr>
+<tr>
+<td data-label="항목">비밀번호</td>
+<td data-label="형식">비공개 입력</td>
+<td data-label="규칙">이메일 로그인에 필요</td>
+</tr>
+<tr>
+<td data-label="항목">추가 인증 코드</td>
+<td data-label="형식">숫자 6자리</td>
+<td data-label="규칙">MFA 단계에서 필요</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>이메일 로그인 / Google 로그인 / 추가 인증 / 세션 유지와 로그아웃. 인증 실패 시 비밀번호를 비우고 오류를 안내한다. 일반 계정은 관리자 진입을 차단한다.</p><p class="screen-links"><a href="specification.html#F-AUTH-01">F-AUTH-01</a> · <a href="specification.html#F-AUTH-02">F-AUTH-02</a> · <a href="specification.html#F-AUTH-03">F-AUTH-03</a> · <a href="specification.html#F-AUTH-04">F-AUTH-04</a></p>
+</section>
+<section class="doc-chapter" id="S-DASH"><h2>대시보드</h2>
+<p>로그인 완료 → 대시보드</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-DASH.png" width="1500" height="720" loading="lazy" alt="대시보드 화면 배치도"></div><figcaption>S-DASH · 대시보드 설계도</figcaption></figure>
+<figure class="screen-frame"><div class="capture-image"><img src="captures/dashboard.png" width="1512" height="613" loading="lazy" alt="대시보드 실제 관리자 화면"></div><figcaption>S-DASH · 대시보드 운영 화면</figcaption></figure>
+<h3>화면 영역</h3><ol><li>전체 현황과 최근 동기화 시각</li><li>선생님 수와 최근 활동 지표</li><li>최근 게임 완료 로그</li><li>운영 현황 및 메뉴 이동</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">현황 지표</td>
+<td data-label="형식">조회 전용</td>
+<td data-label="규칙">관리자 역할 계정은 선생님 수에서 제외</td>
+</tr>
+<tr>
+<td data-label="항목">동기화 시각</td>
+<td data-label="형식">조회 전용</td>
+<td data-label="규칙">마지막 조회 완료 시각</td>
+</tr>
+<tr>
+<td data-label="항목">최근 로그</td>
+<td data-label="형식">최대 8건</td>
+<td data-label="규칙">게임 완료 이력 기준</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>운영 지표 조회 / 최근 로그와 화면 이동. 내담자 수는 조회된 clients 행 수이다. 알림 수는 숨김 여부 기준으로 예약 시각과 일치하지 않을 수 있다.</p><p class="screen-links"><a href="specification.html#F-DASH-01">F-DASH-01</a> · <a href="specification.html#F-DASH-02">F-DASH-02</a></p>
+</section>
+<section class="doc-chapter" id="S-TEACH"><h2>선생님 관리</h2>
+<p>로그인 완료 → 선생님 관리</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-TEACH.png" width="1500" height="720" loading="lazy" alt="선생님 관리 화면 배치도"></div><figcaption>S-TEACH · 선생님 관리 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>검색과 상태 체험 가입방식 필터</li><li>선생님 목록과 다중 선택</li><li>선생님 상세 및 신규 등록 창</li><li>무료기간과 구독 결제 관리</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">검색</td>
+<td data-label="형식">텍스트</td>
+<td data-label="규칙">이름 센터 아이디 연락처 등</td>
+</tr>
+<tr>
+<td data-label="항목">상태 체험 가입방식</td>
+<td data-label="형식">선택</td>
+<td data-label="규칙">복수 필터 조합</td>
+</tr>
+<tr>
+<td data-label="항목">정렬 및 페이지</td>
+<td data-label="형식">선택</td>
+<td data-label="규칙">페이지 크기 30 50 100</td>
+</tr>
+<tr>
+<td data-label="항목">회원 상세</td>
+<td data-label="형식">이름 센터 연락처 이메일 아이디 메모</td>
+<td data-label="규칙">등록과 수정</td>
+</tr>
+<tr>
+<td data-label="항목">초기 비밀번호</td>
+<td data-label="형식">8자 이상</td>
+<td data-label="규칙">신규 등록 시 필요</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>목록 검색과 필터 / 계정 등록과 상세 수정 / 상태와 비밀번호 관리 / 무료기간 설정 / 구독과 결제 요청 처리 / 단건 및 선택 삭제. 선택 범위와 현재 페이지를 구분한다. 관리자 및 탈퇴 계정의 일괄 선택 제한은 구현 조건을 따른다.</p><p class="screen-links"><a href="specification.html#F-TEACH-01">F-TEACH-01</a> · <a href="specification.html#F-TEACH-02">F-TEACH-02</a> · <a href="specification.html#F-TEACH-03">F-TEACH-03</a> · <a href="specification.html#F-TEACH-04">F-TEACH-04</a> · <a href="specification.html#F-TEACH-05">F-TEACH-05</a> · <a href="specification.html#F-TEACH-06">F-TEACH-06</a></p>
+</section>
+<section class="doc-chapter" id="S-MOVE"><h2>내담자 이관</h2>
+<p>로그인 완료 → 내담자 이관</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-MOVE.png" width="1500" height="720" loading="lazy" alt="내담자 이관 화면 배치도"></div><figcaption>S-MOVE · 내담자 이관 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>원본 선생님 검색과 선택</li><li>대상 선생님 검색과 선택</li><li>이관 미리보기와 유형별 수량</li><li>실행 확인 및 테이블별 처리 결과</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">원본 계정</td>
+<td data-label="형식">검색 선택</td>
+<td data-label="규칙">필수</td>
+</tr>
+<tr>
+<td data-label="항목">대상 계정</td>
+<td data-label="형식">검색 선택</td>
+<td data-label="규칙">필수 원본과 달라야 함</td>
+</tr>
+<tr>
+<td data-label="항목">미리보기 목록</td>
+<td data-label="형식">ID 이름 유형 상태 생성일</td>
+<td data-label="규칙">삭제 상태 제외</td>
+</tr>
+<tr>
+<td data-label="항목">결과</td>
+<td data-label="형식">테이블별 성공 실패와 잔여 수</td>
+<td data-label="규칙">조회 전용</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>이관 대상 미리보기 / 소유권 일괄 이관. 같은 계정이나 계정 미선택은 차단한다. 계정을 바꾸면 기존 미리보기를 무효화한다.</p><p class="screen-links"><a href="specification.html#F-MOVE-01">F-MOVE-01</a> · <a href="specification.html#F-MOVE-02">F-MOVE-02</a></p>
+</section>
+<section class="doc-chapter" id="S-LEARN"><h2>학습 등록</h2>
+<p>로그인 완료 → 학습 등록</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-LEARN.png" width="1500" height="720" loading="lazy" alt="학습 등록 화면 배치도"></div><figcaption>S-LEARN · 학습 등록 설계도</figcaption></figure>
+<figure class="screen-frame"><div class="capture-image"><img src="captures/learning.jpg" width="1512" height="613" loading="lazy" alt="학습 등록 실제 관리자 화면"></div><figcaption>S-LEARN · 학습 등록 운영 화면</figcaption></figure>
+<h3>화면 영역</h3><ol><li>랩별 등록 현황과 종류 선택</li><li>새 학습 이름 설명 파일명 썸네일</li><li>학습 목록 순서 예약 숨김 편집</li><li>카탈로그 불러오기와 전체 설정 저장</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">랩 종류</td>
+<td data-label="형식">카드 숫자 플레이 뮤직아트 재활</td>
+<td data-label="규칙">선택</td>
+</tr>
+<tr>
+<td data-label="항목">학습 이름 설명 파일명</td>
+<td data-label="형식">텍스트</td>
+<td data-label="규칙">추가 시 입력</td>
+</tr>
+<tr>
+<td data-label="항목">썸네일과 태그</td>
+<td data-label="형식">URL 및 목록</td>
+<td data-label="규칙">편집</td>
+</tr>
+<tr>
+<td data-label="항목">예약 시각 숨김 순서</td>
+<td data-label="형식">날짜 선택 이동</td>
+<td data-label="규칙">노출 설정</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>카탈로그 불러오기와 등록 / 노출 예약과 순서 관리 / 학습 설정 저장. 제외 파일 목록은 등록 대상에서 제외한다. 등록은 HTML 제작이나 배포 자체를 수행하지 않는다.</p><p class="screen-links"><a href="specification.html#F-LEARN-01">F-LEARN-01</a> · <a href="specification.html#F-LEARN-02">F-LEARN-02</a> · <a href="specification.html#F-LEARN-03">F-LEARN-03</a></p>
+</section>
+<section class="doc-chapter" id="S-CARD"><h2>Card List 2.0</h2>
+<p>로그인 완료 → Card List 2.0</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-CARD.png" width="1500" height="720" loading="lazy" alt="Card List 2.0 화면 배치도"></div><figcaption>S-CARD · Card List 2.0 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>카테고리 현황과 카테고리 관리</li><li>이름 유형 공개 승인 필터</li><li>카드 목록 선택과 일괄 변경</li><li>카드 상세 이미지 사운드 메타데이터</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">카테고리</td>
+<td data-label="형식">이름 코드 순서 활성 메모</td>
+<td data-label="규칙">관리</td>
+</tr>
+<tr>
+<td data-label="항목">카드</td>
+<td data-label="형식">한글명 영문명 설명 태그</td>
+<td data-label="규칙">편집</td>
+</tr>
+<tr>
+<td data-label="항목">유형</td>
+<td data-label="형식">사진 또는 일러스트 등</td>
+<td data-label="규칙">필터</td>
+</tr>
+<tr>
+<td data-label="항목">공개 승인 활성</td>
+<td data-label="형식">각각 별도 상태</td>
+<td data-label="규칙">개별 또는 일괄</td>
+</tr>
+<tr>
+<td data-label="항목">엑셀</td>
+<td data-label="형식">양식 가져오기 내보내기</td>
+<td data-label="규칙">URL 및 메타데이터 기반</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>카드 조회와 상세 편집 / 공개 승인 및 일괄 변경 / 카테고리 관리와 엑셀 교환 / 전체 초기화. 깨진 이미지나 사운드 경로는 실제 재생 검수가 필요하다. 메타데이터 수정이 원본 파일 교체를 뜻하지 않는다.</p><p class="screen-links"><a href="specification.html#F-CARD-01">F-CARD-01</a> · <a href="specification.html#F-CARD-02">F-CARD-02</a> · <a href="specification.html#F-CARD-03">F-CARD-03</a> · <a href="specification.html#F-CARD-04">F-CARD-04</a></p>
+</section>
+<section class="doc-chapter" id="S-MOTION"><h2>Motion Card</h2>
+<p>로그인 완료 → Motion Card</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-MOTION.png" width="1500" height="720" loading="lazy" alt="Motion Card 화면 배치도"></div><figcaption>S-MOTION · Motion Card 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>카테고리 관리 및 활성 순서</li><li>모션 목록 검색과 분류 필터</li><li>영상 WEBP와 썸네일 미리보기</li><li>모션 등록 수정 및 엑셀 가져오기</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">분류</td>
+<td data-label="형식">한글명 코드 순서 활성 메모</td>
+<td data-label="규칙">필수 분류 지정</td>
+</tr>
+<tr>
+<td data-label="항목">카드</td>
+<td data-label="형식">한글명 영문명 설명 태그</td>
+<td data-label="규칙">편집</td>
+</tr>
+<tr>
+<td data-label="항목">모션</td>
+<td data-label="형식">파일 또는 외부 URL</td>
+<td data-label="규칙">MP4 WEBM MOV WEBP 등</td>
+</tr>
+<tr>
+<td data-label="항목">썸네일</td>
+<td data-label="형식">파일 URL 자동 추출</td>
+<td data-label="규칙">외부 URL은 CORS 조건 필요</td>
+</tr>
+<tr>
+<td data-label="항목">엑셀</td>
+<td data-label="형식">양식 및 가져오기</td>
+<td data-label="규칙">카테고리와 자산 반영</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>모션 분류와 목록 관리 / 모션 파일과 메타데이터 저장 / 엑셀 반영 및 삭제. 레거시 모듈이 아니라 현재 MotionCardModule을 기준으로 한다. 저장소 접근 실패는 목록 조회와 구분한다.</p><p class="screen-links"><a href="specification.html#F-MOTION-01">F-MOTION-01</a> · <a href="specification.html#F-MOTION-02">F-MOTION-02</a> · <a href="specification.html#F-MOTION-03">F-MOTION-03</a></p>
+</section>
+<section class="doc-chapter" id="S-PRINT"><h2>출력소</h2>
+<p>로그인 완료 → 출력소</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-PRINT.png" width="1500" height="720" loading="lazy" alt="출력소 화면 배치도"></div><figcaption>S-PRINT · 출력소 설계도</figcaption></figure>
+<figure class="screen-frame"><div class="capture-image"><img src="captures/worksheets.jpg" width="1512" height="613" loading="lazy" alt="출력소 실제 관리자 화면"></div><figcaption>S-PRINT · 출력소 운영 화면</figcaption></figure>
+<h3>화면 영역</h3><ol><li>카테고리 목록과 분류 편집</li><li>자료 목록 검색 및 다운로드 수</li><li>자료 제목 태그 썸네일 편집</li><li>이미지 PDF 업로드와 엑셀 반영</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">카테고리 제목</td>
+<td data-label="형식">필수</td>
+<td data-label="규칙">자료 분류 및 표시 이름</td>
+</tr>
+<tr>
+<td data-label="항목">첨부</td>
+<td data-label="형식">이미지 PDF 1~5개</td>
+<td data-label="규칙">기존 자료와 새 파일 합계</td>
+</tr>
+<tr>
+<td data-label="항목">썸네일</td>
+<td data-label="형식">WEBP 생성 또는 URL</td>
+<td data-label="규칙">미리보기</td>
+</tr>
+<tr>
+<td data-label="항목">태그</td>
+<td data-label="형식">쉼표 등 구분 문자열</td>
+<td data-label="규칙">정규화 저장</td>
+</tr>
+<tr>
+<td data-label="항목">다운로드 수</td>
+<td data-label="형식">조회 전용</td>
+<td data-label="규칙">수정 시 기존 값 보존</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>출력 자료 등록과 수정 / 분류 목록과 엑셀 관리. 첨부는 최소 1개 최대 5개이다. 미지원 파일은 제외한다. 썸네일 생성 실패에도 원본 저장을 이어갈 수 있다.</p><p class="screen-links"><a href="specification.html#F-PRINT-01">F-PRINT-01</a> · <a href="specification.html#F-PRINT-02">F-PRINT-02</a></p>
+</section>
+<section class="doc-chapter" id="S-NOTICE"><h2>알림 시스템</h2>
+<p>로그인 완료 → 알림 시스템</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-NOTICE.png" width="1500" height="720" loading="lazy" alt="알림 시스템 화면 배치도"></div><figcaption>S-NOTICE · 알림 시스템 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>알림 카테고리 관리</li><li>제목 설명과 본문 편집</li><li>노출 위치 수신자 예약 숨김</li><li>등록 알림 목록과 미리보기</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">제목 본문</td>
+<td data-label="형식">텍스트 및 HTML</td>
+<td data-label="규칙">저장 검증</td>
+</tr>
+<tr>
+<td data-label="항목">노출 위치</td>
+<td data-label="형식">전체 홈페이지 선생님</td>
+<td data-label="규칙">선택</td>
+</tr>
+<tr>
+<td data-label="항목">수신 범위</td>
+<td data-label="형식">전체 유료 개별</td>
+<td data-label="규칙">위치와 카테고리에 따라 제한</td>
+</tr>
+<tr>
+<td data-label="항목">예약 시각 숨김</td>
+<td data-label="형식">날짜 상태</td>
+<td data-label="규칙">노출 제어</td>
+</tr>
+<tr>
+<td data-label="항목">개별 수신자</td>
+<td data-label="형식">선생님 ID 목록</td>
+<td data-label="규칙">개인 메시지에서 선택</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>알림 본문과 카테고리 편집 / 수신 범위와 예약 관리 / 알림 목록 관리. HTML 미리보기와 실제 노출의 서식을 비교한다. HTML 정화 동작을 유지하고 위험한 실행 콘텐츠를 허용하지 않는다.</p><p class="screen-links"><a href="specification.html#F-NOTICE-01">F-NOTICE-01</a> · <a href="specification.html#F-NOTICE-02">F-NOTICE-02</a> · <a href="specification.html#F-NOTICE-03">F-NOTICE-03</a></p>
+</section>
+<section class="doc-chapter" id="S-FAQ"><h2>자주묻는질문</h2>
+<p>로그인 완료 → 자주묻는질문</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-FAQ.png" width="1500" height="720" loading="lazy" alt="자주묻는질문 화면 배치도"></div><figcaption>S-FAQ · 자주묻는질문 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>FAQ 분류 목록</li><li>카테고리 이름 설명 순서 활성</li><li>질문 답변 HTML 또는 일반 텍스트</li><li>질문 목록 수정 삭제와 미리보기</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">카테고리 질문 답변</td>
+<td data-label="형식">필수</td>
+<td data-label="규칙">빈 문자열 거절</td>
+</tr>
+<tr>
+<td data-label="항목">답변 모드</td>
+<td data-label="형식">일반 텍스트 또는 HTML</td>
+<td data-label="규칙">줄바꿈 처리</td>
+</tr>
+<tr>
+<td data-label="항목">정렬 활성</td>
+<td data-label="형식">숫자 및 상태</td>
+<td data-label="규칙">표시 순서 제어</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>FAQ 분류 관리 / FAQ 질문과 답변 관리. 연결된 FAQ가 있는 분류 삭제 정책은 확인 창 및 DB 동작과 대조한다.</p><p class="screen-links"><a href="specification.html#F-FAQ-01">F-FAQ-01</a> · <a href="specification.html#F-FAQ-02">F-FAQ-02</a></p>
+</section>
+<section class="doc-chapter" id="S-POLICY"><h2>약관 및 개인정보</h2>
+<p>로그인 완료 → 약관 및 개인정보</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-POLICY.png" width="1500" height="720" loading="lazy" alt="약관 및 개인정보 화면 배치도"></div><figcaption>S-POLICY · 약관 및 개인정보 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>이용약관과 개인정보처리방침 선택</li><li>제목 본문 활성 상태 편집</li><li>즉시 반영 또는 예약 적용</li><li>버전 히스토리와 공개 문서 링크</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">문서 종류</td>
+<td data-label="형식">이용약관 개인정보처리방침</td>
+<td data-label="규칙">선택</td>
+</tr>
+<tr>
+<td data-label="항목">본문</td>
+<td data-label="형식">필수 텍스트</td>
+<td data-label="규칙">빈 내용 거절</td>
+</tr>
+<tr>
+<td data-label="항목">적용 시각</td>
+<td data-label="형식">미래 시각</td>
+<td data-label="규칙">예약 시 필요</td>
+</tr>
+<tr>
+<td data-label="항목">활성 상태</td>
+<td data-label="형식">선택</td>
+<td data-label="규칙">지원 스키마에 따라 저장</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>정책 문서 즉시 및 예약 저장 / 버전 조회와 삭제. 운영 환경의 예약 지원 여부를 확인한다. 현재보다 이른 예약 시각은 거절한다. 법률 내용 검토는 별도이다.</p><p class="screen-links"><a href="specification.html#F-POLICY-01">F-POLICY-01</a> · <a href="specification.html#F-POLICY-02">F-POLICY-02</a></p>
+</section>
+<section class="doc-chapter" id="S-LOG"><h2>활동 로그</h2>
+<p>로그인 완료 → 활동 로그</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-LOG.png" width="1500" height="720" loading="lazy" alt="활동 로그 화면 배치도"></div><figcaption>S-LOG · 활동 로그 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>수업 시스템 학생관리 결제 유형</li><li>검색과 조회 조건</li><li>시간 유형 선생님 활동 상세 표</li><li>로딩 오류 및 빈 목록 상태</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">검색 유형</td>
+<td data-label="형식">조회 조건</td>
+<td data-label="규칙">화면 내 필터</td>
+</tr>
+<tr>
+<td data-label="항목">활동 표</td>
+<td data-label="형식">시간 유형 선생님 활동 상세</td>
+<td data-label="규칙">조회 전용</td>
+</tr>
+<tr>
+<td data-label="항목">조회 범위</td>
+<td data-label="형식">최근 최대 300건</td>
+<td data-label="규칙">전체 기간 원장 아님</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>활동 이력 조회와 필터. 이력 필드가 다른 스키마를 위한 대체 조회가 존재한다. 모든 관리자 작업의 감사 로그 수집을 보장하지 않는다.</p><p class="screen-links"><a href="specification.html#F-LOG-01">F-LOG-01</a></p>
+</section>
+<section class="doc-chapter" id="S-SET"><h2>설정</h2>
+<p>로그인 완료 → 설정</p><figure class="screen-frame"><div class="capture-image"><img src="wireframes/wireframe-SET.png" width="1500" height="720" loading="lazy" alt="설정 화면 배치도"></div><figcaption>S-SET · 설정 설계도</figcaption></figure><h3>화면 영역</h3><ol><li>현재 관리자와 세션 상태</li><li>만료 예정과 현재 접속 환경</li><li>세션 상세 진단 및 오류 메시지</li><li>진단 복사와 세션 재확인</li></ol><h3>입력 및 표시 항목</h3><div class="table-wrap"><table><thead>
+<tr><th scope="col">항목</th><th scope="col">형식</th><th scope="col">규칙</th></tr></thead><tbody>
+<tr>
+<td data-label="항목">관리자 세션 만료</td>
+<td data-label="형식">조회 전용</td>
+<td data-label="규칙">세션 재확인으로 갱신</td>
+</tr>
+<tr>
+<td data-label="항목">로컬 활동 시각</td>
+<td data-label="형식">조회 전용</td>
+<td data-label="규칙">권한 증명이 아님</td>
+</tr>
+<tr>
+<td data-label="항목">진단 정보</td>
+<td data-label="형식">복사</td>
+<td data-label="규칙">계정 ID 주소 상태 포함</td>
+</tr>
+</tbody></table></div><h3>주요 동작과 예외</h3><p>세션 진단과 정보 복사. 복사 실패를 안내한다. 토큰과 비밀번호는 진단 항목에 포함하지 않는다. 개인정보가 있는 진단 내용은 내부 취급한다.</p><p class="screen-links"><a href="specification.html#F-SET-01">F-SET-01</a></p>
+</section>
+<section class="doc-chapter" id="S-TEACH-DETAIL"><h2>선생님 상세와 결제</h2>
+<div class="table-wrap"><table><thead>
+<tr><th scope="col">영역</th><th scope="col">구성</th><th scope="col">동작 및 검증</th></tr></thead><tbody>
+<tr>
+<td data-label="영역">1 기본 정보</td>
+<td data-label="구성">센터 이름 성별 연락처 이메일 상태 메모 아이디</td>
+<td data-label="동작 및 검증">상세에서 수정 전환 또는 신규 등록한다. 탈퇴 계정은 수정을 차단한다.</td>
+</tr>
+<tr>
+<td data-label="영역">2 계정 작업</td>
+<td data-label="구성">정지 재개 대기 등급 전환 비밀번호</td>
+<td data-label="동작 및 검증">확인 창 후 상태 변경한다. 비밀번호 입력과 확인을 대조한다.</td>
+</tr>
+<tr>
+<td data-label="영역">3 무료기간</td>
+<td data-label="구성">종료일과 무료기간 정책</td>
+<td data-label="동작 및 검증">종료일 편집 및 일괄 설정은 날짜와 대상 계정 수를 확인한다.</td>
+</tr>
+<tr>
+<td data-label="영역">4 구독 요금제</td>
+<td data-label="구성">베이직 프로 기간 해지 예약</td>
+<td data-label="동작 및 검증">요금제와 구독 기간을 표시하고 RPC 처리 후 갱신한다.</td>
+</tr>
+<tr>
+<td data-label="영역">5 결제 요청과 이력</td>
+<td data-label="구성">요청 목록 승인 반려 결제일 메모</td>
+<td data-label="동작 및 검증">처리 전 대상과 상태를 확인한다. 관련 테이블 미준비를 별도 안내한다.</td>
+</tr>
+<tr>
+<td data-label="영역">6 하단 작업</td>
+<td data-label="구성">저장 취소 삭제 상세 닫기</td>
+<td data-label="동작 및 검증">취소는 저장하지 않는다. 삭제는 별도 확인 창으로 이동한다.</td>
+</tr>
+</tbody></table></div><h3>필수 검수</h3><p>정상 회원 신규 등록, 일반 정보 수정, 탈퇴 계정 차단, 비밀번호 불일치, 결제 요청 승인 반려, 기간 말 해지 예약과 취소, 좌석 초과와 하향 변경 거절을 확인한다. 실제 PG 결제 수행 여부는 별도 연동 범위다.</p>
+</section>
+<section class="doc-chapter" id="S-COMMON-DIALOG"><h2>확인창과 오류</h2>
+<div class="table-wrap"><table><thead>
+<tr><th scope="col">상태</th><th scope="col">표시 정보</th><th scope="col">버튼 동작</th></tr></thead><tbody>
+<tr>
+<td data-label="상태">삭제 확인</td>
+<td data-label="표시 정보">대상명 대상 수 삭제 영향</td>
+<td data-label="버튼 동작">취소는 무변경 확인은 지정 대상만 처리</td>
+</tr>
+<tr>
+<td data-label="상태">이관 확인</td>
+<td data-label="표시 정보">원본 대상 내담자 및 예약자 수</td>
+<td data-label="버튼 동작">취소 또는 즉시 DB 반영 실행</td>
+</tr>
+<tr>
+<td data-label="상태">저장 중</td>
+<td data-label="표시 정보">진행 문구와 중복 실행 방지</td>
+<td data-label="버튼 동작">현재 작업 재실행 제한 여부 검수</td>
+</tr>
+<tr>
+<td data-label="상태">부분 실패</td>
+<td data-label="표시 정보">실패 테이블 또는 실패 행 수 사유</td>
+<td data-label="버튼 동작">결과 확인 후 재처리 범위를 결정</td>
+</tr>
+<tr>
+<td data-label="상태">빈 결과</td>
+<td data-label="표시 정보">조회 조건에 맞는 결과 없음</td>
+<td data-label="버튼 동작">필터 초기화 또는 새로고침</td>
+</tr>
+<tr>
+<td data-label="상태">인증 오류</td>
+<td data-label="표시 정보">권한 또는 추가 인증 실패 안내</td>
+<td data-label="버튼 동작">정보 재입력 또는 로그인 복귀</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="transitions"><h2>화면 전환과 공개 반영</h2>
+<div class="table-wrap"><table><thead>
+<tr><th scope="col">출발</th><th scope="col">입력 또는 선택</th><th scope="col">도착 및 반영</th></tr></thead><tbody>
+<tr>
+<td data-label="출발">로그인</td>
+<td data-label="입력 또는 선택">관리자 인증 성공</td>
+<td data-label="도착 및 반영">추가 인증 → 대시보드</td>
+</tr>
+<tr>
+<td data-label="출발">공통 메뉴</td>
+<td data-label="입력 또는 선택">메뉴 선택</td>
+<td data-label="도착 및 반영">같은 admin.html 안에서 업무 모듈 전환</td>
+</tr>
+<tr>
+<td data-label="출발">선생님 목록</td>
+<td data-label="입력 또는 선택">회원 선택</td>
+<td data-label="도착 및 반영">상세창 → 편집 또는 결제 처리 → 목록 갱신</td>
+</tr>
+<tr>
+<td data-label="출발">내담자 이관</td>
+<td data-label="입력 또는 선택">두 계정 선택</td>
+<td data-label="도착 및 반영">미리보기 → 확인 → 테이블별 결과</td>
+</tr>
+<tr>
+<td data-label="출발">학습 등록</td>
+<td data-label="입력 또는 선택">랩별 정보 수정 후 저장</td>
+<td data-label="도착 및 반영">런처 설정 JSON → 사용자 학습 목록에서 검수</td>
+</tr>
+<tr>
+<td data-label="출발">콘텐츠 편집</td>
+<td data-label="입력 또는 선택">카드 모션 출력소 저장</td>
+<td data-label="도착 및 반영">메타데이터와 자산 → 사용자 노출 및 재생 검수</td>
+</tr>
+<tr>
+<td data-label="출발">알림 FAQ 약관</td>
+<td data-label="입력 또는 선택">본문 대상 상태 적용 시각 저장</td>
+<td data-label="도착 및 반영">공개 위치와 시간에 따른 사용자 페이지 검수</td>
+</tr>
+<tr>
+<td data-label="출발">설정</td>
+<td data-label="입력 또는 선택">세션 재확인</td>
+<td data-label="도착 및 반영">상태 갱신 → 이상 시 인증 재확인</td>
+</tr>
+</tbody></table></div><p>좁은 화면과 키보드 조작은 <a href="requirements.html#NFR-06">NFR-06</a> 및 <a href="requirements.html#NFR-07">NFR-07</a> 기준으로 검수한다.</p>
+</section>
+<footer>출처 · 하하랩 관리자 명세 v1.0, QA 설계 자료 및 2026.12.02 운영 화면. 대시보드의 이름과 기관명에는 모자이크를 적용했다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

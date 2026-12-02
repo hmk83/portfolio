@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 작업관리 화면설계서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 작업관리 화면설계서</h1><p class="meta project-scope">악보 제작·콘텐츠 운영 파이프라인 관리 시스템 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 작업관리 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html" aria-current="page">화면설계서</a></nav>
+<p class="intro">콘텐츠 제작 담당자가 곡 단위 제작 작업을 월별로 관리하고, 제작 완료일과 콘텐츠 오픈일을 캘린더에서 확인하는 화면이다.</p>
+<section class="doc-chapter" id="layout"><h2>화면 배치</h2>
+<ol>
+<li>작업 및 컨텐츠 관리 V4.0   서버 저장   불러오기</li>
+<li>전체 · 연간 · 월간 · 완료율</li>
+<li>프로젝트   요청자 또는 작업자   검색어   초기화</li>
+<li>이전 달 · 기준월 · 다음 달</li>
+<li>월간 캘린더   월 이동   일정 등록</li>
+</ol>
+</section>
+<section class="doc-chapter" id="interactions"><h2>화면 영역과 조작</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">화면 ID</th><th scope="col">영역</th><th scope="col">표시 요소와 동작</th><th scope="col">기능명세</th></tr></thead><tbody>
+<tr id="CW-UI-01">
+<td data-label="화면 ID">CW-UI-01</td>
+<td data-label="영역">상단 집계와 월별 보드</td>
+<td data-label="표시 요소와 동작">전체·연간·월간·완료율 카드, 이전·현재·다음 열. 열 헤더에 월, 표시 건수, 추가 및 복사 버튼을 둔다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-01">CW-FN-01</a></td>
+</tr>
+<tr id="CW-UI-02">
+<td data-label="화면 ID">CW-UI-02</td>
+<td data-label="영역">필터 행</td>
+<td data-label="표시 요소와 동작">프로젝트와 요청자/작업자 선택, 검색어 입력, 초기화 버튼. 보드 카드와 열별 표시 건수를 갱신한다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-02">CW-FN-02</a></td>
+</tr>
+<tr id="CW-UI-03">
+<td data-label="화면 ID">CW-UI-03</td>
+<td data-label="영역">작업 등록 및 수정 팝업</td>
+<td data-label="표시 요소와 동작">곡명·프로젝트를 필수로 표시한다. 작업 항목, 악보 종류·난이도, CMS, 링크, 메모, 저작권·자작곡, 요청자, 오픈 설정을 제공한다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-03">CW-FN-03</a></td>
+</tr>
+<tr id="CW-UI-04">
+<td data-label="화면 ID">CW-UI-04</td>
+<td data-label="영역">카드와 삭제 확인 팝업</td>
+<td data-label="표시 요소와 동작">카드는 프로젝트·작업·악보 태그와 완료·오픈 상태를 표시한다. 드래그로 이동하며 삭제 확인에 취소·삭제 버튼을 둔다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-04">CW-FN-04</a></td>
+</tr>
+<tr id="CW-UI-05">
+<td data-label="화면 ID">CW-UI-05</td>
+<td data-label="영역">완료 팝업과 월간 캘린더</td>
+<td data-label="표시 요소와 동작">완료 팝업에 등록일·프로젝트·악보명·링크·메모와 최종 저장을 둔다. 캘린더에서 완료 이벤트와 오픈 배지를 표시한다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-05">CW-FN-05</a></td>
+</tr>
+<tr id="CW-UI-06">
+<td data-label="화면 ID">CW-UI-06</td>
+<td data-label="영역">서버 저장과 불러오기 및 월별 복사</td>
+<td data-label="표시 요소와 동작">상단에 서버 저장과 불러오기를 배치한다. 각 월 열의 복사 아이콘에 결과 또는 빈 목록 안내를 표시한다.</td>
+<td data-label="기능명세"><a href="specification.html#CW-FN-06">CW-FN-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="workflow"><h2>주요 사용 흐름</h2>
+<p>월·프로젝트 확인 → 작업 등록 → 보드에서 제작 관리 → 완료 확정 → 캘린더 확인</p>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>필터는 보드와 월별 복사에 적용된다. 상단 집계와 캘린더는 전체 작업 기준을 사용한다. 완료 팝업의 링크는 최종 저장한 캘린더 이벤트에 포함되지 않는다.</p>
+</section>
+<footer>출처 · HUB 작업관리 화면설계서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

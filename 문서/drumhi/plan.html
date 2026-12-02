@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRUM Hi · 사용자 앱 서비스 기획 및 화면 명세</title><link rel="stylesheet" href="../documents.css"><link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#projects">← 프로젝트 목록</a></nav>
+<header><h1>DRUM Hi · 사용자 앱 서비스 기획 및 화면 명세</h1><p class="meta project-scope">주은에듀테크 프로젝트에서 PM으로 서비스 기획 전체를 담당했습니다. 화면 자료는 개발 요구사항을 전달하는 데 사용한 태블릿 목업입니다.</p></header>
+<p class="intro">태블릿에서 곡을 고르고 난이도별 악보를 확인한 뒤 드럼을 연주하고 결과를 읽는 과정을 설계했다. 인지 활동의 결과는 별도의 학습 흐름에서 확인한다.</p>
+<h2>01 · 곡 선택과 연주 준비</h2>
+<p>곡 선택 화면에서 악보를 찾고, 연주 준비에서 난이도별 악보 미리보기를 비교한다. 관리자에서 편집하는 표시명과 데이터 연계에 쓰는 식별자는 분리한다.</p>
+<figure class="capture-section"><img src="03-drum-library-selected.png" alt="악보 목록에서 곡을 선택한 상태" style="display:block;width:100%;height:auto" loading="lazy"><figcaption>악보 목록에서 곡을 선택한 상태 · <a href="03-drum-library-selected.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure><figure class="capture-section"><img src="27-stage-difficulty.png" alt="선택한 곡의 난이도와 악보 미리보기" style="display:block;width:100%;height:auto" loading="lazy"><figcaption>선택한 곡의 난이도와 악보 미리보기 · <a href="27-stage-difficulty.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure>
+<h2>02 · 곡 공개와 난이도 이용 권한</h2>
+<p>곡 공개 여부는 목록 노출에 적용하고, 무료 회원의 이용 가능 여부는 선택한 난이도에서 별도로 판정한다. 이용권이 필요한 단계에서는 플레이 진입 전에 안내한다.</p>
+<figure class="capture-section"><img src="28-pass-gate.png" alt="난이도 선택 후 이용권이 필요한 상태" style="display:block;width:100%;height:auto" loading="lazy"><figcaption>난이도 선택 후 이용권이 필요한 상태 · <a href="28-pass-gate.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure>
+<h2>03 · 완주와 중도 종료</h2>
+<p>완주 세션에는 점수와 기록을 남긴다. 중도 종료는 운영에서 구분하고, 사용자 결과 점수나 완료 횟수에는 반영하지 않는 정책으로 정리했다. Unity 목표 사양에는 입력 지연 보정, 동일 악기 매칭, 난이도별 판정 시간창을 정의했다.</p>
+<figure class="capture-section"><img src="20-drum-result.png" alt="완주 후 실제 데이터 연결을 가정한 결과 화면 목업" style="display:block;width:100%;height:auto" loading="lazy"><figcaption>완주 후 실제 데이터 연결을 가정한 결과 화면 목업 · <a href="20-drum-result.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure>
+<h2>04 · 인지 활동과 결과</h2>
+<p>인지 활동은 연령 선택부터 문제 풀이와 공통 결과까지 같은 흐름을 따른다. 연령 비교는 검증된 규준 데이터셋이 연결된 경우에 표시한다.</p>
+<figure class="capture-section"><img src="22-cognitive-complete.png" alt="인지 활동 완료와 공통 결과 화면" style="display:block;width:100%;height:auto" loading="lazy"><figcaption>인지 활동 완료와 공통 결과 화면 · <a href="22-cognitive-complete.png" target="_blank" rel="noopener">원본 확대</a></figcaption></figure>
+<h2>검수 범위</h2>
+<p>첨부 화면은 사용자 앱 개발 가이드의 React 태블릿 목업이다. 원본 가이드의 하네스는 화면·링크·검색·반응형 표시를 검증한다. MIDI 실기기 판정, 결제, 서버 저장은 구현 목표 사양이다.</p><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

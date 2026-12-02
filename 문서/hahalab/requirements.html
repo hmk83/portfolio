@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하하랩 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document hahalab-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>하하랩 요구사항 정의서</h1><span class="project-engagement">개인 운영 · 운영 중</span><p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p><p class="meta project-scope">현재 서비스에 접근하는 사용자는 선생님입니다. 학부모는 선생님이 공유한 리포트를 열람할 수 있습니다.</p></header><nav class="document-tabs" aria-label="하하랩 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">수업 준비부터 보호자 상담까지 이어지는 32개 요구사항과 10개 품질 기준을 기능명세와 연결했다.</p><nav class="screen-index" aria-label="문서 목차"><a href="#accounts">계정 · 내담자 · 일정</a><a href="#learning">학습 · 수행 기록</a><a href="#reports">리포트 · 공유 · 운영</a><a href="#quality">품질과 인수 기준</a></nav><section class="doc-chapter" id="service-scope"><h2>서비스 범위와 사용자 역할</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">사용자</th><th scope="col">주요 업무</th><th scope="col">권한과 데이터 범위</th></tr></thead><tbody>
+<tr><td data-label="사용자">방문자</td><td data-label="주요 업무">서비스 소개와 이용 안내 확인</td><td data-label="권한과 데이터 범위">공개 안내만 열람</td></tr>
+<tr><td data-label="사용자">선생님</td><td data-label="주요 업무">내담자·예약·일정 관리, 학습 진행, 기록·리포트 확인</td><td data-label="권한과 데이터 범위">본인 소유 내담자 기준. 대기 계정의 학습 실행은 제한</td></tr>
+<tr><td data-label="사용자">보호자</td><td data-label="주요 업무">공유된 회기 결과 열람</td><td data-label="권한과 데이터 범위">유효한 링크로 보호자용 요약 열람</td></tr>
+<tr><td data-label="사용자">관리자</td><td data-label="주요 업무">계정 상태와 콘텐츠·자료·공지 관리</td><td data-label="권한과 데이터 범위">관리 권한 확인 후 운영 변경</td></tr>
+</tbody></table></div>
+<p>선생님의 기본 흐름은 로그인 → 내담자 선택 → 일정 확인 → 활동 탐색·실행 → 수행 결과 저장 확인 → 리포트 검토 → PDF 저장 또는 보호자 공유다. 일정이나 내담자를 지정하지 않은 학습은 별도 경로로 처리한다. 예약자는 동일한 대상 기록을 유지한 채 정규 내담자로 전환한다.</p>
+<p>리포트는 수업에서 관찰된 수행을 설명하는 자료다. 자동 진단, 치료 효과 판정, 유료 구독·결제, 센터 간 공동 관리는 이번 명세 범위에서 제외한다.</p>
+</section>
+<section class="doc-chapter" id="accounts"><h2>계정 · 내담자 · 일정</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">수용 기준</th><th scope="col">우선순위</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="req01"><td data-label="요구사항"><strong>REQ01 · 인증과 세션</strong></td><td data-label="수용 기준">인증 사용자를 식별하고 계정 상태를 판정한다. 비인증 요청에는 개인 데이터를 반환하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn01">FN01</a></td></tr>
+<tr id="req02"><td data-label="요구사항"><strong>REQ02 · 계정 전환</strong></td><td data-label="수용 기준">로그아웃과 계정 전환 시 이전 내담자 화면 캐시를 제거한다. 다음 계정에 이전 정보가 나타나지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn02">FN02</a></td></tr>
+<tr id="req03"><td data-label="요구사항"><strong>REQ03 · 내담자·예약자 목록</strong></td><td data-label="수용 기준">본인 소유 내담자와 예약자를 조회 검색한다. 목록 필터가 상세 데이터 소유권을 우회하지 않는다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn03">FN03</a></td></tr>
+<tr id="req04"><td data-label="요구사항"><strong>REQ04 · 등록과 수정</strong></td><td data-label="수용 기준">등록 수정 시 필수 입력과 동의 확인을 거친다. 저장 실패 시 성공 안내나 임의 목록 추가를 하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn04">FN04</a></td></tr>
+<tr id="req05"><td data-label="요구사항"><strong>REQ05 · 예약자 전환</strong></td><td data-label="수용 기준">예약자를 정규 내담자로 전환한다. 기존 대상 식별자를 유지하고 유형과 상태를 갱신한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn05">FN05</a></td></tr>
+<tr id="req06"><td data-label="요구사항"><strong>REQ06 · 일시정지·종결·재개</strong></td><td data-label="수용 기준">일시정지 종결 재개를 구분한다. 연동 일정 변경의 범위와 결과를 사용자에게 알린다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn05">FN05</a></td></tr>
+<tr id="req07"><td data-label="요구사항"><strong>REQ07 · 개별 일정</strong></td><td data-label="수용 기준">날짜별 일정 조회와 등록 수정을 제공한다. 충돌 시 사용자가 대상과 변경 범위를 확인한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn06">FN06</a></td></tr>
+<tr id="req08"><td data-label="요구사항"><strong>REQ08 · 반복 일정</strong></td><td data-label="수용 기준">반복 일정 변경과 삭제 시 이번 이후 전체 범위를 구분하고 선택 범위 밖 일정을 보존한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn07">FN07</a></td></tr>
+<tr id="req09"><td data-label="요구사항"><strong>REQ09 · 대기 계정 제한</strong></td><td data-label="수용 기준">대기 계정은 학습 실행을 제한한다. 화면 버튼과 직접 URL 요청에서 동일 정책을 적용한다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn01">FN01</a>, <a href="specification.html#fn09">FN09</a></td></tr>
+<tr id="req10"><td data-label="요구사항"><strong>REQ10 · 프로필과 탈퇴</strong></td><td data-label="수용 기준">프로필과 탈퇴 경로를 제공한다. 탈퇴 후 재접근 차단과 데이터 처리 범위는 별도 검증한다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn18">FN18</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="learning"><h2>학습 · 수행 기록</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">수용 기준</th><th scope="col">우선순위</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="req11"><td data-label="요구사항"><strong>REQ11 · 콘텐츠 탐색</strong></td><td data-label="수용 기준">랩 분류 검색 태그 최근 이용 및 즐겨찾기로 활동을 찾는다. 결과 없음과 로딩 실패를 구분한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn08">FN08</a></td></tr>
+<tr id="req12"><td data-label="요구사항"><strong>REQ12 · 실행 권한</strong></td><td data-label="수용 기준">계정과 콘텐츠 상태를 확인한 뒤 활동을 연다. 비공개 원본 경로 직접 접근은 차단한다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn09">FN09</a></td></tr>
+<tr id="req13"><td data-label="요구사항"><strong>REQ13 · 학습 대상 지정</strong></td><td data-label="수용 기준">실행 전 내담자 연결 여부를 명확히 표시한다. 비지정 활동을 임의의 내담자 기록에 합치지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn09">FN09</a></td></tr>
+<tr id="req14"><td data-label="요구사항"><strong>REQ14 · 활동별 규칙</strong></td><td data-label="수용 기준">콘텐츠별 입력 정답 피드백 재시도 완료 규칙을 유지한다. 공통 플랫폼 점수로 의미를 임의 통합하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn10">FN10</a></td></tr>
+<tr id="req15"><td data-label="요구사항"><strong>REQ15 · 완료·중단·중복 처리</strong></td><td data-label="수용 기준">실제 완료와 중단을 구분한다. 같은 완료 알림의 재처리로 동일 회기를 중복 저장하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn10">FN10</a>, <a href="specification.html#fn11">FN11</a></td></tr>
+<tr id="req16"><td data-label="요구사항"><strong>REQ16 · 저장 상태</strong></td><td data-label="수용 기준">저장 중 성공 실패 재시도 상태를 구분한다. 저장 확인 전 서버 저장 완료로 표시하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn11">FN11</a></td></tr>
+<tr id="req17"><td data-label="요구사항"><strong>REQ17 · 기록 귀속</strong></td><td data-label="수용 기준">기록의 소유자 내담자 과제 버전 조건과 출처를 추적한다. 다른 소유자의 저장 대기 기록을 재전송하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn11">FN11</a></td></tr>
+<tr id="req18"><td data-label="요구사항"><strong>REQ18 · 0과 미기록</strong></td><td data-label="수용 기준">측정값 0과 미기록을 구분한다. 전체 소요시간을 문항 수로 나눈 값을 실제 반응시간으로 부르지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn12">FN12</a></td></tr>
+<tr id="req19"><td data-label="요구사항"><strong>REQ19 · 원자료 보존</strong></td><td data-label="수용 기준">저장된 원자료와 표시용 정규화 입력을 분리한다. 조회나 PDF 생성으로 원자료가 변경되지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn12">FN12</a>, <a href="specification.html#fn15">FN15</a></td></tr>
+<tr id="req20"><td data-label="요구사항"><strong>REQ20 · 콘텐츠 검수 증거</strong></td><td data-label="수용 기준">콘텐츠별 검증 상태를 구분한다. 파일 존재와 합성 테스트를 실제 사용자 완료 증거로 대체하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn10">FN10</a>, <a href="specification.html#fn20">FN20</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="reports"><h2>리포트 · 공유 · 운영</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">수용 기준</th><th scope="col">우선순위</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="req21"><td data-label="요구사항"><strong>REQ21 · 리포트 모드 분리</strong></td><td data-label="수용 기준">보호자 전문가 모드를 분리한다. 보호자 화면에는 전문가 원자료와 내부 메모를 노출하지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn13">FN13</a></td></tr>
+<tr id="req22"><td data-label="요구사항"><strong>REQ22 · 관찰과 해석 구분</strong></td><td data-label="수용 기준">관찰 사실 해석 후보 대응 계획 한계를 구분한다. 자동 진단이나 임상 100점 합산을 만들지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn13">FN13</a></td></tr>
+<tr id="req23"><td data-label="요구사항"><strong>REQ23 · 비교 조건</strong></td><td data-label="수용 기준">과제 버전 난이도 기기 입력 방식 회기 맥락을 비교한다. 조건 불일치 시 변화 해석을 보류한다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn14">FN14</a></td></tr>
+<tr id="req24"><td data-label="요구사항"><strong>REQ24 · 회기 수별 해석</strong></td><td data-label="수용 기준">동일 조건 1회는 기준선 2회는 두 시점 비교 3회 이상은 추세 후보로 구분한다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn14">FN14</a></td></tr>
+<tr id="req25"><td data-label="요구사항"><strong>REQ25 · 반응시간 통계</strong></td><td data-label="수용 기준">유효 시행의 반응시간 중앙값 IQR과 표본 수를 우선한다. 미측정은 값으로 채우지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn12">FN12</a>, <a href="specification.html#fn14">FN14</a></td></tr>
+<tr id="req26"><td data-label="요구사항"><strong>REQ26 · PDF 출력</strong></td><td data-label="수용 기준">PDF에 선택 모드의 본문 표 그래프를 보존한다. 한글 잘림과 반대 모드 정보 혼입이 없다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn15">FN15</a></td></tr>
+<tr id="req27"><td data-label="요구사항"><strong>REQ27 · 보호자 링크</strong></td><td data-label="수용 기준">공유 링크 생성 시 서버가 소유 회기를 조회하고 최소 사본만 제공한다. 링크는 만료 철회 후 열리지 않는다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn16">FN16</a></td></tr>
+<tr id="req28"><td data-label="요구사항"><strong>REQ28 · 출력 자료</strong></td><td data-label="수용 기준">출력 자료를 분류 조회 다운로드한다. 원본은 검증된 접근 경로를 이용한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn17">FN17</a></td></tr>
+<tr id="req29"><td data-label="요구사항"><strong>REQ29 · 공지와 읽음 상태</strong></td><td data-label="수용 기준">공개 및 선생님 대상 알림과 읽음 상태를 제공한다. 미조회와 알림 없음을 구분한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn18">FN18</a></td></tr>
+<tr id="req30"><td data-label="요구사항"><strong>REQ30 · 관리자 권한</strong></td><td data-label="수용 기준">관리자가 계정 콘텐츠 자료 공지를 관리한다. 권한 없는 계정의 관리 요청은 차단한다.</td><td data-label="우선순위">P0</td><td data-label="관련 기능"><a href="specification.html#fn19">FN19</a></td></tr>
+<tr id="req31"><td data-label="요구사항"><strong>REQ31 · 카탈로그 동기화</strong></td><td data-label="수용 기준">학습 HTML 변경 시 관리자 카탈로그를 갱신하고 사용자 노출 상태와 경로를 대조한다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn20">FN20</a></td></tr>
+<tr id="req32"><td data-label="요구사항"><strong>REQ32 · 무료 이용과 접근 정책</strong></td><td data-label="수용 기준">현재 무료 이용 안내와 실제 접근 판정을 일치시킨다. 구독 잔여 필드로 정상 계정을 차단하지 않는다.</td><td data-label="우선순위">P1</td><td data-label="관련 기능"><a href="specification.html#fn01">FN01</a>, <a href="specification.html#fn19">FN19</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="quality"><h2>품질과 인수 기준</h2>
+<p>P0는 권한·기록 무결성 등 필수, P1은 핵심 운영, P2는 개선 항목이다. 성능 수치는 신규 검수 목표다.</p><div class="table-wrap"><table><thead><tr><th scope="col">품질 항목</th><th scope="col">수용 기준</th><th scope="col">우선순위</th></tr></thead><tbody>
+<tr id="nfr01"><td data-label="품질 항목"><strong>NFR01 · 권한 격리</strong></td><td data-label="수용 기준">사용자 A의 내담자 일정 회기 공유키를 B로 요청했을 때 개인 데이터 반환 0건. 화면 서버 DB 경로별 확인.</td><td data-label="우선순위">P0</td></tr>
+<tr id="nfr02"><td data-label="품질 항목"><strong>NFR02 · 기록 일관성</strong></td><td data-label="수용 기준">완료 알림 3회 반복 및 저장 재시도 후 논리 회기 1건. 실패는 사용자에게 표시하고 성공과 구분.</td><td data-label="우선순위">P0</td></tr>
+<tr id="nfr03"><td data-label="품질 항목"><strong>NFR03 · 개인정보 최소화</strong></td><td data-label="수용 기준">공유 응답에서 사람 식별자 원자료 문항 배열 내부 메모 비허용 필드 0건. 허용 자유문자열은 별도 검토.</td><td data-label="우선순위">P0</td></tr>
+<tr id="nfr04"><td data-label="품질 항목"><strong>NFR04 · 반응과 복구</strong></td><td data-label="수용 기준">클릭 후 1초 이내 진행 표시를 제안. 네트워크 오류에는 재시도 경로와 보존 여부를 안내.</td><td data-label="우선순위">P1</td></tr>
+<tr id="nfr05"><td data-label="품질 항목"><strong>NFR05 · 성능 측정</strong></td><td data-label="수용 기준">대상 기기 브라우저 네트워크를 먼저 고정. 로그인 후 목록 사용 가능 시간 p95 3초 이내를 제안하며 실제 측정 필요.</td><td data-label="우선순위">P2</td></tr>
+<tr id="nfr06"><td data-label="품질 항목"><strong>NFR06 · 반응형 사용성</strong></td><td data-label="수용 기준">390px 모바일과 1440px 데스크톱에서 주요 버튼과 오류 안내가 화면 밖에 가려지지 않음. 학습은 기기별 별도 검수.</td><td data-label="우선순위">P1</td></tr>
+<tr id="nfr07"><td data-label="품질 항목"><strong>NFR07 · 접근성</strong></td><td data-label="수용 기준">주요 업무의 키보드 접근 포커스 표시 버튼 이름 확인. 색상만으로 정답 오류 상태를 전달하지 않음.</td><td data-label="우선순위">P1</td></tr>
+<tr id="nfr08"><td data-label="품질 항목"><strong>NFR08 · 리포트 출력</strong></td><td data-label="수용 기준">선택 모드 원문 마지막 문단 그래프와 표 누락 0건. 글자 겹침 페이지 경계 밖 문자 0건.</td><td data-label="우선순위">P1</td></tr>
+<tr id="nfr09"><td data-label="품질 항목"><strong>NFR09 · 변경 추적</strong></td><td data-label="수용 기준">요구 기능 검수 ID와 콘텐츠 버전을 연결. 변경 이력과 검증 범위를 함께 기록.</td><td data-label="우선순위">P1</td></tr>
+<tr id="nfr10"><td data-label="품질 항목"><strong>NFR10 · 운영 복구</strong></td><td data-label="수용 기준">보관 기간 백업 주기 복구 시간과 복구 시점 목표를 운영 정책으로 확정. 확정 전 보장값 표기 금지.</td><td data-label="우선순위">P0</td></tr>
+</tbody></table></div><p>실행 화면의 완료, 서버 저장, 리포트 출력 결과를 각각 확인한다. 무료 이용 표시와 계정 제한, 내담자 보관·삭제, 개별 콘텐츠 검수는 운영 적용 상태를 별도로 확인한다.</p>
+</section>
+<footer>근거 · 하하랩 요구사항 정의서 및 기능명세서 v1.0 · 2026.12.02<br>로컬 소스와 운영 정책을 검토한 범위입니다. 운영 계정과 서버에서의 기능별 통과 여부는 별도 검증 대상입니다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

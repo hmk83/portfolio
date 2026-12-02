@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 보고 기능명세서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 보고 기능명세서</h1><p class="meta project-scope">콘텐츠개발팀 업무 리포트 자동화 시스템 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 보고 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html" aria-current="page">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">콘텐츠개발팀 실무자가 수행 업무와 다음 예정 업무를 날짜별로 정리하고, 보고용 텍스트를 작성하는 화면이다.</p>
+<section class="doc-chapter" id="functions"><h2>기능별 처리 명세</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">기능 ID</th><th scope="col">기능</th><th scope="col">입력·처리·결과</th><th scope="col">요구사항</th><th scope="col">화면설계</th></tr></thead><tbody>
+<tr id="RP-FN-01">
+<td data-label="기능 ID">RP-FN-01</td>
+<td data-label="기능">일간 조회</td>
+<td data-label="입력·처리·결과">이전·다음 버튼과 날짜 선택기가 기준일을 바꾼다. URL의 date 매개변수로 시작 날짜를 적용한다. 업무는 카테고리별로 묶는다.</td>
+<td data-label="요구사항"><a href="requirements.html#RP-REQ-01">RP-REQ-01</a></td>
+<td data-label="화면설계"><a href="screens.html#RP-UI-01">RP-UI-01</a></td>
+</tr>
+<tr id="RP-FN-02">
+<td data-label="기능 ID">RP-FN-02</td>
+<td data-label="기능">업무 등록</td>
+<td data-label="입력·처리·결과">일반 업무는 선택일을 적용한다. 예정 업무는 일간·주간·월간 기간을 받는다. 선택한 카테고리 또는 &lt;카테고리&gt; 형식의 본문을 파싱한다. 본문이 비었거나 분류를 확인할 수 없으면 등록을 중단한다.</td>
+<td data-label="요구사항"><a href="requirements.html#RP-REQ-02">RP-REQ-02</a></td>
+<td data-label="화면설계"><a href="screens.html#RP-UI-02">RP-UI-02</a></td>
+</tr>
+<tr id="RP-FN-03">
+<td data-label="기능 ID">RP-FN-03</td>
+<td data-label="기능">업무 수정과 삭제</td>
+<td data-label="입력·처리·결과">목록 항목의 수정 화면에서 기존 값을 불러오고 대상 ID에 변경을 반영한다. 삭제 확인을 거친 후 해당 업무를 제거한다.</td>
+<td data-label="요구사항"><a href="requirements.html#RP-REQ-03">RP-REQ-03</a></td>
+<td data-label="화면설계"><a href="screens.html#RP-UI-03">RP-UI-03</a></td>
+</tr>
+<tr id="RP-FN-04">
+<td data-label="기능 ID">RP-FN-04</td>
+<td data-label="기능">카테고리 요약과 계획</td>
+<td data-label="입력·처리·결과">조회 대상 업무를 카테고리별로 그룹화해 요약을 렌더링한다. 계획 목록은 현재 화면에 해당하는 예정 업무를 별도로 추출한다.</td>
+<td data-label="요구사항"><a href="requirements.html#RP-REQ-04">RP-REQ-04</a></td>
+<td data-label="화면설계"><a href="screens.html#RP-UI-04">RP-UI-04</a></td>
+</tr>
+<tr id="RP-FN-05">
+<td data-label="기능 ID">RP-FN-05</td>
+<td data-label="기능">일간 복사와 주간 복사</td>
+<td data-label="입력·처리·결과">일간 업무를 양식 문자열로 생성한다. 주간 복사 팝업은 주 단위 기간 이동과 미리보기를 지원한다. 복사는 클립보드 API와 대체 복사 경로를 사용한다.</td>
+<td data-label="요구사항"><a href="requirements.html#RP-REQ-05">RP-REQ-05</a></td>
+<td data-label="화면설계"><a href="screens.html#RP-UI-05">RP-UI-05</a></td>
+</tr>
+<tr id="RP-FN-06">
+<td data-label="기능 ID">RP-FN-06</td>
+<td data-label="기능">월간 보고 링크</td>
+<td data-label="입력·처리·결과">연도별 링크 정보를 정규화해 서버와 로컬 저장소를 사용한다. 링크 입력은 URL 검사 함수를 거친다.</td>
+<td data-label="요구사항"><a href="requirements.html#RP-REQ-06">RP-REQ-06</a></td>
+<td data-label="화면설계"><a href="screens.html#RP-UI-06">RP-UI-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="storage"><h2>저장과 불러오기</h2>
+<p>업무 기록과 연도별 월간 보고 링크를 저장한다. 초기 업무 조회에 실패하면 네트워크 확인 안내를 표시한다. 링크에는 유효한 URL을 입력해야 한다.</p>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>상단 탐색은 일간 화면을 제공한다. 주간 보고용 텍스트는 복사 팝업에서 확인하고, 월간 보고서는 해당 월의 저장된 링크로 연다.</p><p>기존 갤러리에는 월간 리포트와 통계 작업 화면도 포함되어 있다. 이 문서의 기능 범위는 일간 보고 화면을 기준으로 한다.</p>
+</section>
+<footer>출처 · HUB 보고 기능명세서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

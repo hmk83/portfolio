@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB 악보제작 화면설계서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document jueunssam-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+<main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav>
+<header><h1>HUB 악보제작 화면설계서</h1><p class="meta project-scope">ABC Notation 기반 악보 데이터·게임 콘텐츠 생성 툴 · 주은에듀테크</p>
+<p class="meta project-role">PM · 서비스 기획·UI/UX 디자인·AI 활용 개발·배포·운영</p></header>
+<nav class="document-tabs" aria-label="HUB 악보제작 설계 문서"><a href="requirements.html">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html" aria-current="page">화면설계서</a></nav>
+<p class="intro">드럼 콘텐츠 제작자가 ABC 기보로 악보를 편집하고, 재생으로 확인한 뒤 악보와 연주 영상을 산출하는 화면이다.</p>
+<section class="doc-chapter" id="layout"><h2>화면 배치</h2>
+<ol>
+<li>Drum Beat Composer   업데이트   SVG   가상악기   불러오기   저장</li>
+<li>Title  Media  Volume Mix · PREVIEW   배율   PLAY 또는 STOP</li>
+<li>Instruments  Combinations  Tools  BPM · ABC EDITOR   Copy   Reset</li>
+</ol>
+</section>
+<section class="doc-chapter" id="interactions"><h2>화면 영역과 조작</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">화면 ID</th><th scope="col">영역</th><th scope="col">표시 요소와 동작</th><th scope="col">기능명세</th></tr></thead><tbody>
+<tr id="SC-UI-01">
+<td data-label="화면 ID">SC-UI-01</td>
+<td data-label="영역">좌측 팔레트와 ABC EDITOR</td>
+<td data-label="표시 요소와 동작">Instruments, Combinations, Tools 버튼과 본문 입력 칸을 제공한다. 편집기 상단에 Copy와 Reset을 둔다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-01">SC-FN-01</a></td>
+</tr>
+<tr id="SC-UI-02">
+<td data-label="화면 ID">SC-UI-02</td>
+<td data-label="영역">PREVIEW 영역</td>
+<td data-label="표시 요소와 동작">우측 상단에 악보, 배율과 확대·축소, PLAY/STOP. 아래 ABC 편집기와의 경계는 드래그로 조절한다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-02">SC-FN-02</a></td>
+</tr>
+<tr id="SC-UI-03">
+<td data-label="화면 ID">SC-UI-03</td>
+<td data-label="영역">좌측 설정과 재생 버튼</td>
+<td data-label="표시 요소와 동작">Title, Media, Volume Mix, BPM을 배치한다. 파일 선택 후 Delay 슬라이더를 표시한다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-03">SC-FN-03</a></td>
+</tr>
+<tr id="SC-UI-04">
+<td data-label="화면 ID">SC-UI-04</td>
+<td data-label="영역">저장 및 불러오기 팝업</td>
+<td data-label="표시 요소와 동작">저장 팝업에 제목과 저장, 기존 항목에서는 새로 저장을 표시한다. 불러오기 표에 Title, Date, Action을 둔다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-04">SC-FN-04</a></td>
+</tr>
+<tr id="SC-UI-05">
+<td data-label="화면 ID">SC-UI-05</td>
+<td data-label="영역">SVG와 Copy 버튼</td>
+<td data-label="표시 요소와 동작">상단 SVG 버튼과 ABC EDITOR의 Copy를 사용한다. 완료 또는 실패 메시지를 표시한다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-05">SC-FN-05</a></td>
+</tr>
+<tr id="SC-UI-06">
+<td data-label="화면 ID">SC-UI-06</td>
+<td data-label="영역">가상악기 팝업과 업데이트 내역</td>
+<td data-label="표시 요소와 동작">가상악기는 패드, 카운트다운, 재생·녹화·닫기를 제공한다. 업데이트 내역에는 버전, 날짜, 변경 설명을 표시한다.</td>
+<td data-label="기능명세"><a href="specification.html#SC-FN-06">SC-FN-06</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="workflow"><h2>주요 사용 흐름</h2>
+<p>제목·템포 설정 → ABC 입력 → 악보 미리보기와 재생 → 저장·SVG 출력 또는 가상악기 녹화</p>
+</section>
+<section class="doc-chapter" id="scope"><h2>문서 적용 범위</h2>
+<p>선택한 미디어는 브라우저 세션에 연결되므로 다른 세션에서는 원본 파일을 다시 선택한다. 녹화는 화면 공유 권한과 VP9 WebM 지원이 필요하다.</p><p>이 문서는 HUB의 드럼 악보 제작 흐름을 다룬다. 카드 갤러리의 리듬게임 화면은 제작 도구와 연계된 콘텐츠 사례다.</p>
+</section>
+<footer>출처 · HUB 악보제작 화면설계서 v1.0 · 2026.12.02</footer>
+<nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav>
+</main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>

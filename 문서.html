@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Asset Manager</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+            background-color: #f1f5f9;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .card-hover {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #3b82f6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+
+        /* Modal */
+        .modal {
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Secret Click Area */
+        .secret-trigger {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        /* Admin Only Elements */
+        .admin-only {
+            display: none !important;
+        }
+        body.is-admin .admin-only {
+            display: flex !important;
+        }
+        body.is-admin .admin-block {
+            display: block !important;
+        }
+    </style>
+  <link rel="stylesheet" href="portfolio-design.css">
+</head>
+<body class="portfolio-standalone antialiased selection:bg-blue-100 selection:text-blue-900">
+<header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="index.html#resume" data-page="resume">이력서</a>
+        <a href="index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-white border-b border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 secret-trigger" onclick="handleSecretTrigger()" title="Click 7 times for Admin Mode">
+            <div id="logoBox" class="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center text-white font-bold shadow-lg shadow-slate-200 transition-transform">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="text-lg font-bold tracking-tight text-slate-800">
+                BUSINESS <span class="text-slate-400 font-light">ASSETS</span>
+            </div>
+            <!-- Admin Indicator -->
+            <span id="adminBadge" class="hidden ml-2 px-2 py-0.5 rounded bg-red-100 text-red-600 text-xs font-bold border border-red-200">ADMIN MODE</span>
+        </div>
+        
+        <!-- Admin Add Button -->
+        <button onclick="openRegModal()" class="admin-only hidden bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-md transition-colors items-center gap-2">
+            <i class="fas fa-plus"></i> 신규 등록
+        </button>
+    </nav>
+
+    <!-- Header / Stats -->
+    <section class="pt-28 pb-8 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="mb-8">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">Business Deliverables</h1>
+            <p class="text-slate-500 text-sm">사업계획서, 제안서, 시장조사, 특허문서 및 기타 문서 관리</p>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Total Docs</div>
+                <div class="text-2xl font-extrabold text-slate-800" id="totalCount">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Projects</div>
+                <div class="text-lg font-bold text-blue-600" id="projectCount">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm col-span-2 flex items-center justify-between">
+                <div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Category Ratio</div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded">사업계획</span>
+                        <span class="px-2 py-1 bg-indigo-50 text-indigo-700 text-indigo-700 text-xs font-bold rounded">제안서</span>
+                        <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded">특허</span>
+                    </div>
+                </div>
+                <i class="fas fa-chart-pie text-4xl text-slate-100"></i>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2 pb-4 border-b border-slate-200">
+            <button onclick="filterDocs('all')" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-slate-800 text-white shadow-md">
+                전체
+            </button>
+            <button onclick="filterDocs('PLAN')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-all">
+                사업계획서
+            </button>
+            <button onclick="filterDocs('PROPOSAL')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-all">
+                제안서
+            </button>
+            <button onclick="filterDocs('RESEARCH')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-all">
+                시장조사
+            </button>
+            <button onclick="filterDocs('PATENT')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-all">
+                특허문서
+            </button>
+             <button onclick="filterDocs('ETC')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 transition-all">
+                기타
+            </button>
+        </div>
+    </section>
+
+    <!-- Document Grid -->
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-20">
+        <div id="docList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be injected here -->
+        </div>
+    </section>
+
+    <!-- Registration/Edit Modal -->
+    <div id="regModal" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl transform transition-all scale-100">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl">
+                <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-pen-to-square text-blue-600"></i> <span id="modalTitle">문서 관리</span>
+                </h2>
+                <button onclick="closeRegModal()" class="text-slate-400 hover:text-red-500 transition-colors">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <form id="docForm" class="space-y-4">
+                    <input type="hidden" name="docId" id="docIdInput">
+                    
+                    <!-- Project & Type -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">관련 프로젝트/회사</label>
+                            <select name="project" id="projectInput" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 bg-white">
+                                <option value="주은에듀테크">주은에듀테크</option>
+                                <option value="메타쿱">메타쿱</option>
+                                <option value="코인베스트">코인베스트</option>
+                                <option value="제이코프">제이코프</option>
+                                <option value="Personal">Personal</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">문서 유형</label>
+                            <select name="type" id="typeInput" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 bg-white">
+                                <option value="PLAN">사업계획서</option>
+                                <option value="PROPOSAL">제안서</option>
+                                <option value="RESEARCH">시장조사</option>
+                                <option value="PATENT">특허문서</option>
+                                <option value="ETC">기타</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">문서 제목</label>
+                        <input type="text" name="title" id="titleInput" required placeholder="예: 2025년도 사업계획(안)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">내용 요약</label>
+                        <textarea name="desc" id="descInput" rows="4" placeholder="문서의 핵심 내용 요약" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-slate-200 mt-2 flex justify-center items-center gap-2">
+                        <i class="fas fa-save"></i>
+                        <span>저장하기</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-10 z-[70]">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span class="font-medium text-sm" id="toastMsg">처리가 완료되었습니다.</span>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const typeConfig = {
+            'PLAN': { icon: 'fa-chess-board', color: 'text-blue-600', bg: 'bg-blue-50', label: '사업계획서' },
+            'PROPOSAL': { icon: 'fa-handshake', color: 'text-indigo-600', bg: 'bg-indigo-50', label: '제안서' },
+            'RESEARCH': { icon: 'fa-magnifying-glass-chart', color: 'text-emerald-600', bg: 'bg-emerald-50', label: '시장조사' },
+            'PATENT': { icon: 'fa-certificate', color: 'text-orange-600', bg: 'bg-orange-50', label: '특허문서' },
+            'ETC': { icon: 'fa-file-lines', color: 'text-slate-500', bg: 'bg-slate-100', label: '기타 문서' }
+        };
+
+        // --- Data (Mock) ---
+        let documents = [
+            {
+                id: 1,
+                project: '주은에듀테크',
+                type: 'PLAN',
+                title: '2025 교육 플랫폼 확장 사업계획서',
+                version: 'v2.0',
+                date: '2025-01-10',
+                status: 'Draft',
+                desc: '기존 오프라인 교육의 디지털 전환 및 신규 온라인 구독 모델 도입에 따른 수익성 분석'
+            },
+            {
+                id: 2,
+                project: '메타쿱',
+                type: 'PATENT',
+                title: '블록체인 기반 실시간 정산 시스템 특허',
+                version: '출원완료',
+                date: '2024-11-20',
+                status: 'Final',
+                desc: 'PG 결제 데이터와 블록체인 원장 간의 무결성 검증 및 자동 정산 알고리즘 특허 명세서'
+            },
+            {
+                id: 3,
+                project: '코인베스트',
+                type: 'PROPOSAL',
+                title: '대기업(S사) B2B 차량관제 제안서',
+                version: 'v1.5',
+                date: '2024-05-12',
+                status: 'Final',
+                desc: '엔터프라이즈 고객 맞춤형 API 연동 및 전용 대시보드 구축 제안'
+            },
+            {
+                id: 4,
+                project: '주은에듀테크',
+                type: 'RESEARCH',
+                title: '에듀테크 시장 동향 및 경쟁사 분석',
+                version: 'v1.0',
+                date: '2025-03-05',
+                status: 'Final',
+                desc: '국내외 주요 에듀테크 플랫폼 기능 비교 및 2030 타겟 사용자 니즈 조사'
+            },
+            {
+                id: 5,
+                project: '제이코프',
+                type: 'PLAN',
+                title: '초기 창업 자금 조달을 위한 IR 자료',
+                version: 'v3.2',
+                date: '2020-02-15',
+                status: 'Final',
+                desc: '시드 투자 유치를 위한 비즈니스 모델 캔버스 및 3개년 재무 추정'
+            }
+        ];
+
+        let isAdmin = false;
+        let currentFilter = 'all';
+
+        // --- Secret Admin Trigger ---
+        let secretCount = 0;
+        let secretTimer;
+
+        function handleSecretTrigger() {
+            secretCount++;
+            
+            // Effect
+            const logo = document.getElementById('logoBox');
+            logo.style.transform = 'scale(0.9)';
+            setTimeout(() => logo.style.transform = '', 100);
+
+            if (secretCount >= 7) {
+                toggleAdminMode();
+                secretCount = 0;
+                clearTimeout(secretTimer);
+            } else {
+                clearTimeout(secretTimer);
+                secretTimer = setTimeout(() => {
+                    secretCount = 0;
+                }, 1000);
+            }
+        }
+
+        function toggleAdminMode() {
+            isAdmin = !isAdmin;
+            const body = document.body;
+            const badge = document.getElementById('adminBadge');
+            
+            if (isAdmin) {
+                body.classList.add('is-admin');
+                badge.classList.remove('hidden');
+                showToast("관리자 모드가 활성화되었습니다.");
+            } else {
+                body.classList.remove('is-admin');
+                badge.classList.add('hidden');
+                showToast("뷰어 모드로 전환되었습니다.");
+            }
+            renderDocs(currentFilter); // Re-render to show/hide buttons
+        }
+
+        // --- Render Logic ---
+        function renderDocs(filter = 'all') {
+            currentFilter = filter;
+            const container = document.getElementById('docList');
+            const countEl = document.getElementById('totalCount');
+            const projectCountEl = document.getElementById('projectCount');
+            
+            container.innerHTML = '';
+            
+            let filtered = documents;
+            if (filter !== 'all') {
+                filtered = documents.filter(d => d.type === filter);
+            }
+
+            // **Sorting Logic: Project Name -> Type**
+            filtered.sort((a, b) => {
+                // 1. Project Name (Ascending)
+                if (a.project < b.project) return -1;
+                if (a.project > b.project) return 1;
+                
+                // 2. Type (Ascending)
+                if (a.type < b.type) return -1;
+                if (a.type > b.type) return 1;
+                
+                return 0;
+            });
+
+            // Update stats
+            countEl.innerText = filtered.length;
+            const uniqueProjects = new Set(filtered.map(d => d.project)).size;
+            projectCountEl.innerText = uniqueProjects;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-20 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50">
+                    <i class="fas fa-folder-open text-4xl mb-3 opacity-50"></i>
+                    <p>등록된 문서가 없습니다.</p>
+                </div>`;
+                return;
+            }
+
+            filtered.forEach((doc, index) => {
+                const conf = typeConfig[doc.type] || typeConfig['ETC'];
+                
+                // Admin Buttons
+                const adminControls = `
+                    <div class="flex gap-2 admin-only hidden transition-opacity">
+                        <button onclick="editDoc(${doc.id})" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-blue-100 text-slate-500 hover:text-blue-600 flex items-center justify-center transition-colors" title="수정">
+                            <i class="fas fa-pen text-xs"></i>
+                        </button>
+                        <button onclick="deleteDoc(${doc.id})" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 flex items-center justify-center transition-colors" title="삭제">
+                            <i class="fas fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `;
+
+                const html = `
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 card-hover relative group fade-in" style="animation-delay: ${index * 0.05}s">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg ${conf.bg} ${conf.color} flex items-center justify-center text-lg">
+                                    <i class="fas ${conf.icon}"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">${doc.project}</div>
+                                    <div class="text-xs font-bold ${conf.color}">${conf.label}</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="text-[10px] text-slate-300 font-mono">${doc.date}</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-slate-800 font-bold text-lg mb-2 leading-tight cursor-default">
+                            ${doc.title}
+                        </h3>
+                        
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4 h-10 overflow-hidden text-ellipsis line-clamp-2">
+                            ${doc.desc}
+                        </p>
+
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center h-8">
+                             <!-- Admin Controls appear here in Admin Mode -->
+                             <div class="flex-1"></div>
+                             ${adminControls}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function filterDocs(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-slate-800', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600', 'border');
+            });
+            const activeBtn = event.target;
+            activeBtn.classList.remove('bg-white', 'text-slate-600', 'border');
+            activeBtn.classList.add('bg-slate-800', 'text-white', 'shadow-md');
+
+            renderDocs(type);
+        }
+
+        // --- CRUD Logic ---
+        const modal = document.getElementById('regModal');
+        const form = document.getElementById('docForm');
+
+        function openRegModal(isEdit = false) {
+            document.getElementById('modalTitle').innerText = isEdit ? '문서 수정' : '새 문서 등록';
+            modal.classList.add('active');
+        }
+        
+        function closeRegModal() {
+            modal.classList.remove('active');
+            form.reset();
+            document.getElementById('docIdInput').value = '';
+        }
+
+        // EDIT
+        function editDoc(id) {
+            const doc = documents.find(d => d.id === id);
+            if (!doc) return;
+
+            document.getElementById('docIdInput').value = doc.id;
+            document.getElementById('projectInput').value = doc.project;
+            document.getElementById('typeInput').value = doc.type;
+            document.getElementById('titleInput').value = doc.title;
+            document.getElementById('descInput').value = doc.desc;
+
+            openRegModal(true);
+        }
+
+        // DELETE
+        function deleteDoc(id) {
+            if(confirm('정말로 이 문서를 삭제하시겠습니까?')) {
+                documents = documents.filter(d => d.id !== id);
+                renderDocs(currentFilter);
+                showToast("문서가 삭제되었습니다.");
+            }
+        }
+
+        // SUBMIT (Create or Update)
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const docId = formData.get('docId');
+
+            if (docId) {
+                // UPDATE
+                const index = documents.findIndex(d => d.id == docId);
+                if (index > -1) {
+                    documents[index].project = formData.get('project');
+                    documents[index].type = formData.get('type');
+                    documents[index].title = formData.get('title');
+                    documents[index].desc = formData.get('desc');
+                    // Date, Version, Status keep original or default
+                }
+                showToast("문서가 수정되었습니다.");
+            } else {
+                // CREATE
+                const today = new Date().toISOString().split('T')[0];
+                const newDoc = {
+                    id: Date.now(), // Simple unique ID
+                    project: formData.get('project'),
+                    type: formData.get('type'),
+                    title: formData.get('title'),
+                    version: 'v1.0', // Default
+                    date: today,     // Default Today
+                    status: 'Posted', // Default
+                    desc: formData.get('desc')
+                };
+                documents.push(newDoc);
+                showToast("문서가 등록되었습니다.");
+            }
+
+            renderDocs(currentFilter);
+            closeRegModal();
+        });
+
+        // Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target == modal) closeRegModal();
+        }
+
+        // Init
+        renderDocs();
+
+    </script>
+<button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="portfolio-scroll.js"></script>
+</body>
+</html>

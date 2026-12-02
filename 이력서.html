@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현명규 - 서비스 기획 & UX 전략가 이력서</title>
+    <meta name="description" content="16년차 서비스 기획 및 UX/UI 전문가 현명규의 이력서">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        body {
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+            background-color: #f3f4f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .print-container {
+            max-width: 210mm; /* A4 Width */
+            margin: 40px auto;
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        /* Navigation & Top Button Styles (Hidden in Print) */
+        .nav-menu {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 50;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background-color: #2563eb;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+        .top-btn:hover {
+            transform: translateY(-3px);
+            opacity: 1;
+            background-color: #1d4ed8;
+        }
+
+        @media print {
+            body { background: white; }
+            .print-container { 
+                box-shadow: none; 
+                margin: 0; 
+                max-width: 100%;
+                width: 100%;
+            }
+            .no-print { display: none !important; }
+            .nav-menu { display: none !important; }
+            .top-btn { display: none !important; }
+        }
+        .skill-tag {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -21px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #2563eb;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+    </style>
+  <link rel="stylesheet" href="portfolio-design.css">
+</head>
+<body class="portfolio-standalone text-slate-800">
+<header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="index.html#resume" data-page="resume" aria-current="page">이력서</a>
+        <a href="index.html#projects" data-page="projects">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu w-full py-4 no-print">
+        <div class="max-w-[210mm] mx-auto px-6 flex justify-between items-center">
+            <span class="font-bold text-slate-800 text-lg">Hyun Myeong-gyu</span>
+            <div class="space-x-6 text-sm font-medium text-slate-600">
+                <a href="#summary" class="hover:text-blue-600 transition">Summary</a>
+                <a href="#experience" class="hover:text-blue-600 transition">Experience</a>
+                <a href="#competencies" class="hover:text-blue-600 transition">Competencies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resume Container -->
+    <div class="print-container min-h-screen flex flex-col md:flex-row">
+        
+        <!-- Left Sidebar (Profile & Skills) -->
+        <aside class="w-full md:w-1/3 bg-slate-900 text-white p-8 flex flex-col justify-between">
+            <div>
+                <!-- Name & Title -->
+                <div class="mb-10">
+                    <h1 class="text-4xl font-bold mb-2 tracking-tight">현명규</h1>
+                    <p class="text-blue-300 font-medium text-lg">서비스 기획자 · UX 설계</p>
+                    <div class="w-12 h-1 bg-blue-500 mt-4"></div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="mb-10 space-y-3 text-sm text-slate-300">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        bluemusic001@gmail.com
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        010-8416-3323
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        대구광역시 달서구
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="mb-8">
+                    <h3 class="text-sm uppercase tracking-wider text-slate-400 font-bold mb-4 border-b border-slate-700 pb-2">Education</h3>
+                    <div class="mb-4">
+                        <p class="font-bold text-white">대구사이버대학교</p>
+                        <p class="text-xs text-slate-400">상담심리학과 (편입/졸업)</p>
+                        <p class="text-xs text-slate-500 mt-1">2020.03 - 2022.02</p>
+                        <p class="text-xs text-blue-300 mt-1 italic">"사용자 심리 이해 기반 UX 설계"</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-white">영진전문대학</p>
+                        <p class="text-xs text-slate-400">시각디자인과</p>
+                        <p class="text-xs text-slate-500 mt-1">2002.03 - 2007.02</p>
+                    </div>
+                </div>
+
+                <!-- Military & License -->
+                <div class="mb-8">
+                    <h3 class="text-sm uppercase tracking-wider text-slate-400 font-bold mb-4 border-b border-slate-700 pb-2">Details</h3>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-400 font-semibold">병역</p>
+                        <p class="text-sm text-white">육군 병장 만기전역</p>
+                        <p class="text-xs text-slate-500">(2003.03 - 2005.03)</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">보유 면허</p>
+                        <p class="text-sm text-white">1종 대형면허, 1종 보통면허</p>
+                    </div>
+                </div>
+
+                <!-- Skills & Tools -->
+                <div>
+                    <h3 class="text-sm uppercase tracking-wider text-slate-400 font-bold mb-4 border-b border-slate-700 pb-2">업무 도구</h3>
+                    
+                    <p class="text-xs text-slate-400 mb-2 uppercase font-semibold">디자인·프로토타이핑</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Figma</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Adobe XD</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Sketch</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Photoshop</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Illustrator</span>
+                    </div>
+
+                    <p class="text-xs text-slate-400 mb-2 uppercase font-semibold">기획·협업 및 AI 도구</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Jira</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">서비스 기획</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">ChatGPT</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Gemini</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Codex</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Antigravity</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">업무 자동화</span>
+                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">Notion</span>
+                    </div>
+
+                    <p class="text-xs text-slate-400 mb-2 uppercase font-semibold">문서 작성</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">한글(HWP)</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">워드</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">엑셀</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">파워포인트</span>
+                        <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-200 border border-slate-700">키노트</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-xs text-slate-500">
+                <p>© 2025 Hyun Myeong-gyu.</p>
+            </div>
+        </aside>
+
+        <!-- Right Main Content -->
+        <main class="w-full md:w-2/3 p-8 md:p-12">
+            
+            <!-- Professional Summary -->
+            <section id="summary" class="mb-12 scroll-mt-20">
+                <h2 class="text-xl font-bold text-slate-900 border-l-4 border-blue-600 pl-3 mb-4">Professional Summary</h2>
+                <div class="text-slate-600 leading-relaxed space-y-3">
+                    <p class="font-medium text-slate-800 text-lg">
+                        요구사항부터 운영 정책까지 설계하는 서비스 기획자
+                    </p>
+                    <p>
+                        사용자가 겪는 문제를 살펴보고, 필요한 기능과 운영 기준을 정하는 서비스 기획자입니다. AI를 활용해 기획안을 프로토타입으로 만들고, 사용 흐름과 예외 상황을 확인해 요구사항과 화면 설계를 구체화합니다.
+                    </p>
+                    <ul class="list-disc list-inside text-sm mt-2 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <li><span class="font-semibold text-blue-700">서비스 기획</span> · 학습 실행, 기록 확인, 리포트 공유에 필요한 요구사항과 화면 설계</li>
+                        <li><span class="font-semibold text-blue-700">운영 설계</span> · 학원 프로그램 이용 권한과 콘텐츠 등록·공개 절차 정의</li>
+                        <li><span class="font-semibold text-blue-700">업무 도구 기획</span> · 콘텐츠개발팀의 업무 보고와 제작 일정 관리 기능 설계</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="scroll-mt-20">
+                <h2 class="text-xl font-bold text-slate-900 border-l-4 border-blue-600 pl-3 mb-8">Professional Experience</h2>
+                
+                <div class="border-l-2 border-slate-200 ml-3 space-y-10">
+
+                    <!-- Personal Project -->
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot bg-emerald-500 border-emerald-500"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">하하랩</h3>
+                            <span class="text-sm text-emerald-700 font-semibold bg-emerald-50 px-2 py-1 rounded">개인 운영 · 운영 중</span>
+                        </div>
+                        <p class="text-slate-600 font-medium mb-3">기획부터 개발·배포까지 직접 맡아 운영 중인 언어재활 서비스</p>
+                        <ul class="text-sm text-slate-600 list-disc list-outside ml-4 space-y-1">
+                            <li>언어재활사가 내담자별 학습을 진행하고 수행 기록을 확인하는 서비스 운영</li>
+                            <li>수업을 진행한 선생님이 회기별 수행 기록을 확인하고 보호자에게 요약을 공유하는 화면을 설계</li>
+                            <li>내담자와 회기가 바뀔 때 기록이 올바른 대상에 저장되는지 확인할 검수 기준을 정의</li>
+                        </ul>
+                    </div>
+	                    
+                    <!-- Job 1 -->
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">주은에듀테크(주)</h3>
+                            <span class="text-sm text-blue-600 font-semibold bg-blue-50 px-2 py-1 rounded">2025.05 - 현재</span>
+                        </div>
+                        <p class="text-slate-600 font-medium mb-3">서비스 운영 과장 · 서비스 PM</p>
+                        <ul class="text-sm text-slate-600 list-disc list-outside ml-4 space-y-1">
+                            <li><strong>AI 활용 운영 개선:</strong> GPT, Gemini, Codex, Antigravity를 활용한 반복 업무 자동화 및 운영 효율 개선 과제 주도</li>
+                            <li>AI 코딩을 활용해 사내 협업 툴을 직접 구축하고 CS/운영팀 실무 검증 진행</li>
+                            <li>DRUM Hi는 PM으로 서비스 기획을 전담하고, 드럼퀘스트는 기획과 UI/UX 디자인을 담당</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">(주)메타쿱</h3>
+                            <span class="text-sm text-slate-500">2024.09 - 2025.03</span>
+                        </div>
+                        <p class="text-slate-600 font-medium mb-3">개발기획팀 PM · 서비스 기획·UI/UX 디자인</p>
+                        <div class="mb-2">
+                            <span class="skill-tag">Fintech</span>
+                            <span class="skill-tag">Blockchain</span>
+                            <span class="skill-tag">Live Commerce</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 list-disc list-outside ml-4 space-y-1">
+                            <li><strong>PG 솔루션 및 블록체인 서비스 총괄:</strong> '결제나라', '메타마피아' 등 복합적 비즈니스 모델 설계 및 사업화 주도</li>
+                            <li>라이브커머스 ‘클릭’의 서비스 기획과 베타 공개를 총괄</li>
+                            <li>총판·가맹점·사용자가 서비스를 이용하는 흐름과 역할을 설계</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 3 (Highlight) -->
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">(주)코인베스트</h3>
+                            <span class="text-sm text-slate-500">2020.10 - 2024.09</span>
+                        </div>
+                        <p class="text-slate-600 font-medium mb-3">개발기획팀 과장 (서비스 기획 총괄)</p>
+                        <div class="bg-slate-50 p-3 rounded border border-slate-200 mb-3">
+                            <p class="text-xs font-bold text-blue-800 mb-1">KEY ACHIEVEMENT</p>
+                            <p class="text-sm text-slate-700">차량 운행일지 서비스 <strong>카택스</strong>의 기업 고객 요구사항을 분석하고 B2B 기능 개선을 주도했습니다.</p>
+                        </div>
+                        <ul class="text-sm text-slate-600 list-disc list-outside ml-4 space-y-1">
+                            <li>삼성웰스토리·신세계푸드 등 기업 고객의 요구사항을 분석하고 맞춤형 기능을 기획·설계</li>
+                            <li>서비스 목업 제작, 상세 운영 정책 수립, UI/UX 디자인 관리</li>
+                            <li>고객 피드백을 반영해 기능 개선</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 4 -->
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">제이코프</h3>
+                            <span class="text-sm text-slate-500">2011.11 - 2019.11</span>
+                        </div>
+                        <p class="text-slate-600 font-medium mb-3">디자인 팀장</p>
+                        <ul class="text-sm text-slate-600 list-disc list-outside ml-4 space-y-1">
+                            <li>자사 서비스 APP UI/UX 디자인 및 기획 총괄 (마케팅 겸임)</li>
+                            <li>삼성 에스원 대규모 프로젝트 기획 및 디자인 참여</li>
+                        </ul>
+                    </div>
+
+                    <!-- Separate Early Careers -->
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot bg-slate-400 border-slate-400 shadow-none"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-1">
+                            <h3 class="text-base font-bold text-slate-700">대산유통</h3>
+                            <span class="text-xs text-slate-500">2010.01 - 2011.10</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-2">온라인쇼핑몰 대리</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            - 상품 촬영 및 상세페이지 기획/디자인<br>
+                            - 온라인 MD 및 CS 총괄 관리
+                        </p>
+                    </div>
+
+                    <div class="pl-8 relative">
+                        <div class="timeline-dot bg-slate-400 border-slate-400 shadow-none"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-1">
+                            <h3 class="text-base font-bold text-slate-700">지애드컴</h3>
+                            <span class="text-xs text-slate-500">2006.10 - 2008.04</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-2">디자인 주임</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            - 인쇄 광고 편집 디자인 및 시공<br>
+                            - 클라이언트 커뮤니케이션
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Core Competency Section -->
+            <section id="competencies" class="mt-12 scroll-mt-20">
+                <h2 class="text-xl font-bold text-slate-900 border-l-4 border-blue-600 pl-3 mb-6">Core Competencies</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-blue-900 mb-2">요구사항과 운영 정책</h3>
+                        <p class="text-sm text-slate-600">사용자가 하려는 일과 운영자가 확인할 조건을 정리해 화면, 권한, 상태별 동작을 정의합니다.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-blue-900 mb-2">프로토타입과 검수</h3>
+                        <p class="text-sm text-slate-600">작동하는 화면으로 이용 흐름을 확인하고, 저장 실패나 권한 부족처럼 운영 중 생길 수 있는 상황까지 검수 기준에 담습니다.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+<button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="portfolio-scroll.js"></script>
+</body>
+</html>

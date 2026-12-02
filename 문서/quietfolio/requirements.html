@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>콰이어트폴리오 요구사항 정의서</title><link rel="stylesheet" href="../documents.css">
+<link rel="stylesheet" href="../../portfolio-design.css">
+<body class="portfolio-document quietfolio-document"><header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../../index.html#resume" data-page="resume">이력서</a>
+        <a href="../../index.html#projects" data-page="projects" aria-current="page">전체 프로젝트</a>
+      </nav>
+    </div>
+  </header><main><nav class="library-back" aria-label="문서 탐색"><a href="../../index.html#selected-work">← 설계 문서 목록</a></nav><header><h1>콰이어트폴리오 요구사항 정의서</h1><p class="meta project-scope">현재 개발 중인 프로젝트입니다. iPhone 17 시뮬레이터에서 확인한 화면과 차수별 개발 목표를 구분해 기록했습니다.</p></header><nav class="document-tabs" aria-label="콰이어트폴리오 문서"><a href="requirements.html" aria-current="page">요구사항 정의서</a><a href="specification.html">기능명세서</a><a href="screens.html">화면설계서</a></nav>
+<p class="intro">작품 시작부터 집필·읽기·내보내기까지 요구사항 22개를 정의하고 대표 인수 조건을 연결했다.</p><nav class="screen-index" aria-label="문서 목차"><a href="#writing">서재 · 집필 · 자료</a><a href="#reading">읽기 · 파일 · 복원</a><a href="#device">Apple 앱 · 설정 · 접근성</a><a href="#release">PC 검토 · 공개 전 검증</a></nav><section class="doc-chapter" id="service-scope"><h2>서비스 범위와 사용자 역할</h2>
+
+<p>한국어·영어로 집필하는 웹소설·출판 작가가 작품과 회차를 관리한다. 읽기에서 표시한 문장을 다시 찾고, 설정집·메모·인물 관계도를 집필 중에 참고한다. PC의 초대 검토자는 작가가 전달한 고정 원고에 의견을 남긴다.</p>
+<p>Windows·macOS는 PC 웹, iPhone·Duo·iPad는 설치형 Apple 앱을 대상으로 한다. 모바일 웹에는 앱 또는 PC 이용 안내를 제공한다. 공개 서점, 결제, 실시간 공동 편집은 이번 기획 범위에서 제외한다.</p>
+</section>
+<section class="doc-chapter" id="writing"><h2>서재 · 집필 · 자료</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="r-01"><td data-label="요구사항"><strong>R-01 · 서재와 작품 관리</strong></td><td data-label="사용자 요구">제목으로 작품을 만들고 다시 열 수 있어야 한다. 수정과 삭제 전에 대상을 확인할 수 있어야 한다.</td><td data-label="수용 기준">빈 제목을 거부한다. 삭제 취소 후 작품과 하위 데이터가 남는다.</td><td data-label="관련 기능"><a href="specification.html#f-02">F-02</a>, <a href="specification.html#f-03">F-03</a></td></tr>
+<tr id="r-02"><td data-label="요구사항"><strong>R-02 · 회차 구성</strong></td><td data-label="사용자 요구">작품 안에서 회차를 추가하고 목록을 펼치거나 정렬할 수 있어야 한다.</td><td data-label="수용 기준">12회차 작품에서 10개 기본 표시, 12개 펼치기, 역순 정렬이 동작한다.</td><td data-label="관련 기능"><a href="specification.html#f-04">F-04</a></td></tr>
+<tr id="r-03"><td data-label="요구사항"><strong>R-03 · 원고 집필과 자동 저장</strong></td><td data-label="사용자 요구">한국어·영어 입력을 지원하고, 성공·실패 상태를 구분하며 원고를 보존해야 한다.</td><td data-label="수용 기준">저장 완료 후 다시 열면 동일 본문이 표시된다. 저장 실패는 완료로 표시하지 않는다.</td><td data-label="관련 기능"><a href="specification.html#f-05">F-05</a></td></tr>
+<tr id="r-04"><td data-label="요구사항"><strong>R-04 · 집필과 읽기 전환</strong></td><td data-label="사용자 요구">같은 회차를 집필하거나 읽을 수 있어야 한다. 넓은 창에서 자료 참조와 몰입 집필을 선택할 수 있어야 한다.</td><td data-label="수용 기준">수정이 저장된 후 읽기로 이동한다. 자료 열기와 닫기 후 원래 회차를 유지한다.</td><td data-label="관련 기능"><a href="specification.html#f-06">F-06</a></td></tr>
+<tr id="r-05"><td data-label="요구사항"><strong>R-05 · 실험실 입력 보조</strong></td><td data-label="사용자 요구">따옴표를 사용한 대사·생각 자동 줄바꿈을 선택할 수 있어야 한다.</td><td data-label="수용 기준">기본값은 꺼짐이다. 빈 줄에서 작동하며 중간 인용·붙여넣기·기존 원고는 그대로다.</td><td data-label="관련 기능"><a href="specification.html#f-07">F-07</a></td></tr>
+<tr id="r-06"><td data-label="요구사항"><strong>R-06 · 자료함</strong></td><td data-label="사용자 요구">작품의 설정집, 메모, 자료, 기타와 사용자 자료를 관리하고 집필 중 참고할 수 있어야 한다.</td><td data-label="수용 기준">자료와 첨부는 해당 작품에만 연결되고 합본 원고에서 제외된다.</td><td data-label="관련 기능"><a href="specification.html#f-06">F-06</a>, <a href="specification.html#f-09">F-09</a></td></tr>
+<tr id="r-07"><td data-label="요구사항"><strong>R-07 · 인물 관계도</strong></td><td data-label="사용자 요구">인물 정보, 생사 상태, 관계 유형·색·메모를 작품별로 관리할 수 있어야 한다.</td><td data-label="수용 기준">인물 연결과 변경 사항이 재열기 및 백업 복원 뒤에도 같은 작품에 남는다.</td><td data-label="관련 기능"><a href="specification.html#f-10">F-10</a></td></tr>
+<tr id="r-08"><td data-label="요구사항"><strong>R-08 · 작가 도구</strong></td><td data-label="사용자 요구">분량 목표, 진행 상태, 줄거리, 용어, 규칙형 퇴고와 원고 판본을 활용할 수 있어야 한다.</td><td data-label="수용 기준">판본을 비교하거나 복구 사본을 만들어도 현재 원고가 유지된다.</td><td data-label="관련 기능"><a href="specification.html#f-08">F-08</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="reading"><h2>읽기 · 파일 · 복원</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="r-09"><td data-label="요구사항"><strong>R-09 · 읽기 환경</strong></td><td data-label="사용자 요구">글꼴·크기·여백과 읽는 방식을 조정할 수 있어야 한다.</td><td data-label="수용 기준">스크롤과 페이지 넘김을 전환해도 같은 회차를 읽을 수 있다.</td><td data-label="관련 기능"><a href="specification.html#f-11">F-11</a></td></tr>
+<tr id="r-10"><td data-label="요구사항"><strong>R-10 · 하이라이트와 원문</strong></td><td data-label="사용자 요구">읽기에서 본문을 표시하고 하이라이트 모음에서 표시 당시 원문으로 갈 수 있어야 한다.</td><td data-label="수용 기준">표시 후에도 원고 본문은 동일하다. 앱 업데이트나 이후 원고 수정에도 앵커를 잘못 옮기지 않는다.</td><td data-label="관련 기능"><a href="specification.html#f-12">F-12</a></td></tr>
+<tr id="r-11"><td data-label="요구사항"><strong>R-11 · Apple Pencil 표시</strong></td><td data-label="사용자 요구">지원하는 Apple 기기에서 Pencil 제스처로 읽기 구절을 표시할 수 있어야 한다.</td><td data-label="수용 기준">Pencil 표시와 손가락 스크롤이 구분된다. 실기기 판정은 별도로 기록한다.</td><td data-label="관련 기능"><a href="specification.html#f-12">F-12</a></td></tr>
+<tr id="r-12"><td data-label="요구사항"><strong>R-12 · 원고 가져오기</strong></td><td data-label="사용자 요구">공통 집필 파일을 불러와 작품 또는 회차로 읽을 수 있어야 한다.</td><td data-label="수용 기준">지원 파일은 텍스트와 회차 구조를 보존한다. 손상·보호 파일을 거절하고 기존 원고를 유지한다.</td><td data-label="관련 기능"><a href="specification.html#f-13">F-13</a></td></tr>
+<tr id="r-13"><td data-label="요구사항"><strong>R-13 · 원고 내보내기</strong></td><td data-label="사용자 요구">회차와 작품 합본을 주요 형식으로 내보낼 수 있어야 한다.</td><td data-label="수용 기준">미리보기와 결과물의 제목·본문·순서가 맞고 자료함은 섞이지 않는다.</td><td data-label="관련 기능"><a href="specification.html#f-14">F-14</a></td></tr>
+<tr id="r-14"><td data-label="요구사항"><strong>R-14 · 서재 백업과 복원</strong></td><td data-label="사용자 요구">기기나 브라우저 이동에 대비해 서재 전체를 파일로 보존하고 사본으로 복구해야 한다.</td><td data-label="수용 기준">올바른 백업은 별도 작품으로 복원하며, 손상 백업은 기존 서재를 변경하지 않는다.</td><td data-label="관련 기능"><a href="specification.html#f-15">F-15</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="device"><h2>Apple 앱 · 설정 · 접근성</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="r-15"><td data-label="요구사항"><strong>R-15 · 표지 인트로</strong></td><td data-label="사용자 요구">앱 시작 표지는 한 권의 노트로 보이며 상단 로고와 타이핑 문구를 보여야 한다.</td><td data-label="수용 기준">흰 띠 없이 큰 심볼과 로고를 안전 영역 아래에 둔다. 날짜별 한국어·영어와 한글날 로고를 확인한다.</td><td data-label="관련 기능"><a href="specification.html#f-01">F-01</a></td></tr>
+<tr id="r-16"><td data-label="요구사항"><strong>R-16 · 설정과 현지화</strong></td><td data-label="사용자 요구">시스템 언어·화면 모드를 기본값으로 쓰고 원할 때 한국어·영어와 외관을 선택할 수 있어야 한다.</td><td data-label="수용 기준">설정값이 재실행 후 유지된다. 설정에서 돌아가면 원래 작업 화면을 연다.</td><td data-label="관련 기능"><a href="specification.html#f-16">F-16</a></td></tr>
+<tr id="r-17"><td data-label="요구사항"><strong>R-17 · 기기와 접근성</strong></td><td data-label="사용자 요구">PC 웹 및 iPhone·Duo·iPad 앱에서 해당 기기에 맞는 화면으로 사용할 수 있어야 한다.</td><td data-label="수용 기준">카메라·상태 영역을 침범하지 않는다. 정적 제목의 불필요한 외곽선은 숨기고 키보드 초점은 구별한다.</td><td data-label="관련 기능"><a href="specification.html#f-16">F-16</a>, <a href="specification.html#f-20">F-20</a></td></tr>
+<tr id="r-18"><td data-label="요구사항"><strong>R-18 · 기기 잠금</strong></td><td data-label="사용자 요구">지원하는 Apple 앱에서 사용자가 기기 인증으로 서재를 잠글 수 있어야 한다.</td><td data-label="수용 기준">잠긴 상태에서 원고가 노출되지 않는다. 인증, 취소, 생체 인증 불가 및 재진입은 실기기로 확인한다.</td><td data-label="관련 기능"><a href="specification.html#f-17">F-17</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="release"><h2>PC 검토 · 공개 전 검증</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">요구사항</th><th scope="col">사용자 요구</th><th scope="col">수용 기준</th><th scope="col">관련 기능</th></tr></thead><tbody>
+<tr id="r-19"><td data-label="요구사항"><strong>R-19 · 클라우드 계정과 보관</strong></td><td data-label="사용자 요구">PC에서 준비된 계정으로 로그인하고 동의에 따라 서재를 보관·가져올 수 있어야 한다.</td><td data-label="수용 기준">미설정 상태는 안내를 표시한다. 다른 계정·실패·충돌에서 기존 기기 원고를 보존한다.</td><td data-label="관련 기능"><a href="specification.html#f-18">F-18</a></td></tr>
+<tr id="r-20"><td data-label="요구사항"><strong>R-20 · 검토 공유</strong></td><td data-label="사용자 요구">작가는 승인된 사람과 고정된 원고를 검토하고 문장 댓글을 받을 수 있어야 한다.</td><td data-label="수용 기준">권한이 없거나 회수·만료된 검토본 접근을 차단한다. 원고 수정 후에도 고정본과 댓글 위치가 유지된다.</td><td data-label="관련 기능"><a href="specification.html#f-19">F-19</a></td></tr>
+<tr id="r-21"><td data-label="요구사항"><strong>R-21 · 다기기 연속 작업</strong></td><td data-label="사용자 요구">같은 계정에서 자동 동기화와 충돌 복구를 제공하는 것을 목표로 한다.</td><td data-label="수용 기준">두 기기의 오프라인 수정·삭제 충돌 및 재시작에서 원고를 보존한다. 현재 릴리스 완료 조건으로 인정하지 않는다.</td><td data-label="관련 기능"><a href="specification.html#f-18">F-18</a> · 보관과 동기화 범위 구분</td></tr>
+<tr id="r-22"><td data-label="요구사항"><strong>R-22 · 공개 운영과 확장</strong></td><td data-label="사용자 요구">배포·인증·접근성·파일 호환 검증 후 공개 범위를 판단한다. 전문 교정·직접 발행은 별도 선정 대상이다.</td><td data-label="수용 기준">공개 검수, 실제 공급자·심사, 지원 경로를 기록한다. 사전 검증 없이 기능을 약속하지 않는다.</td><td data-label="관련 기능"><a href="specification.html#f-20">F-20</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="doc-chapter" id="validation"><h2>검수 근거와 공개 판단</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">검수 환경</th><th scope="col">확인 이력과 남은 검수</th></tr></thead><tbody>
+<tr><td data-label="검수 환경">로컬 웹·하네스</td><td data-label="확인 이력과 남은 검수">집필·파일 처리·자료함·관계도 검수 기록이 있다. 최신 변경분과 실패 이력이 있는 시나리오는 해당 빌드에서 다시 검수한다.</td></tr>
+<tr><td data-label="검수 환경">Apple 실기기·시뮬레이터</td><td data-label="확인 이력과 남은 검수">Duo 빌드의 설치·실행 및 원고 저장소 경로 유지 기록이 있다. 최신 인트로 캡처와 Pencil·잠금의 실기기 확인은 각각 기록한다.</td></tr>
+<tr><td data-label="검수 환경">운영 웹·앱 공개</td><td data-label="확인 이력과 남은 검수">이전 PC 웹 배포 확인 시 Apple·Google 로그인이 비활성 상태였다. 최신 배포, 실제 계정·검토 권한과 앱 공개 여부는 별도 검증 항목이다.</td></tr>
+</tbody></table></div>
+</section>
+<footer>근거 · Quietfolio 요구사항 정의서 및 기능명세서 v1.0 · 2026.12.02<br>확인한 화면은 iPhone 17 시뮬레이터 기준이다. 배포 전에는 운영 계정 인증, 기기별 동작과 App Store 배포 절차를 확인해야 한다.</footer><nav class="document-return-dock" aria-label="설계 문서 탐색"><a href="../../index.html#selected-work">설계 문서 목록</a></nav></main><button type="button" class="portfolio-to-top" aria-label="페이지 맨 위로 이동" title="맨 위로" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})"><span aria-hidden="true">↑</span></button>
+<script src="../../portfolio-scroll.js"></script>
+</body></html>
